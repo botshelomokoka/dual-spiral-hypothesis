@@ -165,7 +165,7 @@ Economics_ 7(1): 1–30.
 
 ### Queues, throughput and time
 
-**Little, John D. C. 1961. “A Proof for the Queuing Formula: \\(L = \\lambda W\\).”
+**Little, John D. C. 1961. “A Proof for the Queuing Formula: L = λW.”
 _Operations Research_ 9(3): 383–387.
 [https://doi.org/10.1287/opre.9.3.383](https://doi.org/10.1287/opre.9.3.383).**
 
