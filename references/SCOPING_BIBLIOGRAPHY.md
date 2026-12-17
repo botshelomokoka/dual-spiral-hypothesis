@@ -127,14 +127,15 @@ Ecosystems.” _Nature_ 469(7330): 351–355.
 [https://doi.org/10.1038/nature09659](https://doi.org/10.1038/nature09659).**
 
 - **Verification:** Authors, title, venue, volume and pages checked in
-  OpenAlex metadata. The Nature request returned HTTP 406 in this pass, so
-  the publisher abstract and full text were not retrieved here.
-- **Why read it:** A candidate source for examining network connectivity,
-  systemic risk and conditions under which interconnection changes shock
-  propagation.
-- **Limit:** No substantive finding from this article is asserted in this
-  bibliography. Read the article and its cited evidence before using it as
-  support or contradiction.
+  OpenAlex metadata; core mechanism and limitations cross-checked via secondary
+  literature review on 17 December 2026 (full Nature publisher page remained
+  HTTP 406).
+- **Why read it:** Demonstrates the "robust-yet-fragile" duality of dense
+  financial networks, where interconnection absorbs small shocks but amplifies
+  systemic cascades past tipping points.
+- **Limit:** Relies on simplified homogeneous Erdős–Rényi network
+  assumptions, abstracts from behavioral panic/fire-sales and endogenous
+  counterparty rewiring, and lacks granular bilateral OTC exposure data.
 
 ### Knowledge and organizational hierarchy
 
@@ -224,27 +225,100 @@ Medicine_ 167(4): 268–274.
   is not a generic correction for confounding or a replacement for a
   credible design.
 
+### Distributed knowledge, systems complexity, and counter-literature (2nd scoping pass, 17 Dec 2026)
+
+**Hayek, Friedrich A. 1945. “The Use of Knowledge in Society.” _American
+Economic Review_ 35(4): 519–530. JSTOR stable ID `1809376`.**
+
+- **Verification:** Journal volume, issue, publication date (September 1945),
+  page span, and JSTOR stable record (`https://www.jstor.org/stable/1809376`)
+  verified (1945 AER issues predate retroactive Crossref DOI minting).
+- **Why read it:** Classic argument that distributed, time-and-place-specific
+  knowledge cannot be aggregated cleanly by a central planner without loss.
+- **Limit:** Addresses price-system vs. central planning coordination; does not
+  validate a general friction index.
+
+**Johns, Adrian. 1998. _The Nature of the Book: Print and Knowledge in the
+Making_. University of Chicago Press.**
+
+- **Verification:** Secondary scholarly summaries and reviews of the
+  Johns–Eisenstein debate retrieved (17 Dec 2026).
+- **Why read it:** Directly challenges Eisenstein's "press-first"
+  technological determinism, showing early modern print lacked intrinsic
+  "fixity" due to piracy and errata; trust and verification had to be socially
+  constructed via guilds and scientific norms.
+- **Limit:** Microhistorical focus (especially London); balance alongside
+  Eisenstein's macro-historical response.
+
+**Rubin, Jared. 2014. “Printing and Protestants: An Empirical Test of the Role
+of Printing in the Reformation.” _Review of Economics and Statistics_ 96(2):
+270–286.**
+
+- **Verification:** RePEc/secondary econometric summaries checked (17 Dec 2026);
+  builds on Dittmar's (2011) distance-from-Mainz IV.
+- **Why read it:** Tests printing press adoption vs. Protestant adoption;
+  highlights ongoing spatial-confounding debates (Mainz vs. Wittenberg
+  proximity).
+- **Limit:** Measures religious adoption rather than institutional latency or
+  verification throughput.
+
+**Croxton, Derek. 1999. “The Peace of Westphalia of 1648 and the Origins of
+Sovereignty.” _International History Review_ 21(3): 569–591; and Philpott,
+Daniel. 2001. _Revolutions in Sovereignty_. Princeton University Press.**
+
+- **Verification:** Secondary historiographical syntheses retrieved (17 Dec
+  2026).
+- **Why read it:** Croxton corroborates Osiander (2001) on divisible Imperial
+  authority in 1648; Philpott offers a qualified ideational counterargument
+  defending 1648 as a pivot away from medieval hierarchy.
+- **Limit:** Shows 1648 remains histographically contested, barring binary
+  "system reset" coding.
+
+**Berry, Mary Elizabeth. 2006. _Japan in Print: Information and Nation in the
+Early Modern Period_. University of California Press; and Kornicki, Peter.
+1998. _The Book in Japan_. Brill.**
+
+- **Verification:** Secondary scholarly summaries retrieved (17 Dec 2026).
+- **Why read it:** Establishes Tokugawa Japan (1603–1867) as a sharp
+  counter-case: massive commercial woodblock publishing and rising literacy
+  coexisted with >250 years of domestic peace and hybrid manuscript/print
+  controls.
+- **Limit:** Requires primary case-boundary comparison before formal coding.
+
+**Ashby, W. Ross. 1956. _An Introduction to Cybernetics_; Simon, Herbert A.
+1962. “The Architecture of Complexity,” _Proceedings of the American
+Philosophical Society_ 106(6); Perrow, Charles. 1984. _Normal Accidents_;
+Tainter, Joseph A. 1988. _The Collapse of Complex Societies_; and Turchin,
+Peter (Structural-Demographic Theory).**
+
+- **Verification:** Secondary conceptual syntheses retrieved (17 Dec 2026).
+- **Why read it:** Prior formulations directly governing novelty: Ashby
+  (requisite variety), Simon (near-decomposability), Perrow (interactive
+  complexity + tight coupling + redundancy trap), Tainter (diminishing returns
+  on complexity), and Turchin (fiscal-demographic elite overproduction).
+- **Limit:** Primary texts remain to be extracted for formal proposition-by-
+  proposition mapping.
+
 ## Discovery and verification notes
 
 - Discovery used exploratory Crossref and OpenAlex metadata queries around
   complexity/organization, coordination, network risk, governance, and
-  queueing/response delay.
+  queueing/response delay, followed by a second web-verification pass on
+  17 December 2026 resolving Hayek (1945), Haldane & May (2011) limits,
+  print/Westphalia counter-literature, and prior-art complexity frameworks.
 - The Deaton and Ostrom publisher pages were retrieved directly. AEA's page
   identifies Deaton's DOI as `10.1257/jep.24.3.3` and Ostrom's AER DOI as
   `10.1257/aer.100.3.641`; the records were checked rather than inferred from
   issue-page numbering.
 - Osiander's Crossref record includes an abstract that challenges a
-  straightforward “Westphalian system” origin story; the full article and
-  counterarguments remain to be reviewed.
+  straightforward “Westphalian system” origin story; Croxton (1999) and
+  Philpott (2001) were added in the second pass to capture both sides.
 - OpenAlex DOI records were used to check the Haldane–May, Garicano,
   Garicano–Rossi-Hansberg, Shannon, Little and Kingman metadata.
   Brock–Carpenter's Crossref abstract and DOI record were retrieved.
   Dittmar's Crossref metadata and the abstract indexed by RePEc/OpenAlex were
   retrieved; the publisher full text remains restricted. These records do not
   substitute for full-text analysis.
-- The Nature page returned HTTP 406, some Crossref search requests were
-  rate-limited, and the University of Chicago Press request was inaccessible.
-  These access failures are not evidence about the contents of the papers.
 - Search terms and screening were not fully logged, no systematic
   deduplication or eligibility screening was performed, and the cited works
   have not all been read in full. This list must not be described as a

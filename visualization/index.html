@@ -29,10 +29,12 @@
       </a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="#windows">Study windows</a>
+        <a href="#spiral-live">Live spiral</a>
         <a href="#mechanism">Mechanism</a>
         <a href="#evidence">Evidence</a>
         <a href="#measures">Measures</a>
-        <a href="#library">Research library</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#library">Library</a>
       </nav>
     </header>
 
@@ -46,7 +48,7 @@
             windows. The hypothesis is under investigation—not an established
             result.
           </p>
-          <a class="button button-primary" href="#mechanism">Explore the research map <span aria-hidden="true">↓</span></a>
+          <a class="button button-primary" href="#spiral-live">Launch live spiral explorer <span aria-hidden="true">↓</span></a>
         </div>
         <aside class="hero-note" aria-label="Research status">
           <div class="note-topline">
@@ -107,6 +109,156 @@
           <span aria-hidden="true">↳</span> 2026 is a shared boundary between a
           historical candidate window and scenario monitoring; do not treat
           those as the same kind of evidence.
+        </p>
+      </section>
+
+      <section class="section section-spiral-live" id="spiral-live" aria-labelledby="spiral-live-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 / Live dynamic presentation</p>
+            <h2 id="spiral-live-title">Explore how demand, verification, and coupling interact in real time.</h2>
+          </div>
+          <p class="section-intro">
+            Switch between individual epochs, empirical pilots, and an all-epochs
+            spherical overlay. Adjust inputs to inspect queue delay, Perrow coupling
+            traps, and epistemic triage shedding—without collapsing them into an
+            unvalidated score.
+          </p>
+        </div>
+
+        <div class="epoch-bar" role="tablist" aria-label="Epoch and empirical pilot presets">
+          <button type="button" class="epoch-tab is-active" data-preset="all" aria-selected="true">All epochs &amp; pilots</button>
+          <button type="button" class="epoch-tab" data-preset="nvd" aria-selected="false">2024–25 · NIST NVD</button>
+          <button type="button" class="epoch-tab" data-preset="queued" aria-selected="false">2008–25 · Grid Queues</button>
+          <button type="button" class="epoch-tab" data-preset="t1" aria-selected="false">2024 · DTCC T+1 Control</button>
+          <button type="button" class="epoch-tab" data-preset="tokugawa" aria-selected="false">1603–1867 · Tokugawa</button>
+          <button type="button" class="epoch-tab" data-preset="print" aria-selected="false">1450–1648 · Print</button>
+          <button type="button" class="epoch-tab" data-preset="industrial" aria-selected="false">1840–1945 · Industrial</button>
+          <button type="button" class="epoch-tab" data-preset="digital" aria-selected="false">1970–2026 · Digital</button>
+          <button type="button" class="epoch-tab" data-preset="scenario" aria-selected="false">2026–2035 · Scenario</button>
+        </div>
+
+        <div class="spiral-workspace">
+          <div class="spiral-stage-col">
+            <div class="stage-toolbar">
+              <div class="stage-meta">
+                <span id="preset-badge" class="stage-state-label">Multi-epoch overlay</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span id="preset-basis" class="stage-basis">Drag sphere to rotate · click any shell</span>
+              </div>
+              <div class="stage-actions">
+                <button type="button" class="sim-btn" id="sim-play-btn">Pause orbit</button>
+                <button type="button" class="sim-btn" id="sim-step-btn">Step cycle</button>
+                <button type="button" class="sim-btn" id="sim-reset-btn">Reset preset</button>
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="spiral-canvas" width="760" height="460" aria-label="Interactive 3D spherical Dual-Spiral simulation stage"></canvas>
+              <div class="canvas-legend" aria-hidden="true">
+                <span><i class="swatch swatch-demand"></i> Demand spiral (arrivals &amp; coupling)</span>
+                <span><i class="swatch swatch-capacity"></i> Verified capacity core</span>
+                <span><i class="swatch swatch-backlog"></i> Backlog / cascade stress</span>
+                <span><i class="swatch swatch-triage"></i> Triage shedding (unverified)</span>
+              </div>
+            </div>
+
+            <div class="trajectory-panel">
+              <div class="trajectory-header">
+                <strong>Input vs. verified throughput across 24 cycles</strong>
+                <span class="trajectory-note">Shows burstiness spikes ($c_a^2$) &amp; backlog/triage gap</span>
+              </div>
+              <canvas id="trajectory-canvas" width="760" height="150" aria-label="24-cycle arrival, verified throughput, and backlog trajectory chart"></canvas>
+            </div>
+          </div>
+
+          <aside class="spiral-controls-col" aria-label="Simulation inputs and research outputs">
+            <div class="preset-summary-box">
+              <h3 id="preset-title">All Epochs &amp; Bounded Pilots</h3>
+              <p id="preset-description"></p>
+            </div>
+
+            <div class="control-group">
+              <h4>System inputs &amp; structural moderators</h4>
+
+              <label class="slider-row" for="input-lambda">
+                <span class="slider-head">
+                  <span>Workload arrival rate (λ)</span>
+                  <output id="val-lambda" class="tabular-num">1.75×</output>
+                </span>
+                <input id="input-lambda" type="range" min="0.2" max="3.0" step="0.05" value="1.75">
+              </label>
+
+              <label class="slider-row" for="input-mu">
+                <span class="slider-head">
+                  <span>Verified service capacity (μ)</span>
+                  <output id="val-mu" class="tabular-num">1.25×</output>
+                </span>
+                <input id="input-mu" type="range" min="0.3" max="2.5" step="0.05" value="1.25">
+              </label>
+
+              <label class="slider-row" for="input-burst">
+                <span class="slider-head">
+                  <span>Arrival &amp; service burstiness (c²ₐ + c²ₛ)</span>
+                  <output id="val-burst" class="tabular-num">2.20</output>
+                </span>
+                <input id="input-burst" type="range" min="0.1" max="6.0" step="0.1" value="2.2">
+              </label>
+
+              <label class="slider-row" for="input-modularity">
+                <span class="slider-head">
+                  <span>Modular decoupling (Simon 1962)</span>
+                  <output id="val-modularity" class="tabular-num">0.50</output>
+                </span>
+                <input id="input-modularity" type="range" min="0.05" max="0.95" step="0.05" value="0.50">
+              </label>
+
+              <label class="slider-row" for="input-buffers">
+                <span class="slider-head">
+                  <span>Extra buffer / safety layers</span>
+                  <output id="val-buffers" class="tabular-num">0.45</output>
+                </span>
+                <input id="input-buffers" type="range" min="0.0" max="1.0" step="0.05" value="0.45">
+              </label>
+
+              <label class="slider-row" for="input-window">
+                <span class="slider-head">
+                  <span>Time-to-impact window</span>
+                  <output id="val-window" class="tabular-num">1.00×</output>
+                </span>
+                <input id="input-window" type="range" min="0.3" max="2.0" step="0.05" value="1.00">
+              </label>
+            </div>
+
+            <div class="outputs-panel" aria-live="polite">
+              <div class="outputs-header">
+                <h4>Exploratory queue &amp; coupling outputs</h4>
+                <span id="output-regime" class="regime-label">Near saturation</span>
+              </div>
+              <div class="output-grid">
+                <div class="output-metric">
+                  <span>Utilization (ρᵥ = λ/μ)</span>
+                  <strong id="out-rho" class="tabular-num">1.40</strong>
+                </div>
+                <div class="output-metric">
+                  <span>Kingman delay index</span>
+                  <strong id="out-kingman" class="tabular-num">3.12</strong>
+                </div>
+                <div class="output-metric">
+                  <span>Triage shedding</span>
+                  <strong id="out-triage" class="tabular-num">28.6%</strong>
+                </div>
+                <div class="output-metric">
+                  <span>Coupling cascade risk</span>
+                  <strong id="out-cascade" class="tabular-num">0.42</strong>
+                </div>
+              </div>
+              <p id="output-diagnostic" class="output-diagnostic"></p>
+            </div>
+          </aside>
+        </div>
+        <p class="boundary-note">
+          <span aria-hidden="true">↳</span> This live projection illustrates mechanism interactions (Kingman variance, Perrow redundancy trap, and epistemic triage shedding). Historical epoch presets are qualitative illustrations—not estimated cross-era scores—while NIST NVD, LBNL Queued Up, and DTCC T+1 reflect documented operational ranges.
         </p>
       </section>
 
@@ -287,6 +439,37 @@
         <a class="text-link" href="../research/MEASUREMENT_REGISTER.csv">Open the full measurement register <span aria-hidden="true">→</span></a>
       </section>
 
+      <section class="section section-challenges" id="challenges" aria-labelledby="challenges-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">05 / Disproofs, counter-cases &amp; pilots</p>
+            <h2 id="challenges-title">Where the hypothesis breaks—and where to test it next.</h2>
+          </div>
+          <p class="section-intro">
+            Combining formal disproofs, prior-art overlaps, historical counter-cases,
+            and three contemporary bounded pilots (two overload queues, one falsifying control).
+          </p>
+        </div>
+        <div class="filter-row filter-row-compact">
+          <label class="search-label" for="challenge-search">
+            <span>Search challenges or pilots</span>
+            <input id="challenge-search" type="search" placeholder="Try “Kingman”, “Tokugawa”, “NVD” or “T+1”">
+          </label>
+          <label class="filter-label" for="challenge-type">
+            <span>Review lens</span>
+            <select id="challenge-type">
+              <option value="all">All findings</option>
+              <option value="disproof">Disproofs &amp; retired claims</option>
+              <option value="counter">Historical &amp; prior-art challenges</option>
+              <option value="pilot">Contemporary bounded pilots</option>
+            </select>
+          </label>
+        </div>
+        <p class="result-count" id="challenge-count" aria-live="polite"></p>
+        <div class="challenge-grid" id="challenge-grid"></div>
+        <a class="text-link" href="../research/CRITICAL_CHALLENGES_AND_EXPANSION.md">Read the full critical challenges &amp; expansion record <span aria-hidden="true">→</span></a>
+      </section>
+
       <section class="section section-guardrails" aria-labelledby="guardrails-title">
         <div class="guardrail-panel">
           <div class="guardrail-heading">
@@ -305,7 +488,7 @@
       <section class="section section-library" id="library" aria-labelledby="library-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">05 / Research library</p>
+            <p class="eyebrow">06 / Research library</p>
             <h2 id="library-title">Go from the map to the source documents.</h2>
           </div>
           <p class="section-intro">The written research records remain authoritative; this atlas is a navigable overview.</p>
@@ -318,6 +501,7 @@
           <a class="library-card" href="../research/LITERATURE_REVIEW_PROTOCOL.md"><span>Search &amp; screening</span><strong>Literature protocol</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/RESEARCH_EXPANSION.md"><span>Exploratory synthesis</span><strong>Mechanism map</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/PROPOSAL_AUDIT.md"><span>Claims &amp; methods</span><strong>Proposal audit</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../research/CRITICAL_CHALLENGES_AND_EXPANSION.md"><span>Disproofs &amp; bounded pilots</span><strong>Critical challenges</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/DATA_SOURCE_AUDIT.md"><span>Coverage &amp; licensing</span><strong>Data-source audit</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/MEASUREMENT_REGISTER.csv"><span>Candidate constructs</span><strong>Measurement register</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/TESTING_ROADMAP.md"><span>From question to test</span><strong>Testing roadmap</strong><span class="library-arrow" aria-hidden="true">↗</span></a>

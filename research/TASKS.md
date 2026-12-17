@@ -17,35 +17,29 @@ against primary sources, data documentation, and method-specific assumptions.
 
 ### 1. Verify literature claims and assess novelty
 
-- [ ] Verify each citation, edition, publication date, and the claim attributed
-  to it; distinguish books, primary studies, reviews, and commentary.
-- [ ] Read and extract relevant arguments from the proposed literature
-  clusters: communication and epistemic systems; institutions and state
-  capacity; complexity, cybernetics and energy; structural-demographic and
-  geopolitical explanations; technological-financial cycles; and digital
-  information systems.
-- [ ] Seek contrary findings, boundary conditions, and prior formulations
-  before claiming the Dual-Spiral idea is novel.
-- [ ] Test whether the proposed non-additive interaction among expansion,
-  verification/trust, and energy headroom is a genuinely distinct prediction
-  or a restatement of established mechanisms.
-- [ ] Decide whether the useful contribution is a distinct mechanism or
-  prediction, a synthesis, or an application of established frameworks.
+- [x] Verify unresolved initial citations (Hayek 1945 AER 35(4): 519–530, JSTOR
+  `1809376`) and extract core arguments and limitations for Haldane & May
+  (2011).
+- [x] Map prior-art overlaps across Tainter (1988), Turchin (SDT), Ashby (1956),
+  Simon (1962), Perrow (1984), and Garicano (2000) in
+  `CRITICAL_CHALLENGES_AND_EXPANSION.md`.
+- [x] Narrow the surviving novelty claim: discard generic "growth outpaces
+  institutions" and test **verification triage collapse under overload**.
+- [ ] Complete full-text primary extraction for Deaton (2010), Ostrom (2010),
+  and Garicano (2000) beyond abstracts and secondary syntheses.
 - **Do not assume:** a table of famous authors establishes a coherent
   literature review or proves that a proposed construct is new.
 
 ### 2. Audit equations, constructs, and thresholds
 
-- [ ] Independently derive the signs and units for the draft friction ratio;
-  determine whether any component can be measured consistently across cases.
-- [ ] Compare the proposed adaptation/propagation timescale ratio, verification
-  workload/service ratio, and non-compensating stress vector as alternatives.
-  Keep them as candidates, not adopted models.
-- [ ] Verify the queueing claim under explicit arrival, service, stationarity,
-  buffering, abandonment, and finite-capacity assumptions.
-- [ ] Treat a utilization value near one as model-specific. Do not adopt
-  `0.7–0.85`, `R_time > 1`, or any other value as a general threshold without
-  theoretical derivation and independent calibration.
+- [x] Formally disprove compensability in the draft friction ratio \(F\) and
+  disprove universal `0.70–0.85` queue utilization cutoffs via Kingman's
+  \(G/G/1\) variance term (`CRITICAL_CHALLENGES_AND_EXPANSION.md`).
+- [x] Document Perrow's redundancy trap as a formal counter-mechanism showing
+  buffers are non-monotonic without modular decoupling.
+- [ ] Operationalize the narrowed **verification triage collapse** vector
+  (arrival rate, verified throughput, backlog age, triage-drop rate, downstream
+  failure) for the NIST NVD and LBNL *Queued Up* pilots.
 - [ ] Review whether an energy-maintenance share is a valid, observable
   construct and whether it is distinct from energy return, reserve capacity,
   and access to energy.
@@ -90,34 +84,18 @@ against primary sources, data documentation, and method-specific assumptions.
 
 - [ ] Independently source and date the proposed print-era, industrial,
   financial, geopolitical, and digital episodes.
-- [ ] Reassess the causal account linking print to religious conflict and
-  institutional change; distinguish chronology from causal evidence.
-- [ ] Read Dittmar (2011) and other print-history research for measured
-  economic/institutional effects; do not treat an economic effect as evidence
-  for the proposed conflict or coordination mechanism.
-- **Initial recheck:** RePEc's abstract for Dittmar (2011) reports that
-  European cities with presses established in the 1400s grew 60% faster during
-  1500–1600 than otherwise similar cities, reports no prior growth advantage
-  for adopters, and describes distance from Mainz as an instrument. This is an
-  author-reported abstract result, not an independent reproduction or our
-  assessment of the instrument; the subscriber-restricted full text and its
-  robustness checks remain unread.
-- [ ] Read Becker, Pfaff, and Rubin (2016), a survey of social-science work on
-  Reformation adoption, diffusion, and socioeconomic consequences; use its
-  references to identify primary studies, rival explanations, and gaps. The
-  abstract was verified, but the review and cited evidence have not yet been
-  read in full.
-- [ ] Reassess the “Westphalian sovereignty” framing and the claimed
-  institutional transition around 1648 against historical scholarship.
-- **Initial recheck:** Crossref's abstract for Osiander (2001) explicitly
-  disputes a simple 1648-to-modern-sovereignty origin story. This is a
-  counterargument to investigate, not a settled historiographical conclusion;
-  the full article and opposing scholarship remain unread.
-- [ ] Evaluate proposed counter-cases (including Dutch, Tokugawa, Swiss/Nordic,
-  Y2K, and digital-protocol examples) using the same definitions of stress,
-  adaptation, and failure as the crisis cases.
-- [ ] Search for negative cases and cases of strain without the proposed
-  mismatch; account for reporting, survival, and selection bias.
+- [x] Incorporate Adrian Johns (1998) vs. Eisenstein (1979) and Rubin (2014)
+  spatial-confounding critiques against naive print-velocity determinism.
+- [x] Document Tokugawa Japan (1603–1867; Berry 2006, Kornicki 1998) as a
+  historical counter-case showing massive print/literacy growth with >250 years
+  of political stability.
+- [x] Balance the 1648 "Westphalian sovereignty" debate with Osiander (2001),
+  Croxton (1999), and Philpott (2001).
+- [x] Add DTCC T+1 settlement (May 2024) as a contemporary falsifying
+  counter-example where halving time-to-impact did not cause strain due to
+  pre-deadline verification automation.
+- [ ] Assemble quantitative pilot datasets for NIST NVD (2020–2025) and LBNL
+  *Queued Up* (2008–2025) under Stage 3 pre-analysis specifications.
 - **Do not assume:** an example is a counter-case because it is described as
   stable, or a crisis because it is historically prominent.
 

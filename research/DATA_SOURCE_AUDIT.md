@@ -70,20 +70,25 @@ selecting and obtaining data.
 
 ### Incunabula Short Title Catalogue (ISTC) and Universal Short Title Catalogue (USTC)
 
-- **Source checked:** the proposed CERL ISTC search endpoint returned an
-  anti-bot challenge in this environment; the USTC home page request timed
-  out. No catalogue records or reuse terms were independently examined.
+- **Source checked:** Secondary documentation for the University of St Andrews
+  [Universal Short Title Catalogue (USTC)](https://www.ustc.ac.uk/) retrieved on
+  17 December 2026; CERL ISTC search remained blocked by an anti-bot challenge.
+- **What the source owner says:** USTC covers early modern European print from
+  1450 to 1700, tracking over 1.6 million distinct print editions across >20
+  languages and millions of surviving copies. Public web search is free, but
+  site terms prohibit automated harvesting, text/data mining (TDM), and AI
+  training without explicit institutional permission
+  (`research-data@st-andrews.ac.uk`).
 - **Research relevance:** possible bibliographic evidence for early printed
   editions and locations, if the data definitions and record coverage support
   the target question.
 - **Limits to check:** catalogue inclusion, editions versus copies, date and
-  location uncertainty, surviving-copy and cataloguing bias, data export/API
-  availability, citation requirements and reuse terms. Counts of recorded
-  editions are not equivalent to circulation, readership, transmission speed
-  or trust.
-- **Disposition:** not yet verified or approved. Seek the official project
-  documentation and data-use terms directly; do not scrape or redistribute
-  records based on the blocked page.
+  location uncertainty, surviving-copy and cataloguing bias, and permission for
+  bulk export. Counts of recorded editions are not equivalent to circulation,
+  readership, transmission speed or trust.
+- **Disposition:** USTC scope and restrictive TDM terms verified; ISTC remains
+  unverified. Request formal data access from St Andrews before any bulk
+  extraction; do not scrape.
 
 ### World Values Survey (WVS)
 
@@ -124,12 +129,65 @@ selecting and obtaining data.
 5. Do not infer “no conflict,” “no response,” or “no information” from absent
    catalogue or administrative records.
 
+## Newly audited contemporary & institutional datasets (2nd pass, 17 Dec 2026)
+
+### Varieties of Democracy (V-Dem Dataset v16)
+
+- **Source checked:** V-Dem v16 documentation and `vdemdata` release notes
+  (March 2026).
+- **What the source owner says:** V-Dem v16 covers 179 countries through 2025
+  (with historical series back to 1789 for select polities), spanning 531
+  indicators, 251 indices, and 62 external indicators (CSV, R, Stata, SPSS).
+  Distributed under **CC BY-SA**.
+- **Research relevance:** Candidate institutional-constraint, media-censorship,
+  and state-impartiality context variables.
+- **Limits to check:** Expert-coded latent ratings include rater uncertainty
+  and retrospective framing; CC BY-SA share-alike terms require any bundled
+  derivative dataset to carry compatible share-alike licensing.
+
+### NIST National Vulnerability Database (NVD) & CISA KEV / VulnCheck Audits
+
+- **Source checked:** NIST NVD announcements, VulnCheck 2024 backlog audits,
+  and Cloud Security Alliance / industry summaries (checked 17 Dec 2026).
+- **What the records show:** Following a February 2024 processing disruption and
+  a +263% surge in CVE submissions (2020–2025), 93.4% of newly submitted CVEs
+  were unanalyzed by May 2024 (including 55.9% of weaponized CVEs and 50.8% of
+  KEVs) and 72.4% remained unanalyzed by September 2024. Despite a +45%
+  throughput increase in 2025 (~42,000 CVEs enriched), NIST formally moved
+  ~29,000 legacy CVEs to `"not scheduled"` and adopted risk-based triage.
+- **Disposition:** Strongest candidate Stage-1 bounded pilot for verification
+  queue overload and epistemic triage collapse.
+
+### LBNL *Queued Up* Grid Interconnection Queue Dataset (2025 & 2026 Editions)
+
+- **Source checked:** Lawrence Berkeley National Laboratory (`emp.lbl.gov/queues`)
+  2025 and 2026 report documentation (data through end of 2024 and 2025).
+- **What the source owner says:** Project-level Excel dataset + codebook across
+  7 U.S. ISOs/RTOs and non-ISO balancing authorities (~2.06 TW active capacity
+  across ~8,200 projects at end-2025; median wait time 55 months in 2024 vs.
+  <2 years in 2008; 70%–77% historical withdrawal rate).
+- **Limits to check:** Speculative duplicate queue filings create endogenous
+  arrival inflation; FERC Order 2023 cluster reforms introduce structural regime
+  breaks.
+- **Disposition:** Strong candidate pilot for queue delay, withdrawal
+  abandonment, and endogenous arrival confounding.
+
+### DTCC / SEC U.S. Securities T+1 Settlement Transition (May 2024)
+
+- **Source checked:** DTCC T+1 post-implementation operational reports (May–July
+  2024).
+- **What the records show:** Same-day trade affirmation jumped from ~73%
+  (Jan 2024) to 94.55% (May 29, 2024); CNS fail rate was 1.90% (below the
+  2.01% May T+2 average), DTC non-CNS fails were 2.92% (below 3.24%), and NSCC
+  clearing fund requirements fell 29% (-$3.7B).
+- **Disposition:** Essential falsifying counter-example showing that halving
+  time-to-impact does not produce strain when pre-deadline verification is
+  automated.
+
 ## Not yet audited
 
 The pasted proposal also names Clio Infra, railway and telegraph statistical
-abstracts, historical financial series, energy datasets, BIS, FRED, V-Dem,
-Our World in Data, IEA and other sources. Their current versions, exact
-variable definitions, coverage, licences and reproducibility conditions
-remain unverified. V-Dem's official pages returned 403 in this pass; this is
-an access limitation, not evidence about the dataset's terms. Audit each
-selected source at the point of use.
+abstracts, historical financial series, energy datasets, BIS, FRED, Our World
+in Data, IEA and other sources. Their current versions, exact variable
+definitions, coverage, licences and reproducibility conditions remain
+unverified. Audit each selected source at the point of use.

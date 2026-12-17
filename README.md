@@ -62,6 +62,7 @@ Information transmission speed is not decision speed, verification speed, settle
 - `research/LITERATURE_REVIEW_PROTOCOL.md`: reproducible protocol for a future literature review.
 - `research/RESEARCH_EXPANSION.md`: exploratory synthesis, mechanism map and critical questions.
 - `research/PROPOSAL_AUDIT.md`: source and methods audit of the new research suggestions.
+- `research/CRITICAL_CHALLENGES_AND_EXPANSION.md`: mathematical/historical disproofs, prior-art novelty audit, counter-cases, and bounded empirical pilot feasibility.
 - `research/TESTING_ROADMAP.md`: staged plan for selecting and testing an empirical pilot.
 - `research/TASKS.md`: verification backlog derived from new research suggestions.
 - `research/DATA_SOURCE_AUDIT.md`: source-level checks for candidate historical and conflict datasets.
