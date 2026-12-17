@@ -1,0 +1,351 @@
+{
+  "generated_utc": "2026-12-17T08:18:11.175Z",
+  "timeline_root": 1,
+  "epistemic_note": "Single empirical timeline root; distinct institutional domains and analytical lenses yield divergent effects (dual-track triage, policy latency, right-censoring bias, thermodynamic latency-accuracy trade-offs).",
+  "pilot1_nvd": {
+    "annualSummary": [
+      {
+        "year": 2019,
+        "non_rejected": 16107,
+        "analyzed_or_modified": 15846,
+        "unanalyzed_or_deferred": 261,
+        "backlog_share_pct": 1.62,
+        "kev_count": 119,
+        "kev_unanalyzed": 0
+      },
+      {
+        "year": 2020,
+        "non_rejected": 19405,
+        "analyzed_or_modified": 19058,
+        "unanalyzed_or_deferred": 347,
+        "backlog_share_pct": 1.79,
+        "kev_count": 146,
+        "kev_unanalyzed": 0
+      },
+      {
+        "year": 2021,
+        "non_rejected": 22620,
+        "analyzed_or_modified": 22318,
+        "unanalyzed_or_deferred": 302,
+        "backlog_share_pct": 1.34,
+        "kev_count": 216,
+        "kev_unanalyzed": 0
+      },
+      {
+        "year": 2022,
+        "non_rejected": 26469,
+        "analyzed_or_modified": 25967,
+        "unanalyzed_or_deferred": 502,
+        "backlog_share_pct": 1.9,
+        "kev_count": 135,
+        "kev_unanalyzed": 0
+      },
+      {
+        "year": 2023,
+        "non_rejected": 30680,
+        "analyzed_or_modified": 29028,
+        "unanalyzed_or_deferred": 1650,
+        "backlog_share_pct": 5.38,
+        "kev_count": 169,
+        "kev_unanalyzed": 0
+      },
+      {
+        "year": 2024,
+        "non_rejected": 38520,
+        "analyzed_or_modified": 29875,
+        "unanalyzed_or_deferred": 8641,
+        "backlog_share_pct": 22.43,
+        "kev_count": 170,
+        "kev_unanalyzed": 0
+      },
+      {
+        "year": 2025,
+        "non_rejected": 43776,
+        "analyzed_or_modified": 26068,
+        "unanalyzed_or_deferred": 17696,
+        "backlog_share_pct": 40.42,
+        "kev_count": 197,
+        "kev_unanalyzed": 1
+      },
+      {
+        "year": 2026,
+        "non_rejected": 108094,
+        "analyzed_or_modified": 42553,
+        "unanalyzed_or_deferred": 55970,
+        "backlog_share_pct": 51.78,
+        "kev_count": 257,
+        "kev_unanalyzed": 8
+      }
+    ],
+    "avgVerifiedPre2024": 22443,
+    "analyzed2024": 29875,
+    "analyzed2025": 26068,
+    "analyzed2026": 42553,
+    "throughputRebound2025To2026Pct": 63.2,
+    "arrivalsJump2025To2026Pct": 146.9,
+    "dualTrack2024_2026": {
+      "kevAnalyzed": 615,
+      "kevUnanalyzed": 9,
+      "kevUnanalyzedPct": 1.44,
+      "nonKevAnalyzed": 97881,
+      "nonKevUnanalyzed": 82298,
+      "nonKevUnanalyzedPct": 45.68,
+      "nonKevVsKevBacklogOddsRatio": 54.5,
+      "ci95": [
+        28.7,
+        103.4
+      ]
+    },
+    "peakBacklogMonth": {
+      "month": "2026-11",
+      "total": 17737,
+      "non_rejected": 17210,
+      "analyzed_or_modified": 3335,
+      "awaiting_or_undergoing": 4367,
+      "deferred": 6706,
+      "kev_total": 35,
+      "kev_unanalyzed": 2,
+      "backlog_share": 0.6434,
+      "partial_month": false
+    }
+  },
+  "pilot2_arxiv": {
+    "trainWindow": "2012-01..2022-11",
+    "evalWindow": "2022-12..2026-11",
+    "preLlmTrainR2Log": 0.9312,
+    "preLlmMonthlyGrowthPct": 0.724,
+    "preLlmAnnualizedGrowthPct": 9.05,
+    "postLlmAnnualizedGrowthPct": 22.64,
+    "cumulativeExcessSubmissionsOverNullM0": 131854,
+    "last12MonthsEval": [
+      {
+        "month": "2025-12",
+        "observed": 25075,
+        "baseline_m0": 22114,
+        "excess": 2961,
+        "excess_pct": 13.4
+      },
+      {
+        "month": "2026-01",
+        "observed": 23286,
+        "baseline_m0": 22274,
+        "excess": 1012,
+        "excess_pct": 4.5
+      },
+      {
+        "month": "2026-02",
+        "observed": 24290,
+        "baseline_m0": 22435,
+        "excess": 1855,
+        "excess_pct": 8.3
+      },
+      {
+        "month": "2026-03",
+        "observed": 30045,
+        "baseline_m0": 22598,
+        "excess": 7447,
+        "excess_pct": 33
+      },
+      {
+        "month": "2026-04",
+        "observed": 28197,
+        "baseline_m0": 22761,
+        "excess": 5436,
+        "excess_pct": 23.9
+      },
+      {
+        "month": "2026-05",
+        "observed": 31604,
+        "baseline_m0": 22926,
+        "excess": 8678,
+        "excess_pct": 37.9
+      },
+      {
+        "month": "2026-06",
+        "observed": 32040,
+        "baseline_m0": 23092,
+        "excess": 8948,
+        "excess_pct": 38.7
+      },
+      {
+        "month": "2026-07",
+        "observed": 29652,
+        "baseline_m0": 23260,
+        "excess": 6392,
+        "excess_pct": 27.5
+      },
+      {
+        "month": "2026-08",
+        "observed": 31173,
+        "baseline_m0": 23428,
+        "excess": 7745,
+        "excess_pct": 33.1
+      },
+      {
+        "month": "2026-09",
+        "observed": 40363,
+        "baseline_m0": 23598,
+        "excess": 16765,
+        "excess_pct": 71
+      },
+      {
+        "month": "2026-10",
+        "observed": 42152,
+        "baseline_m0": 23769,
+        "excess": 18383,
+        "excess_pct": 77.3
+      },
+      {
+        "month": "2026-11",
+        "observed": 41912,
+        "baseline_m0": 23941,
+        "excess": 17971,
+        "excess_pct": 75.1
+      }
+    ],
+    "oct2026PolicyCheck": {
+      "sep2026": 40363,
+      "oct2026": 42152,
+      "nov2026": 41912,
+      "dec2026Partial": 25150,
+      "octMinusSepPct": 4.43,
+      "novMinusSepPct": 3.84
+    }
+  },
+  "pilot3_openalex": {
+    "totalRetractedAllYears": 91872,
+    "peak2022": {
+      "year": 2022,
+      "total_works": 9996974,
+      "retracted_works": 14811,
+      "retracted_per_10k_works": 14.815,
+      "note": "Peak Hindawi / Wiley special-issue paper-mill retraction wave."
+    },
+    "denominatorJump2024To2026Pct": 89.9,
+    "y2024": {
+      "year": 2024,
+      "total_works": 10984791,
+      "retracted_works": 7230,
+      "retracted_per_10k_works": 6.582,
+      "note": "Right-censored: post-publication retraction detection typically lags 1–3+ years."
+    },
+    "y2025": {
+      "year": 2025,
+      "total_works": 14621111,
+      "retracted_works": 3729,
+      "retracted_per_10k_works": 2.55,
+      "note": "Right-censored: post-publication retraction detection typically lags 1–3+ years."
+    },
+    "y2026": {
+      "year": 2026,
+      "total_works": 20856652,
+      "retracted_works": 1226,
+      "retracted_per_10k_works": 0.588,
+      "note": "Right-censored: post-publication retraction detection typically lags 1–3+ years."
+    },
+    "slope2015To2022Per10kPerYr": 1.626,
+    "naiveSlope2022To2026Per10kPerYr": -3.266
+  },
+  "pilot4_thermodynamic_proofreading": {
+    "deltaE_kT": 2.5,
+    "eqErrorPct": 8.21,
+    "grid": [
+      {
+        "proofreading_steps_N": 1,
+        "free_energy_per_step_kT": 0.5,
+        "energy_per_item_kT": 0.5,
+        "min_error_rate_pct": 8.2085,
+        "latency_multiplier": 1,
+        "max_sustainable_arrival_rel": 1
+      },
+      {
+        "proofreading_steps_N": 1,
+        "free_energy_per_step_kT": 2,
+        "energy_per_item_kT": 2,
+        "min_error_rate_pct": 8.2085,
+        "latency_multiplier": 1,
+        "max_sustainable_arrival_rel": 1
+      },
+      {
+        "proofreading_steps_N": 1,
+        "free_energy_per_step_kT": 5,
+        "energy_per_item_kT": 5,
+        "min_error_rate_pct": 8.2085,
+        "latency_multiplier": 1,
+        "max_sustainable_arrival_rel": 1
+      },
+      {
+        "proofreading_steps_N": 2,
+        "free_energy_per_step_kT": 0.5,
+        "energy_per_item_kT": 1,
+        "min_error_rate_pct": 4.9787,
+        "latency_multiplier": 1.65,
+        "max_sustainable_arrival_rel": 0.606
+      },
+      {
+        "proofreading_steps_N": 2,
+        "free_energy_per_step_kT": 2,
+        "energy_per_item_kT": 4,
+        "min_error_rate_pct": 1.1109,
+        "latency_multiplier": 1.65,
+        "max_sustainable_arrival_rel": 0.606
+      },
+      {
+        "proofreading_steps_N": 2,
+        "free_energy_per_step_kT": 5,
+        "energy_per_item_kT": 10,
+        "min_error_rate_pct": 0.6738,
+        "latency_multiplier": 1.65,
+        "max_sustainable_arrival_rel": 0.606
+      },
+      {
+        "proofreading_steps_N": 4,
+        "free_energy_per_step_kT": 0.5,
+        "energy_per_item_kT": 2,
+        "min_error_rate_pct": 1.8316,
+        "latency_multiplier": 2.95,
+        "max_sustainable_arrival_rel": 0.339
+      },
+      {
+        "proofreading_steps_N": 4,
+        "free_energy_per_step_kT": 2,
+        "energy_per_item_kT": 8,
+        "min_error_rate_pct": 0.0203,
+        "latency_multiplier": 2.95,
+        "max_sustainable_arrival_rel": 0.339
+      },
+      {
+        "proofreading_steps_N": 4,
+        "free_energy_per_step_kT": 5,
+        "energy_per_item_kT": 20,
+        "min_error_rate_pct": 0.0045,
+        "latency_multiplier": 2.95,
+        "max_sustainable_arrival_rel": 0.339
+      },
+      {
+        "proofreading_steps_N": 6,
+        "free_energy_per_step_kT": 0.5,
+        "energy_per_item_kT": 3,
+        "min_error_rate_pct": 0.6738,
+        "latency_multiplier": 4.25,
+        "max_sustainable_arrival_rel": 0.235
+      },
+      {
+        "proofreading_steps_N": 6,
+        "free_energy_per_step_kT": 2,
+        "energy_per_item_kT": 12,
+        "min_error_rate_pct": 0.0004,
+        "latency_multiplier": 4.25,
+        "max_sustainable_arrival_rel": 0.235
+      },
+      {
+        "proofreading_steps_N": 6,
+        "free_energy_per_step_kT": 5,
+        "energy_per_item_kT": 30,
+        "min_error_rate_pct": 0,
+        "latency_multiplier": 4.25,
+        "max_sustainable_arrival_rel": 0.235
+      }
+    ]
+  }
+}

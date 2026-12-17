@@ -45,3 +45,34 @@ Use descriptive filenames and document formats, units, date conventions,
 geographic scope and version. Keep raw, intermediate and analysis-ready
 materials clearly distinguishable. Exclude generated, temporary, cached and
 restricted files from version control as appropriate.
+
+## Ingested public empirical datasets (Retrieved 2026-12-17 UTC)
+
+Reproducible ingestion script: `data/fetch_empirical_pilots.mjs`.
+
+1. **NIST National Vulnerability Database (NVD) CVE 2.0 Annual Feeds (2019–2026)**
+   - **Derived census:** `data/nvd_backlog_timeseries.json`
+   - **Source URL:** `https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{2019..2026}.json.gz`
+   - **Licence:** US Federal Government Public Domain (17 U.S.C. § 105)
+   - **Units & coverage:** Exact CVE publication counts, `vulnStatus` tallies (`Analyzed`, `Modified`, `Awaiting Analysis`, `Undergoing Analysis`, `Deferred`, `Rejected`), monthly rollups, and CISA KEV cross-checks from 2019-01 through 2026-12-10 feed snapshots.
+   - **Limitations:** Cross-sectional status snapshot as of Dec 2026; `lastModified - published` includes subsequent re-modifications; Feb 2024+ reflects NIST's documented shift toward selective prioritization rather than uniform queueing.
+
+2. **CISA Known Exploited Vulnerabilities (KEV) Catalog**
+   - **Raw unmodified copy:** `data/raw_cisa_kev_catalog.json` (catalog version `2026.12.16`, 1,850 CVEs)
+   - **Source URL:** `https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json`
+   - **Licence:** US Federal Government Public Domain (17 U.S.C. § 105)
+   - **Units & coverage:** Confirmed actively exploited CVEs with `dateAdded` and remediation due dates.
+
+3. **arXiv Official Monthly Submissions (1991–2026)**
+   - **Raw unmodified copy:** `data/raw_arxiv_monthly_submissions.csv` (426 monthly rows)
+   - **Derived JSON:** `data/arxiv_monthly_submissions.json`
+   - **Source URL:** `https://arxiv.org/stats/get_monthly_submissions`
+   - **Publisher:** arXiv / Cornell University (public institutional usage statistics)
+   - **Limitations:** Final row (`2026-12`) is partial month-to-date as of 2026-12-17; measures raw submission arrivals rather than moderation delay or peer-review acceptance.
+
+4. **OpenAlex Global Works & Retracted Works by Publication Year (2000–2026)**
+   - **Derived JSON:** `data/openalex_retractions_timeseries.json`
+   - **Source URLs:** `https://api.openalex.org/works?filter=is_retracted:true&group_by=publication_year` and `https://api.openalex.org/works?group_by=publication_year`
+   - **Licence:** CC0 1.0 Universal Public Domain Dedication
+   - **Limitations:** Grouped by `publication_year` rather than `retraction_year`, creating 1–4 year right-censoring in 2024–2026; indexed `total_works` jumped sharply in 2025–2026 (14.6M and 20.9M vs 11.0M in 2024), creating a corpus-expansion denominator shift.
+

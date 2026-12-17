@@ -37,12 +37,12 @@ against primary sources, data documentation, and method-specific assumptions.
   \(G/G/1\) variance term (`CRITICAL_CHALLENGES_AND_EXPANSION.md`).
 - [x] Document Perrow's redundancy trap as a formal counter-mechanism showing
   buffers are non-monotonic without modular decoupling.
-- [ ] Operationalize the narrowed **verification triage collapse** vector
+- [x] Operationalize the narrowed **verification triage collapse** vector
   (arrival rate, verified throughput, backlog age, triage-drop rate, downstream
-  failure) for the NIST NVD and LBNL *Queued Up* pilots.
-- [ ] Review whether an energy-maintenance share is a valid, observable
-  construct and whether it is distinct from energy return, reserve capacity,
-  and access to energy.
+  failure) for the NIST NVD + CISA KEV pilot (`models/EMPIRICAL_PILOT_RESULTS.md`).
+- [x] Review energy-verification coupling via Hopfield (1974), McKeithan (1995),
+  and Thermodynamic Uncertainty Relations (`research/CROSS_DOMAIN_FRONTIERS.md`,
+  Pilot 4), disproving mutual compensability in draft $F$.
 - **Do not assume:** dimensional cleanliness alone proves construct validity,
   causality, or a critical threshold.
 
@@ -94,8 +94,17 @@ against primary sources, data documentation, and method-specific assumptions.
 - [x] Add DTCC T+1 settlement (May 2024) as a contemporary falsifying
   counter-example where halving time-to-impact did not cause strain due to
   pre-deadline verification automation.
-- [ ] Assemble quantitative pilot datasets for NIST NVD (2020–2025) and LBNL
-  *Queued Up* (2008–2025) under Stage 3 pre-analysis specifications.
+- [x] Assemble quantitative pilot datasets for NIST NVD + CISA KEV (2019–2026),
+  arXiv (1991–2026), and OpenAlex retractions (2000–2026) under Stage 3
+  pre-analysis specifications (`data/fetch_empirical_pilots.mjs`,
+  `models/run_empirical_tests.mjs`); LBNL *Queued Up* remains scoped for future
+  interconnection-queue ingestion.
+- **Print / Cross-Era Scope Note:** Also remember **timeline root is 1**
+  (one continuous shared historical/empirical timeline), but the **viewpoints and
+  each domain's research are different**, so remain rigorously open-minded on
+  **all effects produced**—including stabilizing institutional adaptations,
+  pre-deadline automation, selective express-lane triage, delayed policy breaks,
+  and null results—rather than forcing every window to confirm strain.
 - **Do not assume:** an example is a counter-case because it is described as
   stable, or a crisis because it is historically prominent.
 
@@ -111,8 +120,9 @@ against primary sources, data documentation, and method-specific assumptions.
   design-specific decision criteria.
 - [ ] Distinguish predictive precedence, causal identification, interaction
   effects, robustness, measurement reliability, and incremental value.
-- [ ] Maintain a failed-tests ledger if empirical analyses begin; record
-  null, reversed, fragile, and inconclusive results rather than pruning them.
+- [x] Maintain a failed-tests ledger (`models/FAILED_TESTS_LEDGER.md`) recording
+  null, reversed, artifact-confounded, and disconfirming empirical results (`FT-01`
+  through `FT-06`) rather than pruning them.
 - **Do not assume:** Granger precedence establishes causality, a factor
   analysis validates constructs, or one composite score can fairly represent
   every competing theory.

@@ -30,26 +30,23 @@ Complex systems may experience increasing coordination strain when the rate at w
 
 These windows are candidates, not proof of a common mechanism.
 
-## Initial proposed friction ratio
+## Initial proposed friction ratio (Formally Retired)
 
 \[
 F = \frac{V \cdot S_{\text{norm}}}{I \cdot E_{\text{buffer}} \cdot T}
 \]
-The labels initially refer to coordination velocity, normalized scale, institutional latency, energy headroom and epistemic trust. This expression is not validated. Every variable requires an operational definition, dimensional analysis, defensible normalization and empirical calibration. The suggested threshold F > 1 has no established scientific status. The project may replace or reject the equation.
-
-There is a currently unresolved direction problem: if I denotes institutional latency, placing it in the denominator makes higher latency lower F, contrary to the proposed friction interpretation. The expression must not be calculated or interpreted as a finding unless its component definitions, signs, dimensions and measurement model are resolved. It may be discarded.
-
-Information transmission speed is not decision speed, verification speed, settlement finality or institutional adaptation. Institutional latency and institutional capacity are distinct constructs.
+This draft expression has been **formally audited and retired (`models/FAILED_TESTS_LEDGER.md` FT-01)**: placing latency in the denominator reverses directionality, symmetric multiplication falsely implies energy reserves can cancel missing verification time (disproved via Hopfield kinetic proofreading in `research/CROSS_DOMAIN_FRONTIERS.md`), and universal utilization cutoffs fail under Kingman queueing variance (`research/CRITICAL_CHALLENGES_AND_EXPANSION.md`). Empirical testing tracks the **component vector** separately (arrival rate, verified throughput, backlog age, triage abandonment, and downstream failures).
 
 ## Principles
 
 - Falsifiability takes priority over confirmation.
 - Compare credible competing explanations and null models.
+- Maintain a shared chronological spine (`timeline root = 1`) while staying open-minded to divergent mechanisms and effects across domains and viewpoints.
 - Distinguish observed, derived, estimated, interpreted and projected information.
 - Preserve source provenance, units, transformations and uncertainty.
 - Avoid retrospective fitting, arbitrary scores and unsupported causal claims.
 - Use out-of-sample tests where feasible.
-- Publish negative, inconclusive and contradictory results.
+- Publish negative, inconclusive and contradictory results (`models/FAILED_TESTS_LEDGER.md`).
 - Respect third-party copyright, privacy and dataset terms.
 - Keep the research independent of commercial or ideological objectives.
 
@@ -63,17 +60,20 @@ Information transmission speed is not decision speed, verification speed, settle
 - `research/RESEARCH_EXPANSION.md`: exploratory synthesis, mechanism map and critical questions.
 - `research/PROPOSAL_AUDIT.md`: source and methods audit of the new research suggestions.
 - `research/CRITICAL_CHALLENGES_AND_EXPANSION.md`: mathematical/historical disproofs, prior-art novelty audit, counter-cases, and bounded empirical pilot feasibility.
+- `research/CROSS_DOMAIN_FRONTIERS.md`: thermodynamic kinetic-proofreading proof, immunology, AI model collapse, arXiv/OpenAlex, NVD/KEV, and LEO orbital synthesis.
 - `research/TESTING_ROADMAP.md`: staged plan for selecting and testing an empirical pilot.
-- `research/TASKS.md`: verification backlog derived from new research suggestions.
+- `research/TASKS.md`: verification backlog derived from research suggestions and empirical audits.
 - `research/DATA_SOURCE_AUDIT.md`: source-level checks for candidate historical and conflict datasets.
 - `research/MEASUREMENT_REGISTER.csv`: candidate constructs, indicators and operationalization status.
+- `data/fetch_empirical_pilots.mjs` & `data/README.md`: reproducible public-domain data ingestion and provenance log (NIST NVD, CISA KEV, arXiv, OpenAlex).
+- `models/stage3_pilot_spec.md`, `models/run_empirical_tests.mjs`, `models/EMPIRICAL_PILOT_RESULTS.md` & `models/FAILED_TESTS_LEDGER.md`: Stage 3 quantitative tests, null-model comparisons, and disconfirmations.
 - `visualization/README.md`: software choice, scope and maintenance rules for the visual research atlas.
-- `visualization/index.html`: interactive, dependency-free research atlas for candidate windows, the mechanism map, evidence status and measures.
+- `visualization/index.html`: interactive, dependency-free research atlas for candidate windows, live 3D dual-spiral explorer, evidence checks and measures.
 - `visualization/PRD.md`: users, product scope, functional requirements and acceptance criteria.
 - `visualization/DESIGN_SPEC.md`: information architecture, visual language, interaction and accessibility.
 - `visualization/TECHNICAL_SPEC.md`: implementation architecture, content model, safety and validation.
 - `references/README.md`: source-register and citation requirements.
-- `references/SCOPING_BIBLIOGRAPHY.md`: initial, explicitly non-systematic source leads and verification status.
+- `references/SCOPING_BIBLIOGRAPHY.md`: initial source leads and verification status across historical, network, thermodynamic, biological, and AI literature.
 - `data/README.md`: data provenance, rights and handling policy.
 - `models/README.md`: model-development and validation gate.
 

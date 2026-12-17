@@ -9,6 +9,7 @@
     >
     <title>Research Atlas | Dual-Spiral Hypothesis</title>
     <link rel="stylesheet" href="./styles.css">
+    <script src="./empirical_data.js" defer></script>
     <script src="./app.js" defer></script>
   </head>
   <body>
@@ -127,8 +128,12 @@
         </div>
 
         <div class="epoch-bar" role="tablist" aria-label="Epoch and empirical pilot presets">
-          <button type="button" class="epoch-tab is-active" data-preset="all" aria-selected="true">All epochs &amp; pilots</button>
-          <button type="button" class="epoch-tab" data-preset="nvd" aria-selected="false">2024–25 · NIST NVD</button>
+          <button type="button" class="epoch-tab is-active" data-preset="all" aria-selected="true">All epochs &amp; frontiers</button>
+          <button type="button" class="epoch-tab" data-preset="nvd" aria-selected="false">2019–26 · NIST NVD + KEV</button>
+          <button type="button" class="epoch-tab" data-preset="arxiv" aria-selected="false">2012–26 · arXiv Surge</button>
+          <button type="button" class="epoch-tab" data-preset="openalex" aria-selected="false">2012–26 · Retractions &amp; AI</button>
+          <button type="button" class="epoch-tab" data-preset="proofreading" aria-selected="false">Physics &amp; Immune · Hopfield/TUR</button>
+          <button type="button" class="epoch-tab" data-preset="orbital" aria-selected="false">LEO Space · Starlink/ESA</button>
           <button type="button" class="epoch-tab" data-preset="queued" aria-selected="false">2008–25 · Grid Queues</button>
           <button type="button" class="epoch-tab" data-preset="t1" aria-selected="false">2024 · DTCC T+1 Control</button>
           <button type="button" class="epoch-tab" data-preset="tokugawa" aria-selected="false">1603–1867 · Tokugawa</button>
@@ -144,9 +149,14 @@
               <div class="stage-meta">
                 <span id="preset-badge" class="stage-state-label">Multi-epoch overlay</span>
                 <span class="meta-sep" aria-hidden="true">·</span>
-                <span id="preset-basis" class="stage-basis">Drag sphere to rotate · click any shell</span>
+                <span id="preset-basis" class="stage-basis">History Origin (Root 1) · drag to rotate · click any node</span>
               </div>
               <div class="stage-actions">
+                <div class="view-switch" role="group" aria-label="Visualization geometry mode">
+                  <button type="button" class="sim-btn is-active" data-stage-view="combined" aria-pressed="true">3D Spiral + Hist</button>
+                  <button type="button" class="sim-btn" data-stage-view="histogram2d" aria-pressed="false">Spiral Histogram</button>
+                  <button type="button" class="sim-btn" data-stage-view="spiral3d" aria-pressed="false">3D Spirals</button>
+                </div>
                 <button type="button" class="sim-btn" id="sim-play-btn">Pause orbit</button>
                 <button type="button" class="sim-btn" id="sim-step-btn">Step cycle</button>
                 <button type="button" class="sim-btn" id="sim-reset-btn">Reset preset</button>
@@ -154,26 +164,31 @@
             </div>
 
             <div class="canvas-frame">
-              <canvas id="spiral-canvas" width="760" height="460" aria-label="Interactive 3D spherical Dual-Spiral simulation stage"></canvas>
+              <canvas id="spiral-canvas" width="760" height="460" aria-label="Interactive Dual-Spiral and Spiral Histogram simulation stage showing outward and inward spirals from Timeline Root 1, quantitative radial histogram bars, and intersection points"></canvas>
               <div class="canvas-legend" aria-hidden="true">
-                <span><i class="swatch swatch-demand"></i> Demand spiral (arrivals &amp; coupling)</span>
-                <span><i class="swatch swatch-capacity"></i> Verified capacity core</span>
-                <span><i class="swatch swatch-backlog"></i> Backlog / cascade stress</span>
-                <span><i class="swatch swatch-triage"></i> Triage shedding (unverified)</span>
+                <span><i class="swatch swatch-origin"></i> History Origin (Root 1 · t₀)</span>
+                <span><i class="swatch swatch-demand"></i> Outward spiral &amp; demand bars (λ)</span>
+                <span><i class="swatch swatch-capacity"></i> Inward spiral &amp; verified bars (μ)</span>
+                <span><i class="swatch swatch-backlog"></i> Intersection points (∩ crossings)</span>
+                <span><i class="swatch swatch-triage"></i> Excess / backlog / triage shear</span>
               </div>
             </div>
 
             <div class="trajectory-panel">
               <div class="trajectory-header">
-                <strong>Input vs. verified throughput across 24 cycles</strong>
-                <span class="trajectory-note">Shows burstiness spikes ($c_a^2$) &amp; backlog/triage gap</span>
+                <div>
+                  <strong id="traj-title">Input vs. verified throughput across 24 cycles</strong>
+                  <span id="traj-note" class="trajectory-note">Shows burstiness spikes (c²ₐ) &amp; backlog/triage gap</span>
+                </div>
+                <button type="button" class="sim-btn sim-btn-compact" id="traj-mode-btn" hidden>Switch to simulated queue</button>
               </div>
-              <canvas id="trajectory-canvas" width="760" height="150" aria-label="24-cycle arrival, verified throughput, and backlog trajectory chart"></canvas>
+              <canvas id="trajectory-canvas" width="760" height="165" aria-label="Arrival, verified throughput, and empirical telemetry chart"></canvas>
             </div>
           </div>
 
           <aside class="spiral-controls-col" aria-label="Simulation inputs and research outputs">
             <div class="preset-summary-box">
+              <p id="preset-lens" class="preset-lens">Timeline root 1 · Open-effects cross-domain overlay</p>
               <h3 id="preset-title">All Epochs &amp; Bounded Pilots</h3>
               <p id="preset-description"></p>
             </div>
@@ -252,13 +267,21 @@
                   <span>Coupling cascade risk</span>
                   <strong id="out-cascade" class="tabular-num">0.42</strong>
                 </div>
+                <div class="output-metric">
+                  <span>Proofreading stages (N)</span>
+                  <strong id="out-proofread" class="tabular-num">3 steps</strong>
+                </div>
+                <div class="output-metric">
+                  <span>Hopfield error bound</span>
+                  <strong id="out-error" class="tabular-num">0.30%</strong>
+                </div>
               </div>
               <p id="output-diagnostic" class="output-diagnostic"></p>
             </div>
           </aside>
         </div>
         <p class="boundary-note">
-          <span aria-hidden="true">↳</span> This live projection illustrates mechanism interactions (Kingman variance, Perrow redundancy trap, and epistemic triage shedding). Historical epoch presets are qualitative illustrations—not estimated cross-era scores—while NIST NVD, LBNL Queued Up, and DTCC T+1 reflect documented operational ranges.
+          <span aria-hidden="true">↳</span> Timeline root is 1, while each frontier tests a distinct mechanism: real public census trajectories (NIST NVD + CISA KEV 2019–2026, arXiv 2012–2026, OpenAlex 2012–2026), Hopfield/McKeithan thermodynamic proofreading bounds, autonomous orbital avoidance, and illustrative historical epochs remain clearly separated.
         </p>
       </section>
 
@@ -502,6 +525,12 @@
           <a class="library-card" href="../research/RESEARCH_EXPANSION.md"><span>Exploratory synthesis</span><strong>Mechanism map</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/PROPOSAL_AUDIT.md"><span>Claims &amp; methods</span><strong>Proposal audit</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/CRITICAL_CHALLENGES_AND_EXPANSION.md"><span>Disproofs &amp; bounded pilots</span><strong>Critical challenges</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../research/CROSS_DOMAIN_FRONTIERS.md"><span>Physics, bio, AI &amp; space</span><strong>Cross-domain frontiers</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../models/EMPIRICAL_PILOT_RESULTS.md"><span>NVD, arXiv, OpenAlex &amp; TUR</span><strong>Empirical pilot results</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../models/FAILED_TESTS_LEDGER.md"><span>FT-01 through FT-06</span><strong>Failed-tests ledger</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../models/stage3_pilot_spec.md"><span>Dated null-model spec</span><strong>Stage 3 specification</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../data/nvd_backlog_timeseries.json"><span>Public census JSON</span><strong>NVD + KEV 2019–26 data</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../data/arxiv_monthly_submissions.json"><span>426-month CSV/JSON</span><strong>arXiv 1991–26 data</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/DATA_SOURCE_AUDIT.md"><span>Coverage &amp; licensing</span><strong>Data-source audit</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/MEASUREMENT_REGISTER.csv"><span>Candidate constructs</span><strong>Measurement register</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/TESTING_ROADMAP.md"><span>From question to test</span><strong>Testing roadmap</strong><span class="library-arrow" aria-hidden="true">↗</span></a>

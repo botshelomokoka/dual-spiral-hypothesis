@@ -1,0 +1,3181 @@
+{
+  "dataset_id": "arxiv_monthly_submissions",
+  "title": "arXiv Monthly Submission Counts (1991–2026)",
+  "publisher": "arXiv / Cornell University",
+  "source_url": "https://arxiv.org/stats/get_monthly_submissions",
+  "retrieval_timestamp_utc": "2026-12-17T08:16:29.147Z",
+  "licence_or_terms": "Public institutional usage statistics (arXiv.org)",
+  "units": "Manuscript submissions per calendar month",
+  "known_limitations": [
+    "Final month (2026-12) is month-to-date partial count as of retrieval timestamp.",
+    "Measures raw arrivals (submissions), not moderation hold time or referee rejection load.",
+    "arXiv announced a 2-submission/month author cap effective 2026-10-01 following the 40,363 Sept 2026 peak; Oct–Nov totals reflect transition/exempted institutional traffic."
+  ],
+  "total_months": 426,
+  "monthly": [
+    {
+      "month": "1991-07",
+      "date": "1991-07-01",
+      "year": 1991,
+      "submissions": 2,
+      "partial_month": false
+    },
+    {
+      "month": "1991-08",
+      "date": "1991-08-01",
+      "year": 1991,
+      "submissions": 28,
+      "partial_month": false
+    },
+    {
+      "month": "1991-09",
+      "date": "1991-09-01",
+      "year": 1991,
+      "submissions": 58,
+      "partial_month": false
+    },
+    {
+      "month": "1991-10",
+      "date": "1991-10-01",
+      "year": 1991,
+      "submissions": 76,
+      "partial_month": false
+    },
+    {
+      "month": "1991-11",
+      "date": "1991-11-01",
+      "year": 1991,
+      "submissions": 64,
+      "partial_month": false
+    },
+    {
+      "month": "1991-12",
+      "date": "1991-12-01",
+      "year": 1991,
+      "submissions": 78,
+      "partial_month": false
+    },
+    {
+      "month": "1992-01",
+      "date": "1992-01-01",
+      "year": 1992,
+      "submissions": 193,
+      "partial_month": false
+    },
+    {
+      "month": "1992-02",
+      "date": "1992-02-01",
+      "year": 1992,
+      "submissions": 134,
+      "partial_month": false
+    },
+    {
+      "month": "1992-03",
+      "date": "1992-03-01",
+      "year": 1992,
+      "submissions": 120,
+      "partial_month": false
+    },
+    {
+      "month": "1992-04",
+      "date": "1992-04-01",
+      "year": 1992,
+      "submissions": 225,
+      "partial_month": false
+    },
+    {
+      "month": "1992-05",
+      "date": "1992-05-01",
+      "year": 1992,
+      "submissions": 237,
+      "partial_month": false
+    },
+    {
+      "month": "1992-06",
+      "date": "1992-06-01",
+      "year": 1992,
+      "submissions": 237,
+      "partial_month": false
+    },
+    {
+      "month": "1992-07",
+      "date": "1992-07-01",
+      "year": 1992,
+      "submissions": 296,
+      "partial_month": false
+    },
+    {
+      "month": "1992-08",
+      "date": "1992-08-01",
+      "year": 1992,
+      "submissions": 227,
+      "partial_month": false
+    },
+    {
+      "month": "1992-09",
+      "date": "1992-09-01",
+      "year": 1992,
+      "submissions": 336,
+      "partial_month": false
+    },
+    {
+      "month": "1992-10",
+      "date": "1992-10-01",
+      "year": 1992,
+      "submissions": 401,
+      "partial_month": false
+    },
+    {
+      "month": "1992-11",
+      "date": "1992-11-01",
+      "year": 1992,
+      "submissions": 453,
+      "partial_month": false
+    },
+    {
+      "month": "1992-12",
+      "date": "1992-12-01",
+      "year": 1992,
+      "submissions": 404,
+      "partial_month": false
+    },
+    {
+      "month": "1993-01",
+      "date": "1993-01-01",
+      "year": 1993,
+      "submissions": 400,
+      "partial_month": false
+    },
+    {
+      "month": "1993-02",
+      "date": "1993-02-01",
+      "year": 1993,
+      "submissions": 428,
+      "partial_month": false
+    },
+    {
+      "month": "1993-03",
+      "date": "1993-03-01",
+      "year": 1993,
+      "submissions": 504,
+      "partial_month": false
+    },
+    {
+      "month": "1993-04",
+      "date": "1993-04-01",
+      "year": 1993,
+      "submissions": 505,
+      "partial_month": false
+    },
+    {
+      "month": "1993-05",
+      "date": "1993-05-01",
+      "year": 1993,
+      "submissions": 538,
+      "partial_month": false
+    },
+    {
+      "month": "1993-06",
+      "date": "1993-06-01",
+      "year": 1993,
+      "submissions": 536,
+      "partial_month": false
+    },
+    {
+      "month": "1993-07",
+      "date": "1993-07-01",
+      "year": 1993,
+      "submissions": 643,
+      "partial_month": false
+    },
+    {
+      "month": "1993-08",
+      "date": "1993-08-01",
+      "year": 1993,
+      "submissions": 541,
+      "partial_month": false
+    },
+    {
+      "month": "1993-09",
+      "date": "1993-09-01",
+      "year": 1993,
+      "submissions": 518,
+      "partial_month": false
+    },
+    {
+      "month": "1993-10",
+      "date": "1993-10-01",
+      "year": 1993,
+      "submissions": 678,
+      "partial_month": false
+    },
+    {
+      "month": "1993-11",
+      "date": "1993-11-01",
+      "year": 1993,
+      "submissions": 714,
+      "partial_month": false
+    },
+    {
+      "month": "1993-12",
+      "date": "1993-12-01",
+      "year": 1993,
+      "submissions": 738,
+      "partial_month": false
+    },
+    {
+      "month": "1994-01",
+      "date": "1994-01-01",
+      "year": 1994,
+      "submissions": 610,
+      "partial_month": false
+    },
+    {
+      "month": "1994-02",
+      "date": "1994-02-01",
+      "year": 1994,
+      "submissions": 653,
+      "partial_month": false
+    },
+    {
+      "month": "1994-03",
+      "date": "1994-03-01",
+      "year": 1994,
+      "submissions": 753,
+      "partial_month": false
+    },
+    {
+      "month": "1994-04",
+      "date": "1994-04-01",
+      "year": 1994,
+      "submissions": 738,
+      "partial_month": false
+    },
+    {
+      "month": "1994-05",
+      "date": "1994-05-01",
+      "year": 1994,
+      "submissions": 841,
+      "partial_month": false
+    },
+    {
+      "month": "1994-06",
+      "date": "1994-06-01",
+      "year": 1994,
+      "submissions": 888,
+      "partial_month": false
+    },
+    {
+      "month": "1994-07",
+      "date": "1994-07-01",
+      "year": 1994,
+      "submissions": 863,
+      "partial_month": false
+    },
+    {
+      "month": "1994-08",
+      "date": "1994-08-01",
+      "year": 1994,
+      "submissions": 766,
+      "partial_month": false
+    },
+    {
+      "month": "1994-09",
+      "date": "1994-09-01",
+      "year": 1994,
+      "submissions": 884,
+      "partial_month": false
+    },
+    {
+      "month": "1994-10",
+      "date": "1994-10-01",
+      "year": 1994,
+      "submissions": 932,
+      "partial_month": false
+    },
+    {
+      "month": "1994-11",
+      "date": "1994-11-01",
+      "year": 1994,
+      "submissions": 1114,
+      "partial_month": false
+    },
+    {
+      "month": "1994-12",
+      "date": "1994-12-01",
+      "year": 1994,
+      "submissions": 1055,
+      "partial_month": false
+    },
+    {
+      "month": "1995-01",
+      "date": "1995-01-01",
+      "year": 1995,
+      "submissions": 933,
+      "partial_month": false
+    },
+    {
+      "month": "1995-02",
+      "date": "1995-02-01",
+      "year": 1995,
+      "submissions": 977,
+      "partial_month": false
+    },
+    {
+      "month": "1995-03",
+      "date": "1995-03-01",
+      "year": 1995,
+      "submissions": 1168,
+      "partial_month": false
+    },
+    {
+      "month": "1995-04",
+      "date": "1995-04-01",
+      "year": 1995,
+      "submissions": 913,
+      "partial_month": false
+    },
+    {
+      "month": "1995-05",
+      "date": "1995-05-01",
+      "year": 1995,
+      "submissions": 1110,
+      "partial_month": false
+    },
+    {
+      "month": "1995-06",
+      "date": "1995-06-01",
+      "year": 1995,
+      "submissions": 1195,
+      "partial_month": false
+    },
+    {
+      "month": "1995-07",
+      "date": "1995-07-01",
+      "year": 1995,
+      "submissions": 1017,
+      "partial_month": false
+    },
+    {
+      "month": "1995-08",
+      "date": "1995-08-01",
+      "year": 1995,
+      "submissions": 1030,
+      "partial_month": false
+    },
+    {
+      "month": "1995-09",
+      "date": "1995-09-01",
+      "year": 1995,
+      "submissions": 1133,
+      "partial_month": false
+    },
+    {
+      "month": "1995-10",
+      "date": "1995-10-01",
+      "year": 1995,
+      "submissions": 1229,
+      "partial_month": false
+    },
+    {
+      "month": "1995-11",
+      "date": "1995-11-01",
+      "year": 1995,
+      "submissions": 1162,
+      "partial_month": false
+    },
+    {
+      "month": "1995-12",
+      "date": "1995-12-01",
+      "year": 1995,
+      "submissions": 1147,
+      "partial_month": false
+    },
+    {
+      "month": "1996-01",
+      "date": "1996-01-01",
+      "year": 1996,
+      "submissions": 1051,
+      "partial_month": false
+    },
+    {
+      "month": "1996-02",
+      "date": "1996-02-01",
+      "year": 1996,
+      "submissions": 1076,
+      "partial_month": false
+    },
+    {
+      "month": "1996-03",
+      "date": "1996-03-01",
+      "year": 1996,
+      "submissions": 1169,
+      "partial_month": false
+    },
+    {
+      "month": "1996-04",
+      "date": "1996-04-01",
+      "year": 1996,
+      "submissions": 1220,
+      "partial_month": false
+    },
+    {
+      "month": "1996-05",
+      "date": "1996-05-01",
+      "year": 1996,
+      "submissions": 1358,
+      "partial_month": false
+    },
+    {
+      "month": "1996-06",
+      "date": "1996-06-01",
+      "year": 1996,
+      "submissions": 1311,
+      "partial_month": false
+    },
+    {
+      "month": "1996-07",
+      "date": "1996-07-01",
+      "year": 1996,
+      "submissions": 1424,
+      "partial_month": false
+    },
+    {
+      "month": "1996-08",
+      "date": "1996-08-01",
+      "year": 1996,
+      "submissions": 1394,
+      "partial_month": false
+    },
+    {
+      "month": "1996-09",
+      "date": "1996-09-01",
+      "year": 1996,
+      "submissions": 1474,
+      "partial_month": false
+    },
+    {
+      "month": "1996-10",
+      "date": "1996-10-01",
+      "year": 1996,
+      "submissions": 1520,
+      "partial_month": false
+    },
+    {
+      "month": "1996-11",
+      "date": "1996-11-01",
+      "year": 1996,
+      "submissions": 1402,
+      "partial_month": false
+    },
+    {
+      "month": "1996-12",
+      "date": "1996-12-01",
+      "year": 1996,
+      "submissions": 1467,
+      "partial_month": false
+    },
+    {
+      "month": "1997-01",
+      "date": "1997-01-01",
+      "year": 1997,
+      "submissions": 1308,
+      "partial_month": false
+    },
+    {
+      "month": "1997-02",
+      "date": "1997-02-01",
+      "year": 1997,
+      "submissions": 1362,
+      "partial_month": false
+    },
+    {
+      "month": "1997-03",
+      "date": "1997-03-01",
+      "year": 1997,
+      "submissions": 1411,
+      "partial_month": false
+    },
+    {
+      "month": "1997-04",
+      "date": "1997-04-01",
+      "year": 1997,
+      "submissions": 1468,
+      "partial_month": false
+    },
+    {
+      "month": "1997-05",
+      "date": "1997-05-01",
+      "year": 1997,
+      "submissions": 1581,
+      "partial_month": false
+    },
+    {
+      "month": "1997-06",
+      "date": "1997-06-01",
+      "year": 1997,
+      "submissions": 1709,
+      "partial_month": false
+    },
+    {
+      "month": "1997-07",
+      "date": "1997-07-01",
+      "year": 1997,
+      "submissions": 1804,
+      "partial_month": false
+    },
+    {
+      "month": "1997-08",
+      "date": "1997-08-01",
+      "year": 1997,
+      "submissions": 1426,
+      "partial_month": false
+    },
+    {
+      "month": "1997-09",
+      "date": "1997-09-01",
+      "year": 1997,
+      "submissions": 1882,
+      "partial_month": false
+    },
+    {
+      "month": "1997-10",
+      "date": "1997-10-01",
+      "year": 1997,
+      "submissions": 2007,
+      "partial_month": false
+    },
+    {
+      "month": "1997-11",
+      "date": "1997-11-01",
+      "year": 1997,
+      "submissions": 1717,
+      "partial_month": false
+    },
+    {
+      "month": "1997-12",
+      "date": "1997-12-01",
+      "year": 1997,
+      "submissions": 1949,
+      "partial_month": false
+    },
+    {
+      "month": "1998-01",
+      "date": "1998-01-01",
+      "year": 1998,
+      "submissions": 1723,
+      "partial_month": false
+    },
+    {
+      "month": "1998-02",
+      "date": "1998-02-01",
+      "year": 1998,
+      "submissions": 1668,
+      "partial_month": false
+    },
+    {
+      "month": "1998-03",
+      "date": "1998-03-01",
+      "year": 1998,
+      "submissions": 1911,
+      "partial_month": false
+    },
+    {
+      "month": "1998-04",
+      "date": "1998-04-01",
+      "year": 1998,
+      "submissions": 1747,
+      "partial_month": false
+    },
+    {
+      "month": "1998-05",
+      "date": "1998-05-01",
+      "year": 1998,
+      "submissions": 1918,
+      "partial_month": false
+    },
+    {
+      "month": "1998-06",
+      "date": "1998-06-01",
+      "year": 1998,
+      "submissions": 2089,
+      "partial_month": false
+    },
+    {
+      "month": "1998-07",
+      "date": "1998-07-01",
+      "year": 1998,
+      "submissions": 2101,
+      "partial_month": false
+    },
+    {
+      "month": "1998-08",
+      "date": "1998-08-01",
+      "year": 1998,
+      "submissions": 1826,
+      "partial_month": false
+    },
+    {
+      "month": "1998-09",
+      "date": "1998-09-01",
+      "year": 1998,
+      "submissions": 2414,
+      "partial_month": false
+    },
+    {
+      "month": "1998-10",
+      "date": "1998-10-01",
+      "year": 1998,
+      "submissions": 2330,
+      "partial_month": false
+    },
+    {
+      "month": "1998-11",
+      "date": "1998-11-01",
+      "year": 1998,
+      "submissions": 2242,
+      "partial_month": false
+    },
+    {
+      "month": "1998-12",
+      "date": "1998-12-01",
+      "year": 1998,
+      "submissions": 2203,
+      "partial_month": false
+    },
+    {
+      "month": "1999-01",
+      "date": "1999-01-01",
+      "year": 1999,
+      "submissions": 1850,
+      "partial_month": false
+    },
+    {
+      "month": "1999-02",
+      "date": "1999-02-01",
+      "year": 1999,
+      "submissions": 1919,
+      "partial_month": false
+    },
+    {
+      "month": "1999-03",
+      "date": "1999-03-01",
+      "year": 1999,
+      "submissions": 2394,
+      "partial_month": false
+    },
+    {
+      "month": "1999-04",
+      "date": "1999-04-01",
+      "year": 1999,
+      "submissions": 2156,
+      "partial_month": false
+    },
+    {
+      "month": "1999-05",
+      "date": "1999-05-01",
+      "year": 1999,
+      "submissions": 2221,
+      "partial_month": false
+    },
+    {
+      "month": "1999-06",
+      "date": "1999-06-01",
+      "year": 1999,
+      "submissions": 2427,
+      "partial_month": false
+    },
+    {
+      "month": "1999-07",
+      "date": "1999-07-01",
+      "year": 1999,
+      "submissions": 2414,
+      "partial_month": false
+    },
+    {
+      "month": "1999-08",
+      "date": "1999-08-01",
+      "year": 1999,
+      "submissions": 2139,
+      "partial_month": false
+    },
+    {
+      "month": "1999-09",
+      "date": "1999-09-01",
+      "year": 1999,
+      "submissions": 2502,
+      "partial_month": false
+    },
+    {
+      "month": "1999-10",
+      "date": "1999-10-01",
+      "year": 1999,
+      "submissions": 2571,
+      "partial_month": false
+    },
+    {
+      "month": "1999-11",
+      "date": "1999-11-01",
+      "year": 1999,
+      "submissions": 2518,
+      "partial_month": false
+    },
+    {
+      "month": "1999-12",
+      "date": "1999-12-01",
+      "year": 1999,
+      "submissions": 2593,
+      "partial_month": false
+    },
+    {
+      "month": "2000-01",
+      "date": "2000-01-01",
+      "year": 2000,
+      "submissions": 2365,
+      "partial_month": false
+    },
+    {
+      "month": "2000-02",
+      "date": "2000-02-01",
+      "year": 2000,
+      "submissions": 2366,
+      "partial_month": false
+    },
+    {
+      "month": "2000-03",
+      "date": "2000-03-01",
+      "year": 2000,
+      "submissions": 2600,
+      "partial_month": false
+    },
+    {
+      "month": "2000-04",
+      "date": "2000-04-01",
+      "year": 2000,
+      "submissions": 2077,
+      "partial_month": false
+    },
+    {
+      "month": "2000-05",
+      "date": "2000-05-01",
+      "year": 2000,
+      "submissions": 2727,
+      "partial_month": false
+    },
+    {
+      "month": "2000-06",
+      "date": "2000-06-01",
+      "year": 2000,
+      "submissions": 2439,
+      "partial_month": false
+    },
+    {
+      "month": "2000-07",
+      "date": "2000-07-01",
+      "year": 2000,
+      "submissions": 2461,
+      "partial_month": false
+    },
+    {
+      "month": "2000-08",
+      "date": "2000-08-01",
+      "year": 2000,
+      "submissions": 2613,
+      "partial_month": false
+    },
+    {
+      "month": "2000-09",
+      "date": "2000-09-01",
+      "year": 2000,
+      "submissions": 2522,
+      "partial_month": false
+    },
+    {
+      "month": "2000-10",
+      "date": "2000-10-01",
+      "year": 2000,
+      "submissions": 2913,
+      "partial_month": false
+    },
+    {
+      "month": "2000-11",
+      "date": "2000-11-01",
+      "year": 2000,
+      "submissions": 2864,
+      "partial_month": false
+    },
+    {
+      "month": "2000-12",
+      "date": "2000-12-01",
+      "year": 2000,
+      "submissions": 2654,
+      "partial_month": false
+    },
+    {
+      "month": "2001-01",
+      "date": "2001-01-01",
+      "year": 2001,
+      "submissions": 2591,
+      "partial_month": false
+    },
+    {
+      "month": "2001-02",
+      "date": "2001-02-01",
+      "year": 2001,
+      "submissions": 2429,
+      "partial_month": false
+    },
+    {
+      "month": "2001-03",
+      "date": "2001-03-01",
+      "year": 2001,
+      "submissions": 2713,
+      "partial_month": false
+    },
+    {
+      "month": "2001-04",
+      "date": "2001-04-01",
+      "year": 2001,
+      "submissions": 2606,
+      "partial_month": false
+    },
+    {
+      "month": "2001-05",
+      "date": "2001-05-01",
+      "year": 2001,
+      "submissions": 2912,
+      "partial_month": false
+    },
+    {
+      "month": "2001-06",
+      "date": "2001-06-01",
+      "year": 2001,
+      "submissions": 2871,
+      "partial_month": false
+    },
+    {
+      "month": "2001-07",
+      "date": "2001-07-01",
+      "year": 2001,
+      "submissions": 2760,
+      "partial_month": false
+    },
+    {
+      "month": "2001-08",
+      "date": "2001-08-01",
+      "year": 2001,
+      "submissions": 2422,
+      "partial_month": false
+    },
+    {
+      "month": "2001-09",
+      "date": "2001-09-01",
+      "year": 2001,
+      "submissions": 2548,
+      "partial_month": false
+    },
+    {
+      "month": "2001-10",
+      "date": "2001-10-01",
+      "year": 2001,
+      "submissions": 3404,
+      "partial_month": false
+    },
+    {
+      "month": "2001-11",
+      "date": "2001-11-01",
+      "year": 2001,
+      "submissions": 3240,
+      "partial_month": false
+    },
+    {
+      "month": "2001-12",
+      "date": "2001-12-01",
+      "year": 2001,
+      "submissions": 2718,
+      "partial_month": false
+    },
+    {
+      "month": "2002-01",
+      "date": "2002-01-01",
+      "year": 2002,
+      "submissions": 2716,
+      "partial_month": false
+    },
+    {
+      "month": "2002-02",
+      "date": "2002-02-01",
+      "year": 2002,
+      "submissions": 2567,
+      "partial_month": false
+    },
+    {
+      "month": "2002-03",
+      "date": "2002-03-01",
+      "year": 2002,
+      "submissions": 2666,
+      "partial_month": false
+    },
+    {
+      "month": "2002-04",
+      "date": "2002-04-01",
+      "year": 2002,
+      "submissions": 2853,
+      "partial_month": false
+    },
+    {
+      "month": "2002-05",
+      "date": "2002-05-01",
+      "year": 2002,
+      "submissions": 3089,
+      "partial_month": false
+    },
+    {
+      "month": "2002-06",
+      "date": "2002-06-01",
+      "year": 2002,
+      "submissions": 2695,
+      "partial_month": false
+    },
+    {
+      "month": "2002-07",
+      "date": "2002-07-01",
+      "year": 2002,
+      "submissions": 3269,
+      "partial_month": false
+    },
+    {
+      "month": "2002-08",
+      "date": "2002-08-01",
+      "year": 2002,
+      "submissions": 2725,
+      "partial_month": false
+    },
+    {
+      "month": "2002-09",
+      "date": "2002-09-01",
+      "year": 2002,
+      "submissions": 3314,
+      "partial_month": false
+    },
+    {
+      "month": "2002-10",
+      "date": "2002-10-01",
+      "year": 2002,
+      "submissions": 3531,
+      "partial_month": false
+    },
+    {
+      "month": "2002-11",
+      "date": "2002-11-01",
+      "year": 2002,
+      "submissions": 3440,
+      "partial_month": false
+    },
+    {
+      "month": "2002-12",
+      "date": "2002-12-01",
+      "year": 2002,
+      "submissions": 3256,
+      "partial_month": false
+    },
+    {
+      "month": "2003-01",
+      "date": "2003-01-01",
+      "year": 2003,
+      "submissions": 2926,
+      "partial_month": false
+    },
+    {
+      "month": "2003-02",
+      "date": "2003-02-01",
+      "year": 2003,
+      "submissions": 2881,
+      "partial_month": false
+    },
+    {
+      "month": "2003-03",
+      "date": "2003-03-01",
+      "year": 2003,
+      "submissions": 3018,
+      "partial_month": false
+    },
+    {
+      "month": "2003-04",
+      "date": "2003-04-01",
+      "year": 2003,
+      "submissions": 3102,
+      "partial_month": false
+    },
+    {
+      "month": "2003-05",
+      "date": "2003-05-01",
+      "year": 2003,
+      "submissions": 3267,
+      "partial_month": false
+    },
+    {
+      "month": "2003-06",
+      "date": "2003-06-01",
+      "year": 2003,
+      "submissions": 3463,
+      "partial_month": false
+    },
+    {
+      "month": "2003-07",
+      "date": "2003-07-01",
+      "year": 2003,
+      "submissions": 3418,
+      "partial_month": false
+    },
+    {
+      "month": "2003-08",
+      "date": "2003-08-01",
+      "year": 2003,
+      "submissions": 2741,
+      "partial_month": false
+    },
+    {
+      "month": "2003-09",
+      "date": "2003-09-01",
+      "year": 2003,
+      "submissions": 3747,
+      "partial_month": false
+    },
+    {
+      "month": "2003-10",
+      "date": "2003-10-01",
+      "year": 2003,
+      "submissions": 3841,
+      "partial_month": false
+    },
+    {
+      "month": "2003-11",
+      "date": "2003-11-01",
+      "year": 2003,
+      "submissions": 3349,
+      "partial_month": false
+    },
+    {
+      "month": "2003-12",
+      "date": "2003-12-01",
+      "year": 2003,
+      "submissions": 3661,
+      "partial_month": false
+    },
+    {
+      "month": "2004-01",
+      "date": "2004-01-01",
+      "year": 2004,
+      "submissions": 3071,
+      "partial_month": false
+    },
+    {
+      "month": "2004-02",
+      "date": "2004-02-01",
+      "year": 2004,
+      "submissions": 3277,
+      "partial_month": false
+    },
+    {
+      "month": "2004-03",
+      "date": "2004-03-01",
+      "year": 2004,
+      "submissions": 3603,
+      "partial_month": false
+    },
+    {
+      "month": "2004-04",
+      "date": "2004-04-01",
+      "year": 2004,
+      "submissions": 3369,
+      "partial_month": false
+    },
+    {
+      "month": "2004-05",
+      "date": "2004-05-01",
+      "year": 2004,
+      "submissions": 3553,
+      "partial_month": false
+    },
+    {
+      "month": "2004-06",
+      "date": "2004-06-01",
+      "year": 2004,
+      "submissions": 3710,
+      "partial_month": false
+    },
+    {
+      "month": "2004-07",
+      "date": "2004-07-01",
+      "year": 2004,
+      "submissions": 3679,
+      "partial_month": false
+    },
+    {
+      "month": "2004-08",
+      "date": "2004-08-01",
+      "year": 2004,
+      "submissions": 3294,
+      "partial_month": false
+    },
+    {
+      "month": "2004-09",
+      "date": "2004-09-01",
+      "year": 2004,
+      "submissions": 3939,
+      "partial_month": false
+    },
+    {
+      "month": "2004-10",
+      "date": "2004-10-01",
+      "year": 2004,
+      "submissions": 4086,
+      "partial_month": false
+    },
+    {
+      "month": "2004-11",
+      "date": "2004-11-01",
+      "year": 2004,
+      "submissions": 4152,
+      "partial_month": false
+    },
+    {
+      "month": "2004-12",
+      "date": "2004-12-01",
+      "year": 2004,
+      "submissions": 3994,
+      "partial_month": false
+    },
+    {
+      "month": "2005-01",
+      "date": "2005-01-01",
+      "year": 2005,
+      "submissions": 3493,
+      "partial_month": false
+    },
+    {
+      "month": "2005-02",
+      "date": "2005-02-01",
+      "year": 2005,
+      "submissions": 3250,
+      "partial_month": false
+    },
+    {
+      "month": "2005-03",
+      "date": "2005-03-01",
+      "year": 2005,
+      "submissions": 3881,
+      "partial_month": false
+    },
+    {
+      "month": "2005-04",
+      "date": "2005-04-01",
+      "year": 2005,
+      "submissions": 3693,
+      "partial_month": false
+    },
+    {
+      "month": "2005-05",
+      "date": "2005-05-01",
+      "year": 2005,
+      "submissions": 3779,
+      "partial_month": false
+    },
+    {
+      "month": "2005-06",
+      "date": "2005-06-01",
+      "year": 2005,
+      "submissions": 3984,
+      "partial_month": false
+    },
+    {
+      "month": "2005-07",
+      "date": "2005-07-01",
+      "year": 2005,
+      "submissions": 3839,
+      "partial_month": false
+    },
+    {
+      "month": "2005-08",
+      "date": "2005-08-01",
+      "year": 2005,
+      "submissions": 3775,
+      "partial_month": false
+    },
+    {
+      "month": "2005-09",
+      "date": "2005-09-01",
+      "year": 2005,
+      "submissions": 4345,
+      "partial_month": false
+    },
+    {
+      "month": "2005-10",
+      "date": "2005-10-01",
+      "year": 2005,
+      "submissions": 4439,
+      "partial_month": false
+    },
+    {
+      "month": "2005-11",
+      "date": "2005-11-01",
+      "year": 2005,
+      "submissions": 4294,
+      "partial_month": false
+    },
+    {
+      "month": "2005-12",
+      "date": "2005-12-01",
+      "year": 2005,
+      "submissions": 4083,
+      "partial_month": false
+    },
+    {
+      "month": "2006-01",
+      "date": "2006-01-01",
+      "year": 2006,
+      "submissions": 3858,
+      "partial_month": false
+    },
+    {
+      "month": "2006-02",
+      "date": "2006-02-01",
+      "year": 2006,
+      "submissions": 3520,
+      "partial_month": false
+    },
+    {
+      "month": "2006-03",
+      "date": "2006-03-01",
+      "year": 2006,
+      "submissions": 4213,
+      "partial_month": false
+    },
+    {
+      "month": "2006-04",
+      "date": "2006-04-01",
+      "year": 2006,
+      "submissions": 3474,
+      "partial_month": false
+    },
+    {
+      "month": "2006-05",
+      "date": "2006-05-01",
+      "year": 2006,
+      "submissions": 4204,
+      "partial_month": false
+    },
+    {
+      "month": "2006-06",
+      "date": "2006-06-01",
+      "year": 2006,
+      "submissions": 4139,
+      "partial_month": false
+    },
+    {
+      "month": "2006-07",
+      "date": "2006-07-01",
+      "year": 2006,
+      "submissions": 4197,
+      "partial_month": false
+    },
+    {
+      "month": "2006-08",
+      "date": "2006-08-01",
+      "year": 2006,
+      "submissions": 4064,
+      "partial_month": false
+    },
+    {
+      "month": "2006-09",
+      "date": "2006-09-01",
+      "year": 2006,
+      "submissions": 4275,
+      "partial_month": false
+    },
+    {
+      "month": "2006-10",
+      "date": "2006-10-01",
+      "year": 2006,
+      "submissions": 5133,
+      "partial_month": false
+    },
+    {
+      "month": "2006-11",
+      "date": "2006-11-01",
+      "year": 2006,
+      "submissions": 4854,
+      "partial_month": false
+    },
+    {
+      "month": "2006-12",
+      "date": "2006-12-01",
+      "year": 2006,
+      "submissions": 4296,
+      "partial_month": false
+    },
+    {
+      "month": "2007-01",
+      "date": "2007-01-01",
+      "year": 2007,
+      "submissions": 4653,
+      "partial_month": false
+    },
+    {
+      "month": "2007-02",
+      "date": "2007-02-01",
+      "year": 2007,
+      "submissions": 4164,
+      "partial_month": false
+    },
+    {
+      "month": "2007-03",
+      "date": "2007-03-01",
+      "year": 2007,
+      "submissions": 4493,
+      "partial_month": false
+    },
+    {
+      "month": "2007-04",
+      "date": "2007-04-01",
+      "year": 2007,
+      "submissions": 4003,
+      "partial_month": false
+    },
+    {
+      "month": "2007-05",
+      "date": "2007-05-01",
+      "year": 2007,
+      "submissions": 4684,
+      "partial_month": false
+    },
+    {
+      "month": "2007-06",
+      "date": "2007-06-01",
+      "year": 2007,
+      "submissions": 4484,
+      "partial_month": false
+    },
+    {
+      "month": "2007-07",
+      "date": "2007-07-01",
+      "year": 2007,
+      "submissions": 4681,
+      "partial_month": false
+    },
+    {
+      "month": "2007-08",
+      "date": "2007-08-01",
+      "year": 2007,
+      "submissions": 4414,
+      "partial_month": false
+    },
+    {
+      "month": "2007-09",
+      "date": "2007-09-01",
+      "year": 2007,
+      "submissions": 4682,
+      "partial_month": false
+    },
+    {
+      "month": "2007-10",
+      "date": "2007-10-01",
+      "year": 2007,
+      "submissions": 5945,
+      "partial_month": false
+    },
+    {
+      "month": "2007-11",
+      "date": "2007-11-01",
+      "year": 2007,
+      "submissions": 5029,
+      "partial_month": false
+    },
+    {
+      "month": "2007-12",
+      "date": "2007-12-01",
+      "year": 2007,
+      "submissions": 4406,
+      "partial_month": false
+    },
+    {
+      "month": "2008-01",
+      "date": "2008-01-01",
+      "year": 2008,
+      "submissions": 4970,
+      "partial_month": false
+    },
+    {
+      "month": "2008-02",
+      "date": "2008-02-01",
+      "year": 2008,
+      "submissions": 4463,
+      "partial_month": false
+    },
+    {
+      "month": "2008-03",
+      "date": "2008-03-01",
+      "year": 2008,
+      "submissions": 4519,
+      "partial_month": false
+    },
+    {
+      "month": "2008-04",
+      "date": "2008-04-01",
+      "year": 2008,
+      "submissions": 4898,
+      "partial_month": false
+    },
+    {
+      "month": "2008-05",
+      "date": "2008-05-01",
+      "year": 2008,
+      "submissions": 4836,
+      "partial_month": false
+    },
+    {
+      "month": "2008-06",
+      "date": "2008-06-01",
+      "year": 2008,
+      "submissions": 4980,
+      "partial_month": false
+    },
+    {
+      "month": "2008-07",
+      "date": "2008-07-01",
+      "year": 2008,
+      "submissions": 5139,
+      "partial_month": false
+    },
+    {
+      "month": "2008-08",
+      "date": "2008-08-01",
+      "year": 2008,
+      "submissions": 4160,
+      "partial_month": false
+    },
+    {
+      "month": "2008-09",
+      "date": "2008-09-01",
+      "year": 2008,
+      "submissions": 5287,
+      "partial_month": false
+    },
+    {
+      "month": "2008-10",
+      "date": "2008-10-01",
+      "year": 2008,
+      "submissions": 5773,
+      "partial_month": false
+    },
+    {
+      "month": "2008-11",
+      "date": "2008-11-01",
+      "year": 2008,
+      "submissions": 4774,
+      "partial_month": false
+    },
+    {
+      "month": "2008-12",
+      "date": "2008-12-01",
+      "year": 2008,
+      "submissions": 5116,
+      "partial_month": false
+    },
+    {
+      "month": "2009-01",
+      "date": "2009-01-01",
+      "year": 2009,
+      "submissions": 4975,
+      "partial_month": false
+    },
+    {
+      "month": "2009-02",
+      "date": "2009-02-01",
+      "year": 2009,
+      "submissions": 4903,
+      "partial_month": false
+    },
+    {
+      "month": "2009-03",
+      "date": "2009-03-01",
+      "year": 2009,
+      "submissions": 5547,
+      "partial_month": false
+    },
+    {
+      "month": "2009-04",
+      "date": "2009-04-01",
+      "year": 2009,
+      "submissions": 4930,
+      "partial_month": false
+    },
+    {
+      "month": "2009-05",
+      "date": "2009-05-01",
+      "year": 2009,
+      "submissions": 4955,
+      "partial_month": false
+    },
+    {
+      "month": "2009-06",
+      "date": "2009-06-01",
+      "year": 2009,
+      "submissions": 5614,
+      "partial_month": false
+    },
+    {
+      "month": "2009-07",
+      "date": "2009-07-01",
+      "year": 2009,
+      "submissions": 5606,
+      "partial_month": false
+    },
+    {
+      "month": "2009-08",
+      "date": "2009-08-01",
+      "year": 2009,
+      "submissions": 4597,
+      "partial_month": false
+    },
+    {
+      "month": "2009-09",
+      "date": "2009-09-01",
+      "year": 2009,
+      "submissions": 5696,
+      "partial_month": false
+    },
+    {
+      "month": "2009-10",
+      "date": "2009-10-01",
+      "year": 2009,
+      "submissions": 5957,
+      "partial_month": false
+    },
+    {
+      "month": "2009-11",
+      "date": "2009-11-01",
+      "year": 2009,
+      "submissions": 5730,
+      "partial_month": false
+    },
+    {
+      "month": "2009-12",
+      "date": "2009-12-01",
+      "year": 2009,
+      "submissions": 5537,
+      "partial_month": false
+    },
+    {
+      "month": "2010-01",
+      "date": "2010-01-01",
+      "year": 2010,
+      "submissions": 5471,
+      "partial_month": false
+    },
+    {
+      "month": "2010-02",
+      "date": "2010-02-01",
+      "year": 2010,
+      "submissions": 5048,
+      "partial_month": false
+    },
+    {
+      "month": "2010-03",
+      "date": "2010-03-01",
+      "year": 2010,
+      "submissions": 6133,
+      "partial_month": false
+    },
+    {
+      "month": "2010-04",
+      "date": "2010-04-01",
+      "year": 2010,
+      "submissions": 5602,
+      "partial_month": false
+    },
+    {
+      "month": "2010-05",
+      "date": "2010-05-01",
+      "year": 2010,
+      "submissions": 5737,
+      "partial_month": false
+    },
+    {
+      "month": "2010-06",
+      "date": "2010-06-01",
+      "year": 2010,
+      "submissions": 5963,
+      "partial_month": false
+    },
+    {
+      "month": "2010-07",
+      "date": "2010-07-01",
+      "year": 2010,
+      "submissions": 5521,
+      "partial_month": false
+    },
+    {
+      "month": "2010-08",
+      "date": "2010-08-01",
+      "year": 2010,
+      "submissions": 5399,
+      "partial_month": false
+    },
+    {
+      "month": "2010-09",
+      "date": "2010-09-01",
+      "year": 2010,
+      "submissions": 6232,
+      "partial_month": false
+    },
+    {
+      "month": "2010-10",
+      "date": "2010-10-01",
+      "year": 2010,
+      "submissions": 6304,
+      "partial_month": false
+    },
+    {
+      "month": "2010-11",
+      "date": "2010-11-01",
+      "year": 2010,
+      "submissions": 6676,
+      "partial_month": false
+    },
+    {
+      "month": "2010-12",
+      "date": "2010-12-01",
+      "year": 2010,
+      "submissions": 6045,
+      "partial_month": false
+    },
+    {
+      "month": "2011-01",
+      "date": "2011-01-01",
+      "year": 2011,
+      "submissions": 6081,
+      "partial_month": false
+    },
+    {
+      "month": "2011-02",
+      "date": "2011-02-01",
+      "year": 2011,
+      "submissions": 5774,
+      "partial_month": false
+    },
+    {
+      "month": "2011-03",
+      "date": "2011-03-01",
+      "year": 2011,
+      "submissions": 6286,
+      "partial_month": false
+    },
+    {
+      "month": "2011-04",
+      "date": "2011-04-01",
+      "year": 2011,
+      "submissions": 5711,
+      "partial_month": false
+    },
+    {
+      "month": "2011-05",
+      "date": "2011-05-01",
+      "year": 2011,
+      "submissions": 6374,
+      "partial_month": false
+    },
+    {
+      "month": "2011-06",
+      "date": "2011-06-01",
+      "year": 2011,
+      "submissions": 6357,
+      "partial_month": false
+    },
+    {
+      "month": "2011-07",
+      "date": "2011-07-01",
+      "year": 2011,
+      "submissions": 6046,
+      "partial_month": false
+    },
+    {
+      "month": "2011-08",
+      "date": "2011-08-01",
+      "year": 2011,
+      "submissions": 6331,
+      "partial_month": false
+    },
+    {
+      "month": "2011-09",
+      "date": "2011-09-01",
+      "year": 2011,
+      "submissions": 6937,
+      "partial_month": false
+    },
+    {
+      "month": "2011-10",
+      "date": "2011-10-01",
+      "year": 2011,
+      "submissions": 6930,
+      "partial_month": false
+    },
+    {
+      "month": "2011-11",
+      "date": "2011-11-01",
+      "year": 2011,
+      "submissions": 7319,
+      "partial_month": false
+    },
+    {
+      "month": "2011-12",
+      "date": "2011-12-01",
+      "year": 2011,
+      "submissions": 6432,
+      "partial_month": false
+    },
+    {
+      "month": "2012-01",
+      "date": "2012-01-01",
+      "year": 2012,
+      "submissions": 6687,
+      "partial_month": false
+    },
+    {
+      "month": "2012-02",
+      "date": "2012-02-01",
+      "year": 2012,
+      "submissions": 6685,
+      "partial_month": false
+    },
+    {
+      "month": "2012-03",
+      "date": "2012-03-01",
+      "year": 2012,
+      "submissions": 6903,
+      "partial_month": false
+    },
+    {
+      "month": "2012-04",
+      "date": "2012-04-01",
+      "year": 2012,
+      "submissions": 6739,
+      "partial_month": false
+    },
+    {
+      "month": "2012-05",
+      "date": "2012-05-01",
+      "year": 2012,
+      "submissions": 7092,
+      "partial_month": false
+    },
+    {
+      "month": "2012-06",
+      "date": "2012-06-01",
+      "year": 2012,
+      "submissions": 7121,
+      "partial_month": false
+    },
+    {
+      "month": "2012-07",
+      "date": "2012-07-01",
+      "year": 2012,
+      "submissions": 7358,
+      "partial_month": false
+    },
+    {
+      "month": "2012-08",
+      "date": "2012-08-01",
+      "year": 2012,
+      "submissions": 6592,
+      "partial_month": false
+    },
+    {
+      "month": "2012-09",
+      "date": "2012-09-01",
+      "year": 2012,
+      "submissions": 6630,
+      "partial_month": false
+    },
+    {
+      "month": "2012-10",
+      "date": "2012-10-01",
+      "year": 2012,
+      "submissions": 8452,
+      "partial_month": false
+    },
+    {
+      "month": "2012-11",
+      "date": "2012-11-01",
+      "year": 2012,
+      "submissions": 7370,
+      "partial_month": false
+    },
+    {
+      "month": "2012-12",
+      "date": "2012-12-01",
+      "year": 2012,
+      "submissions": 6974,
+      "partial_month": false
+    },
+    {
+      "month": "2013-01",
+      "date": "2013-01-01",
+      "year": 2013,
+      "submissions": 7750,
+      "partial_month": false
+    },
+    {
+      "month": "2013-02",
+      "date": "2013-02-01",
+      "year": 2013,
+      "submissions": 7317,
+      "partial_month": false
+    },
+    {
+      "month": "2013-03",
+      "date": "2013-03-01",
+      "year": 2013,
+      "submissions": 7476,
+      "partial_month": false
+    },
+    {
+      "month": "2013-04",
+      "date": "2013-04-01",
+      "year": 2013,
+      "submissions": 8135,
+      "partial_month": false
+    },
+    {
+      "month": "2013-05",
+      "date": "2013-05-01",
+      "year": 2013,
+      "submissions": 7516,
+      "partial_month": false
+    },
+    {
+      "month": "2013-06",
+      "date": "2013-06-01",
+      "year": 2013,
+      "submissions": 6944,
+      "partial_month": false
+    },
+    {
+      "month": "2013-07",
+      "date": "2013-07-01",
+      "year": 2013,
+      "submissions": 8447,
+      "partial_month": false
+    },
+    {
+      "month": "2013-08",
+      "date": "2013-08-01",
+      "year": 2013,
+      "submissions": 6833,
+      "partial_month": false
+    },
+    {
+      "month": "2013-09",
+      "date": "2013-09-01",
+      "year": 2013,
+      "submissions": 7995,
+      "partial_month": false
+    },
+    {
+      "month": "2013-10",
+      "date": "2013-10-01",
+      "year": 2013,
+      "submissions": 8658,
+      "partial_month": false
+    },
+    {
+      "month": "2013-11",
+      "date": "2013-11-01",
+      "year": 2013,
+      "submissions": 7692,
+      "partial_month": false
+    },
+    {
+      "month": "2013-12",
+      "date": "2013-12-01",
+      "year": 2013,
+      "submissions": 7878,
+      "partial_month": false
+    },
+    {
+      "month": "2014-01",
+      "date": "2014-01-01",
+      "year": 2014,
+      "submissions": 8294,
+      "partial_month": false
+    },
+    {
+      "month": "2014-02",
+      "date": "2014-02-01",
+      "year": 2014,
+      "submissions": 7374,
+      "partial_month": false
+    },
+    {
+      "month": "2014-03",
+      "date": "2014-03-01",
+      "year": 2014,
+      "submissions": 8154,
+      "partial_month": false
+    },
+    {
+      "month": "2014-04",
+      "date": "2014-04-01",
+      "year": 2014,
+      "submissions": 7855,
+      "partial_month": false
+    },
+    {
+      "month": "2014-05",
+      "date": "2014-05-01",
+      "year": 2014,
+      "submissions": 7975,
+      "partial_month": false
+    },
+    {
+      "month": "2014-06",
+      "date": "2014-06-01",
+      "year": 2014,
+      "submissions": 7874,
+      "partial_month": false
+    },
+    {
+      "month": "2014-07",
+      "date": "2014-07-01",
+      "year": 2014,
+      "submissions": 8549,
+      "partial_month": false
+    },
+    {
+      "month": "2014-08",
+      "date": "2014-08-01",
+      "year": 2014,
+      "submissions": 7119,
+      "partial_month": false
+    },
+    {
+      "month": "2014-09",
+      "date": "2014-09-01",
+      "year": 2014,
+      "submissions": 8676,
+      "partial_month": false
+    },
+    {
+      "month": "2014-10",
+      "date": "2014-10-01",
+      "year": 2014,
+      "submissions": 8871,
+      "partial_month": false
+    },
+    {
+      "month": "2014-11",
+      "date": "2014-11-01",
+      "year": 2014,
+      "submissions": 8006,
+      "partial_month": false
+    },
+    {
+      "month": "2014-12",
+      "date": "2014-12-01",
+      "year": 2014,
+      "submissions": 8770,
+      "partial_month": false
+    },
+    {
+      "month": "2015-01",
+      "date": "2015-01-01",
+      "year": 2015,
+      "submissions": 7912,
+      "partial_month": false
+    },
+    {
+      "month": "2015-02",
+      "date": "2015-02-01",
+      "year": 2015,
+      "submissions": 8054,
+      "partial_month": false
+    },
+    {
+      "month": "2015-03",
+      "date": "2015-03-01",
+      "year": 2015,
+      "submissions": 9191,
+      "partial_month": false
+    },
+    {
+      "month": "2015-04",
+      "date": "2015-04-01",
+      "year": 2015,
+      "submissions": 8367,
+      "partial_month": false
+    },
+    {
+      "month": "2015-05",
+      "date": "2015-05-01",
+      "year": 2015,
+      "submissions": 8172,
+      "partial_month": false
+    },
+    {
+      "month": "2015-06",
+      "date": "2015-06-01",
+      "year": 2015,
+      "submissions": 9217,
+      "partial_month": false
+    },
+    {
+      "month": "2015-07",
+      "date": "2015-07-01",
+      "year": 2015,
+      "submissions": 8995,
+      "partial_month": false
+    },
+    {
+      "month": "2015-08",
+      "date": "2015-08-01",
+      "year": 2015,
+      "submissions": 7983,
+      "partial_month": false
+    },
+    {
+      "month": "2015-09",
+      "date": "2015-09-01",
+      "year": 2015,
+      "submissions": 9318,
+      "partial_month": false
+    },
+    {
+      "month": "2015-10",
+      "date": "2015-10-01",
+      "year": 2015,
+      "submissions": 9223,
+      "partial_month": false
+    },
+    {
+      "month": "2015-11",
+      "date": "2015-11-01",
+      "year": 2015,
+      "submissions": 9472,
+      "partial_month": false
+    },
+    {
+      "month": "2015-12",
+      "date": "2015-12-01",
+      "year": 2015,
+      "submissions": 9376,
+      "partial_month": false
+    },
+    {
+      "month": "2016-01",
+      "date": "2016-01-01",
+      "year": 2016,
+      "submissions": 8251,
+      "partial_month": false
+    },
+    {
+      "month": "2016-02",
+      "date": "2016-02-01",
+      "year": 2016,
+      "submissions": 9142,
+      "partial_month": false
+    },
+    {
+      "month": "2016-03",
+      "date": "2016-03-01",
+      "year": 2016,
+      "submissions": 9746,
+      "partial_month": false
+    },
+    {
+      "month": "2016-04",
+      "date": "2016-04-01",
+      "year": 2016,
+      "submissions": 8948,
+      "partial_month": false
+    },
+    {
+      "month": "2016-05",
+      "date": "2016-05-01",
+      "year": 2016,
+      "submissions": 9792,
+      "partial_month": false
+    },
+    {
+      "month": "2016-06",
+      "date": "2016-06-01",
+      "year": 2016,
+      "submissions": 9644,
+      "partial_month": false
+    },
+    {
+      "month": "2016-07",
+      "date": "2016-07-01",
+      "year": 2016,
+      "submissions": 8911,
+      "partial_month": false
+    },
+    {
+      "month": "2016-08",
+      "date": "2016-08-01",
+      "year": 2016,
+      "submissions": 9016,
+      "partial_month": false
+    },
+    {
+      "month": "2016-09",
+      "date": "2016-09-01",
+      "year": 2016,
+      "submissions": 9869,
+      "partial_month": false
+    },
+    {
+      "month": "2016-10",
+      "date": "2016-10-01",
+      "year": 2016,
+      "submissions": 10100,
+      "partial_month": false
+    },
+    {
+      "month": "2016-11",
+      "date": "2016-11-01",
+      "year": 2016,
+      "submissions": 10362,
+      "partial_month": false
+    },
+    {
+      "month": "2016-12",
+      "date": "2016-12-01",
+      "year": 2016,
+      "submissions": 9599,
+      "partial_month": false
+    },
+    {
+      "month": "2017-01",
+      "date": "2017-01-01",
+      "year": 2017,
+      "submissions": 9186,
+      "partial_month": false
+    },
+    {
+      "month": "2017-02",
+      "date": "2017-02-01",
+      "year": 2017,
+      "submissions": 8910,
+      "partial_month": false
+    },
+    {
+      "month": "2017-03",
+      "date": "2017-03-01",
+      "year": 2017,
+      "submissions": 11008,
+      "partial_month": false
+    },
+    {
+      "month": "2017-04",
+      "date": "2017-04-01",
+      "year": 2017,
+      "submissions": 9029,
+      "partial_month": false
+    },
+    {
+      "month": "2017-05",
+      "date": "2017-05-01",
+      "year": 2017,
+      "submissions": 11194,
+      "partial_month": false
+    },
+    {
+      "month": "2017-06",
+      "date": "2017-06-01",
+      "year": 2017,
+      "submissions": 10297,
+      "partial_month": false
+    },
+    {
+      "month": "2017-07",
+      "date": "2017-07-01",
+      "year": 2017,
+      "submissions": 9980,
+      "partial_month": false
+    },
+    {
+      "month": "2017-08",
+      "date": "2017-08-01",
+      "year": 2017,
+      "submissions": 9854,
+      "partial_month": false
+    },
+    {
+      "month": "2017-09",
+      "date": "2017-09-01",
+      "year": 2017,
+      "submissions": 10517,
+      "partial_month": false
+    },
+    {
+      "month": "2017-10",
+      "date": "2017-10-01",
+      "year": 2017,
+      "submissions": 11627,
+      "partial_month": false
+    },
+    {
+      "month": "2017-11",
+      "date": "2017-11-01",
+      "year": 2017,
+      "submissions": 11589,
+      "partial_month": false
+    },
+    {
+      "month": "2017-12",
+      "date": "2017-12-01",
+      "year": 2017,
+      "submissions": 10332,
+      "partial_month": false
+    },
+    {
+      "month": "2018-01",
+      "date": "2018-01-01",
+      "year": 2018,
+      "submissions": 10609,
+      "partial_month": false
+    },
+    {
+      "month": "2018-02",
+      "date": "2018-02-01",
+      "year": 2018,
+      "submissions": 10593,
+      "partial_month": false
+    },
+    {
+      "month": "2018-03",
+      "date": "2018-03-01",
+      "year": 2018,
+      "submissions": 11560,
+      "partial_month": false
+    },
+    {
+      "month": "2018-04",
+      "date": "2018-04-01",
+      "year": 2018,
+      "submissions": 11352,
+      "partial_month": false
+    },
+    {
+      "month": "2018-05",
+      "date": "2018-05-01",
+      "year": 2018,
+      "submissions": 12595,
+      "partial_month": false
+    },
+    {
+      "month": "2018-06",
+      "date": "2018-06-01",
+      "year": 2018,
+      "submissions": 11568,
+      "partial_month": false
+    },
+    {
+      "month": "2018-07",
+      "date": "2018-07-01",
+      "year": 2018,
+      "submissions": 11938,
+      "partial_month": false
+    },
+    {
+      "month": "2018-08",
+      "date": "2018-08-01",
+      "year": 2018,
+      "submissions": 10870,
+      "partial_month": false
+    },
+    {
+      "month": "2018-09",
+      "date": "2018-09-01",
+      "year": 2018,
+      "submissions": 11171,
+      "partial_month": false
+    },
+    {
+      "month": "2018-10",
+      "date": "2018-10-01",
+      "year": 2018,
+      "submissions": 13446,
+      "partial_month": false
+    },
+    {
+      "month": "2018-11",
+      "date": "2018-11-01",
+      "year": 2018,
+      "submissions": 12941,
+      "partial_month": false
+    },
+    {
+      "month": "2018-12",
+      "date": "2018-12-01",
+      "year": 2018,
+      "submissions": 11973,
+      "partial_month": false
+    },
+    {
+      "month": "2019-01",
+      "date": "2019-01-01",
+      "year": 2019,
+      "submissions": 11537,
+      "partial_month": false
+    },
+    {
+      "month": "2019-02",
+      "date": "2019-02-01",
+      "year": 2019,
+      "submissions": 11302,
+      "partial_month": false
+    },
+    {
+      "month": "2019-03",
+      "date": "2019-03-01",
+      "year": 2019,
+      "submissions": 12654,
+      "partial_month": false
+    },
+    {
+      "month": "2019-04",
+      "date": "2019-04-01",
+      "year": 2019,
+      "submissions": 13396,
+      "partial_month": false
+    },
+    {
+      "month": "2019-05",
+      "date": "2019-05-01",
+      "year": 2019,
+      "submissions": 13750,
+      "partial_month": false
+    },
+    {
+      "month": "2019-06",
+      "date": "2019-06-01",
+      "year": 2019,
+      "submissions": 12350,
+      "partial_month": false
+    },
+    {
+      "month": "2019-07",
+      "date": "2019-07-01",
+      "year": 2019,
+      "submissions": 13634,
+      "partial_month": false
+    },
+    {
+      "month": "2019-08",
+      "date": "2019-08-01",
+      "year": 2019,
+      "submissions": 11868,
+      "partial_month": false
+    },
+    {
+      "month": "2019-09",
+      "date": "2019-09-01",
+      "year": 2019,
+      "submissions": 13881,
+      "partial_month": false
+    },
+    {
+      "month": "2019-10",
+      "date": "2019-10-01",
+      "year": 2019,
+      "submissions": 14675,
+      "partial_month": false
+    },
+    {
+      "month": "2019-11",
+      "date": "2019-11-01",
+      "year": 2019,
+      "submissions": 13302,
+      "partial_month": false
+    },
+    {
+      "month": "2019-12",
+      "date": "2019-12-01",
+      "year": 2019,
+      "submissions": 13517,
+      "partial_month": false
+    },
+    {
+      "month": "2020-01",
+      "date": "2020-01-01",
+      "year": 2020,
+      "submissions": 12010,
+      "partial_month": false
+    },
+    {
+      "month": "2020-02",
+      "date": "2020-02-01",
+      "year": 2020,
+      "submissions": 12932,
+      "partial_month": false
+    },
+    {
+      "month": "2020-03",
+      "date": "2020-03-01",
+      "year": 2020,
+      "submissions": 14415,
+      "partial_month": false
+    },
+    {
+      "month": "2020-04",
+      "date": "2020-04-01",
+      "year": 2020,
+      "submissions": 15025,
+      "partial_month": false
+    },
+    {
+      "month": "2020-05",
+      "date": "2020-05-01",
+      "year": 2020,
+      "submissions": 14719,
+      "partial_month": false
+    },
+    {
+      "month": "2020-06",
+      "date": "2020-06-01",
+      "year": 2020,
+      "submissions": 17000,
+      "partial_month": false
+    },
+    {
+      "month": "2020-07",
+      "date": "2020-07-01",
+      "year": 2020,
+      "submissions": 16208,
+      "partial_month": false
+    },
+    {
+      "month": "2020-08",
+      "date": "2020-08-01",
+      "year": 2020,
+      "submissions": 13781,
+      "partial_month": false
+    },
+    {
+      "month": "2020-09",
+      "date": "2020-09-01",
+      "year": 2020,
+      "submissions": 14827,
+      "partial_month": false
+    },
+    {
+      "month": "2020-10",
+      "date": "2020-10-01",
+      "year": 2020,
+      "submissions": 16418,
+      "partial_month": false
+    },
+    {
+      "month": "2020-11",
+      "date": "2020-11-01",
+      "year": 2020,
+      "submissions": 15130,
+      "partial_month": false
+    },
+    {
+      "month": "2020-12",
+      "date": "2020-12-01",
+      "year": 2020,
+      "submissions": 15864,
+      "partial_month": false
+    },
+    {
+      "month": "2021-01",
+      "date": "2021-01-01",
+      "year": 2021,
+      "submissions": 12747,
+      "partial_month": false
+    },
+    {
+      "month": "2021-02",
+      "date": "2021-02-01",
+      "year": 2021,
+      "submissions": 13656,
+      "partial_month": false
+    },
+    {
+      "month": "2021-03",
+      "date": "2021-03-01",
+      "year": 2021,
+      "submissions": 17273,
+      "partial_month": false
+    },
+    {
+      "month": "2021-04",
+      "date": "2021-04-01",
+      "year": 2021,
+      "submissions": 15141,
+      "partial_month": false
+    },
+    {
+      "month": "2021-05",
+      "date": "2021-05-01",
+      "year": 2021,
+      "submissions": 15205,
+      "partial_month": false
+    },
+    {
+      "month": "2021-06",
+      "date": "2021-06-01",
+      "year": 2021,
+      "submissions": 16248,
+      "partial_month": false
+    },
+    {
+      "month": "2021-07",
+      "date": "2021-07-01",
+      "year": 2021,
+      "submissions": 14803,
+      "partial_month": false
+    },
+    {
+      "month": "2021-08",
+      "date": "2021-08-01",
+      "year": 2021,
+      "submissions": 14006,
+      "partial_month": false
+    },
+    {
+      "month": "2021-09",
+      "date": "2021-09-01",
+      "year": 2021,
+      "submissions": 15322,
+      "partial_month": false
+    },
+    {
+      "month": "2021-10",
+      "date": "2021-10-01",
+      "year": 2021,
+      "submissions": 15960,
+      "partial_month": false
+    },
+    {
+      "month": "2021-11",
+      "date": "2021-11-01",
+      "year": 2021,
+      "submissions": 15673,
+      "partial_month": false
+    },
+    {
+      "month": "2021-12",
+      "date": "2021-12-01",
+      "year": 2021,
+      "submissions": 15596,
+      "partial_month": false
+    },
+    {
+      "month": "2022-01",
+      "date": "2022-01-01",
+      "year": 2022,
+      "submissions": 13452,
+      "partial_month": false
+    },
+    {
+      "month": "2022-02",
+      "date": "2022-02-01",
+      "year": 2022,
+      "submissions": 14038,
+      "partial_month": false
+    },
+    {
+      "month": "2022-03",
+      "date": "2022-03-01",
+      "year": 2022,
+      "submissions": 17276,
+      "partial_month": false
+    },
+    {
+      "month": "2022-04",
+      "date": "2022-04-01",
+      "year": 2022,
+      "submissions": 14274,
+      "partial_month": false
+    },
+    {
+      "month": "2022-05",
+      "date": "2022-05-01",
+      "year": 2022,
+      "submissions": 16008,
+      "partial_month": false
+    },
+    {
+      "month": "2022-06",
+      "date": "2022-06-01",
+      "year": 2022,
+      "submissions": 15478,
+      "partial_month": false
+    },
+    {
+      "month": "2022-07",
+      "date": "2022-07-01",
+      "year": 2022,
+      "submissions": 14814,
+      "partial_month": false
+    },
+    {
+      "month": "2022-08",
+      "date": "2022-08-01",
+      "year": 2022,
+      "submissions": 15003,
+      "partial_month": false
+    },
+    {
+      "month": "2022-09",
+      "date": "2022-09-01",
+      "year": 2022,
+      "submissions": 15640,
+      "partial_month": false
+    },
+    {
+      "month": "2022-10",
+      "date": "2022-10-01",
+      "year": 2022,
+      "submissions": 17551,
+      "partial_month": false
+    },
+    {
+      "month": "2022-11",
+      "date": "2022-11-01",
+      "year": 2022,
+      "submissions": 17271,
+      "partial_month": false
+    },
+    {
+      "month": "2022-12",
+      "date": "2022-12-01",
+      "year": 2022,
+      "submissions": 14887,
+      "partial_month": false
+    },
+    {
+      "month": "2023-01",
+      "date": "2023-01-01",
+      "year": 2023,
+      "submissions": 13870,
+      "partial_month": false
+    },
+    {
+      "month": "2023-02",
+      "date": "2023-02-01",
+      "year": 2023,
+      "submissions": 14863,
+      "partial_month": false
+    },
+    {
+      "month": "2023-03",
+      "date": "2023-03-01",
+      "year": 2023,
+      "submissions": 18249,
+      "partial_month": false
+    },
+    {
+      "month": "2023-04",
+      "date": "2023-04-01",
+      "year": 2023,
+      "submissions": 15010,
+      "partial_month": false
+    },
+    {
+      "month": "2023-05",
+      "date": "2023-05-01",
+      "year": 2023,
+      "submissions": 20092,
+      "partial_month": false
+    },
+    {
+      "month": "2023-06",
+      "date": "2023-06-01",
+      "year": 2023,
+      "submissions": 17848,
+      "partial_month": false
+    },
+    {
+      "month": "2023-07",
+      "date": "2023-07-01",
+      "year": 2023,
+      "submissions": 16897,
+      "partial_month": false
+    },
+    {
+      "month": "2023-08",
+      "date": "2023-08-01",
+      "year": 2023,
+      "submissions": 16912,
+      "partial_month": false
+    },
+    {
+      "month": "2023-09",
+      "date": "2023-09-01",
+      "year": 2023,
+      "submissions": 17453,
+      "partial_month": false
+    },
+    {
+      "month": "2023-10",
+      "date": "2023-10-01",
+      "year": 2023,
+      "submissions": 20710,
+      "partial_month": false
+    },
+    {
+      "month": "2023-11",
+      "date": "2023-11-01",
+      "year": 2023,
+      "submissions": 18841,
+      "partial_month": false
+    },
+    {
+      "month": "2023-12",
+      "date": "2023-12-01",
+      "year": 2023,
+      "submissions": 17748,
+      "partial_month": false
+    },
+    {
+      "month": "2024-01",
+      "date": "2024-01-01",
+      "year": 2024,
+      "submissions": 18085,
+      "partial_month": false
+    },
+    {
+      "month": "2024-02",
+      "date": "2024-02-01",
+      "year": 2024,
+      "submissions": 19481,
+      "partial_month": false
+    },
+    {
+      "month": "2024-03",
+      "date": "2024-03-01",
+      "year": 2024,
+      "submissions": 20332,
+      "partial_month": false
+    },
+    {
+      "month": "2024-04",
+      "date": "2024-04-01",
+      "year": 2024,
+      "submissions": 19761,
+      "partial_month": false
+    },
+    {
+      "month": "2024-05",
+      "date": "2024-05-01",
+      "year": 2024,
+      "submissions": 21076,
+      "partial_month": false
+    },
+    {
+      "month": "2024-06",
+      "date": "2024-06-01",
+      "year": 2024,
+      "submissions": 20099,
+      "partial_month": false
+    },
+    {
+      "month": "2024-07",
+      "date": "2024-07-01",
+      "year": 2024,
+      "submissions": 21794,
+      "partial_month": false
+    },
+    {
+      "month": "2024-08",
+      "date": "2024-08-01",
+      "year": 2024,
+      "submissions": 17451,
+      "partial_month": false
+    },
+    {
+      "month": "2024-09",
+      "date": "2024-09-01",
+      "year": 2024,
+      "submissions": 20569,
+      "partial_month": false
+    },
+    {
+      "month": "2024-10",
+      "date": "2024-10-01",
+      "year": 2024,
+      "submissions": 24226,
+      "partial_month": false
+    },
+    {
+      "month": "2024-11",
+      "date": "2024-11-01",
+      "year": 2024,
+      "submissions": 19951,
+      "partial_month": false
+    },
+    {
+      "month": "2024-12",
+      "date": "2024-12-01",
+      "year": 2024,
+      "submissions": 21206,
+      "partial_month": false
+    },
+    {
+      "month": "2025-01",
+      "date": "2025-01-01",
+      "year": 2025,
+      "submissions": 19407,
+      "partial_month": false
+    },
+    {
+      "month": "2025-02",
+      "date": "2025-02-01",
+      "year": 2025,
+      "submissions": 21321,
+      "partial_month": false
+    },
+    {
+      "month": "2025-03",
+      "date": "2025-03-01",
+      "year": 2025,
+      "submissions": 24391,
+      "partial_month": false
+    },
+    {
+      "month": "2025-04",
+      "date": "2025-04-01",
+      "year": 2025,
+      "submissions": 21857,
+      "partial_month": false
+    },
+    {
+      "month": "2025-05",
+      "date": "2025-05-01",
+      "year": 2025,
+      "submissions": 24878,
+      "partial_month": false
+    },
+    {
+      "month": "2025-06",
+      "date": "2025-06-01",
+      "year": 2025,
+      "submissions": 24129,
+      "partial_month": false
+    },
+    {
+      "month": "2025-07",
+      "date": "2025-07-01",
+      "year": 2025,
+      "submissions": 23787,
+      "partial_month": false
+    },
+    {
+      "month": "2025-08",
+      "date": "2025-08-01",
+      "year": 2025,
+      "submissions": 21825,
+      "partial_month": false
+    },
+    {
+      "month": "2025-09",
+      "date": "2025-09-01",
+      "year": 2025,
+      "submissions": 26646,
+      "partial_month": false
+    },
+    {
+      "month": "2025-10",
+      "date": "2025-10-01",
+      "year": 2025,
+      "submissions": 27692,
+      "partial_month": false
+    },
+    {
+      "month": "2025-11",
+      "date": "2025-11-01",
+      "year": 2025,
+      "submissions": 23478,
+      "partial_month": false
+    },
+    {
+      "month": "2025-12",
+      "date": "2025-12-01",
+      "year": 2025,
+      "submissions": 25075,
+      "partial_month": false
+    },
+    {
+      "month": "2026-01",
+      "date": "2026-01-01",
+      "year": 2026,
+      "submissions": 23286,
+      "partial_month": false
+    },
+    {
+      "month": "2026-02",
+      "date": "2026-02-01",
+      "year": 2026,
+      "submissions": 24290,
+      "partial_month": false
+    },
+    {
+      "month": "2026-03",
+      "date": "2026-03-01",
+      "year": 2026,
+      "submissions": 30045,
+      "partial_month": false
+    },
+    {
+      "month": "2026-04",
+      "date": "2026-04-01",
+      "year": 2026,
+      "submissions": 28197,
+      "partial_month": false
+    },
+    {
+      "month": "2026-05",
+      "date": "2026-05-01",
+      "year": 2026,
+      "submissions": 31604,
+      "partial_month": false
+    },
+    {
+      "month": "2026-06",
+      "date": "2026-06-01",
+      "year": 2026,
+      "submissions": 32040,
+      "partial_month": false
+    },
+    {
+      "month": "2026-07",
+      "date": "2026-07-01",
+      "year": 2026,
+      "submissions": 29652,
+      "partial_month": false
+    },
+    {
+      "month": "2026-08",
+      "date": "2026-08-01",
+      "year": 2026,
+      "submissions": 31173,
+      "partial_month": false
+    },
+    {
+      "month": "2026-09",
+      "date": "2026-09-01",
+      "year": 2026,
+      "submissions": 40363,
+      "partial_month": false
+    },
+    {
+      "month": "2026-10",
+      "date": "2026-10-01",
+      "year": 2026,
+      "submissions": 42152,
+      "partial_month": false
+    },
+    {
+      "month": "2026-11",
+      "date": "2026-11-01",
+      "year": 2026,
+      "submissions": 41912,
+      "partial_month": false
+    },
+    {
+      "month": "2026-12",
+      "date": "2026-12-01",
+      "year": 2026,
+      "submissions": 25150,
+      "partial_month": true
+    }
+  ],
+  "annual": [
+    {
+      "year": 1991,
+      "submissions": 306,
+      "partial_year": false
+    },
+    {
+      "year": 1992,
+      "submissions": 3263,
+      "partial_year": false
+    },
+    {
+      "year": 1993,
+      "submissions": 6743,
+      "partial_year": false
+    },
+    {
+      "year": 1994,
+      "submissions": 10097,
+      "partial_year": false
+    },
+    {
+      "year": 1995,
+      "submissions": 13014,
+      "partial_year": false
+    },
+    {
+      "year": 1996,
+      "submissions": 15866,
+      "partial_year": false
+    },
+    {
+      "year": 1997,
+      "submissions": 19624,
+      "partial_year": false
+    },
+    {
+      "year": 1998,
+      "submissions": 24172,
+      "partial_year": false
+    },
+    {
+      "year": 1999,
+      "submissions": 27704,
+      "partial_year": false
+    },
+    {
+      "year": 2000,
+      "submissions": 30601,
+      "partial_year": false
+    },
+    {
+      "year": 2001,
+      "submissions": 33214,
+      "partial_year": false
+    },
+    {
+      "year": 2002,
+      "submissions": 36121,
+      "partial_year": false
+    },
+    {
+      "year": 2003,
+      "submissions": 39414,
+      "partial_year": false
+    },
+    {
+      "year": 2004,
+      "submissions": 43727,
+      "partial_year": false
+    },
+    {
+      "year": 2005,
+      "submissions": 46855,
+      "partial_year": false
+    },
+    {
+      "year": 2006,
+      "submissions": 50227,
+      "partial_year": false
+    },
+    {
+      "year": 2007,
+      "submissions": 55638,
+      "partial_year": false
+    },
+    {
+      "year": 2008,
+      "submissions": 58915,
+      "partial_year": false
+    },
+    {
+      "year": 2009,
+      "submissions": 64047,
+      "partial_year": false
+    },
+    {
+      "year": 2010,
+      "submissions": 70131,
+      "partial_year": false
+    },
+    {
+      "year": 2011,
+      "submissions": 76578,
+      "partial_year": false
+    },
+    {
+      "year": 2012,
+      "submissions": 84603,
+      "partial_year": false
+    },
+    {
+      "year": 2013,
+      "submissions": 92641,
+      "partial_year": false
+    },
+    {
+      "year": 2014,
+      "submissions": 97517,
+      "partial_year": false
+    },
+    {
+      "year": 2015,
+      "submissions": 105280,
+      "partial_year": false
+    },
+    {
+      "year": 2016,
+      "submissions": 113380,
+      "partial_year": false
+    },
+    {
+      "year": 2017,
+      "submissions": 123523,
+      "partial_year": false
+    },
+    {
+      "year": 2018,
+      "submissions": 140616,
+      "partial_year": false
+    },
+    {
+      "year": 2019,
+      "submissions": 155866,
+      "partial_year": false
+    },
+    {
+      "year": 2020,
+      "submissions": 178329,
+      "partial_year": false
+    },
+    {
+      "year": 2021,
+      "submissions": 181630,
+      "partial_year": false
+    },
+    {
+      "year": 2022,
+      "submissions": 185692,
+      "partial_year": false
+    },
+    {
+      "year": 2023,
+      "submissions": 208493,
+      "partial_year": false
+    },
+    {
+      "year": 2024,
+      "submissions": 244031,
+      "partial_year": false
+    },
+    {
+      "year": 2025,
+      "submissions": 284486,
+      "partial_year": false
+    },
+    {
+      "year": 2026,
+      "submissions": 379864,
+      "partial_year": true
+    }
+  ]
+}

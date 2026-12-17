@@ -150,14 +150,64 @@ const sources = [
     href: "../research/CRITICAL_CHALLENGES_AND_EXPANSION.md"
   },
   {
-    title: "NIST NVD & VulnCheck · CVE enrichment backlog (2024–2025)",
+    title: "NIST NVD 2.0 & CISA KEV · CVE verification census (2019–2026)",
     kind: "dataset",
     kindLabel: "Verification queue pilot",
     status: "checked",
-    statusLabel: "Pilot metrics audited",
-    summary: "CVE arrivals rose +263% (2020–2025); 93.4% of new CVEs went unanalyzed in May 2024 before NIST shifted to risk-based triage.",
-    limit: "Reflects both surge volume and NIST institutional disruption; ~29,000 legacy CVEs marked 'not scheduled'.",
-    href: "../research/DATA_SOURCE_AUDIT.md"
+    statusLabel: "Full census audited",
+    summary: "2026 arrivals surged +146.9% to 108,094 non-rejected CVEs; verified output rebounded +63.2% to 42,553, yet 51.78% (55,970) remained unanalyzed/deferred—while CISA KEV triage kept KEV backlog at 1.44% (OR = 54.5×).",
+    limit: "Dual-track prioritization invalidates uniform-collapse assumptions (FT-02/03); status is a Dec 2026 cross-section.",
+    href: "../models/EMPIRICAL_PILOT_RESULTS.md"
+  },
+  {
+    title: "arXiv Official Monthly Submissions (1991–2026 · 426 months)",
+    kind: "dataset",
+    kindLabel: "Preprint arrival census",
+    status: "checked",
+    statusLabel: "Census ingested",
+    summary: "Annualized growth jumped from +9.05%/yr (2012–2022) to +22.64%/yr (2023–2026), adding +131,854 excess manuscripts; Oct–Nov 2026 stayed >41.9k/mo despite the Oct 1 rate-limit rule.",
+    limit: "Measures raw arrivals, not moderation time; immediate policy null (FT-04) shows short-horizon co-author displacement.",
+    href: "../data/arxiv_monthly_submissions.json"
+  },
+  {
+    title: "OpenAlex Global Retractions Census (2000–2026)",
+    kind: "dataset",
+    kindLabel: "Epistemic correction record",
+    status: "checked",
+    statusLabel: "Bias audit complete",
+    summary: "Indexed 91,872 retracted works (CC0), peaking at 14.82 per 10k works in 2022 (Hindawi collapse); raw declines in 2024–2026 reflect 1–4 yr detection lag and +89.9% denominator jump.",
+    limit: "Demonstrates right-censoring detection bias by publication_year (FT-05); never infer instant quality recovery.",
+    href: "../data/openalex_retractions_timeseries.json"
+  },
+  {
+    title: "Hopfield (1974), McKeithan (1995) & Barato–Seifert (2015)",
+    kind: "study",
+    kindLabel: "Statistical physics & immunology",
+    status: "checked",
+    statusLabel: "Formal bound derived",
+    summary: "Kinetic proofreading & Thermodynamic Uncertainty Relations prove beating Boltzmann error limits strictly requires energy dissipation across multi-step latency cascades.",
+    limit: "Disproves algebraic compensability between energy buffers and missing verification steps (FT-01).",
+    href: "../research/CROSS_DOMAIN_FRONTIERS.md"
+  },
+  {
+    title: "Shumailov et al. (2024) · AI Model Collapse (Nature)",
+    kind: "study",
+    kindLabel: "Recursive epistemic loop",
+    status: "checked",
+    statusLabel: "Nature citation checked",
+    summary: "Proves recursive training on unverified synthetic outputs erodes distribution tails across generations unless anchored by fresh human/empirical verification.",
+    limit: "Clean verification anchors bound or reverse tail collapse rates.",
+    href: "https://doi.org/10.1038/s41586-024-07566-y"
+  },
+  {
+    title: "ESA & Starlink LEO Orbital Maneuver Filings (2025–2026)",
+    kind: "dataset",
+    kindLabel: "Autonomous coordination frontier",
+    status: "abstract",
+    statusLabel: "Public filings checked",
+    summary: "With >15k active LEO payloads, Starlink logged ~355k+ collision avoidance maneuvers/year, shifting from manual agency vetting to closed-loop onboard autonomous evasion.",
+    limit: "Autonomous dodging stabilizes near-term conjunction risk while raising shared multi-operator coordination questions.",
+    href: "../research/CROSS_DOMAIN_FRONTIERS.md"
   },
   {
     title: "LBNL Queued Up (2025–2026) · U.S. grid interconnection queues",
@@ -176,8 +226,8 @@ const sources = [
     status: "checked",
     statusLabel: "Operational results audited",
     summary: "Halving settlement time-to-impact left CNS fails at 1.90% (below 2.01% T+2 norm) as pre-trade affirmation hit 94.55%.",
-    limit: "Falsifies naive deadline-compression claims: automated pre-verification neutralized the 50% shorter window.",
-    href: "../research/DATA_SOURCE_AUDIT.md"
+    limit: "Falsifies naive deadline-compression claims: automated pre-verification neutralized the 50% shorter window (FT-06).",
+    href: "../models/FAILED_TESTS_LEDGER.md"
   }
 ];
 
@@ -264,13 +314,40 @@ const challenges = [
     implication: "Surviving testable claim narrows to verification-triage collapse when arrival growth outpaces verified throughput."
   },
   {
+    type: "disproof",
+    typeLabel: "Thermodynamic disproof (FT-01)",
+    outcome: "disproved",
+    outcomeLabel: "Physics bound",
+    title: "Hopfield kinetic proofreading & TUR precision–latency limit",
+    finding: "At N = 1 stage, raising energy 10× leaves error stuck at 8.21% (equilibrium bound). Error drops to 0.02% only with N = 4 irreversible stages, costing 2.95× latency and cutting max sustainable arrival rate to 0.339×.",
+    implication: "Energy reserves cannot cancel missing verification time; they only power multi-step checks that slow cycle throughput unless parallelized."
+  },
+  {
     type: "pilot",
-    typeLabel: "Stage-1 empirical pilot",
+    typeLabel: "Empirical census · FT-02 & FT-03",
     outcome: "pilot",
-    outcomeLabel: "Triage collapse observed",
-    title: "NIST NVD CVE verification backlog (2024–2025)",
-    finding: "CVE submissions jumped +263% (2020–2025). After a Feb 2024 slowdown, 93.4% of new CVEs went unanalyzed (May 2024); NIST eventually marked ~29,000 legacy CVEs 'not scheduled' and shifted to risk-based triage.",
-    implication: "Strongest bounded pilot for testing asymmetric workload overload and epistemic triage abandonment."
+    outcomeLabel: "Dual-track triage",
+    title: "NIST NVD + CISA KEV census (2019–2026): OR = 54.5×",
+    finding: "2026 verified output actually rebounded +63.2% (42,553 analyzed), disproving capacity freeze (FT-03)—yet arrivals jumped +146.9% (108,094), leaving 51.78% backlog overall while keeping CISA KEV unanalyzed at 1.44% vs 45.68% non-KEV.",
+    implication: "Overload does not cause uniform failure (FT-02); institutions split into an express lane for known-exploited risk and shed the tail."
+  },
+  {
+    type: "pilot",
+    typeLabel: "Empirical census · FT-04",
+    outcome: "counter",
+    outcomeLabel: "Policy-lag null",
+    title: "arXiv surge (2012–2026) & Oct 2026 rate-limit break",
+    finding: "Pre-LLM growth (+9.05%/yr) more than doubled to +22.64%/yr (+131,854 excess papers). Yet after the Oct 1 2-paper/mo author cap, Oct (42,152) and Nov (41,912) both stayed above Sept (40,363).",
+    implication: "Single-author rate limits show short-horizon displacement/lag rather than an instant drop in aggregate manuscript arrivals."
+  },
+  {
+    type: "pilot",
+    typeLabel: "Bias audit · FT-05",
+    outcome: "disproved",
+    outcomeLabel: "Detection lag",
+    title: "OpenAlex retractions (2012–2026) & AI model collapse trap",
+    finding: "Retractions peaked at 14.82/10k in 2022 (14,811 papers); raw 2025–2026 drops (2.55 -> 0.59/10k) come from 1–4 yr retraction detection lag and an +89.9% indexed works jump (10.98M -> 20.86M).",
+    implication: "Epistemic lag hides quality erosion in real-time metrics, enabling unverified outputs to enter training loops (Shumailov et al. 2024)."
   },
   {
     type: "pilot",
@@ -283,9 +360,9 @@ const challenges = [
   },
   {
     type: "pilot",
-    typeLabel: "Falsifying control pilot",
+    typeLabel: "Falsifying control · FT-06",
     outcome: "pilot",
-    outcomeLabel: "Falsifies naive model",
+    outcomeLabel: "Beneficial adaptation",
     title: "DTCC U.S. T+1 settlement transition (May 2024)",
     finding: "Cutting settlement windows by 50% (T+2 to T+1) kept CNS fail rates at 1.90% (below 2.01% T+2 baseline) and cut clearing funds 29% (-$3.7B) because pre-trade affirmation hit 94.55%.",
     implication: "Proves window compression does not cause strain when automated verification scales ahead of the deadline."
@@ -449,10 +526,11 @@ renderChallenges();
 
 const presets = {
   all: {
-    badge: "Multi-epoch & pilot overlay",
+    badge: "Multi-epoch & cross-domain overlay",
+    lens: "Timeline root 1 · 12 divergent domains & eras side by side",
     basis: "Drag sphere to rotate · click any orbital node to inspect",
-    title: "All Epochs & Bounded Pilots Together",
-    description: "Compares historical candidate windows (illustrative), the Tokugawa counter-case, modern empirical pilots, and the dashed 2026–2035 scenario envelope in one 3D shell space. Shells are not on one common empirical scale.",
+    title: "All Epochs & Cross-Domain Frontiers Together",
+    description: "Unifies verified empirical pilots (NIST NVD + KEV, arXiv Surge, OpenAlex/Model Collapse, DTCC T+1), physics & biology (Hopfield/TCR Proofreading), LEO autonomous space traffic, and historical candidates along Timeline Root 1—keeping divergent effects visibly distinct.",
     lambda: 1.75,
     mu: 1.25,
     burst: 2.2,
@@ -461,19 +539,73 @@ const presets = {
     window: 1.00
   },
   nvd: {
-    badge: "Empirical pilot · Triage collapse",
-    basis: "NIST NVD & VulnCheck 2020–2025 operational records",
-    title: "2024–2025 · NIST NVD CVE Verification Backlog",
-    description: "CVE submissions surged +263% (2020–2025). After a Feb 2024 disruption, 93.4% of new CVEs went unanalyzed (May 2024). Even +45% higher 2025 output could not clear the queue, forcing risk-based triage and ~29,000 'not scheduled' CVEs.",
-    lambda: 2.45,
-    mu: 1.00,
-    burst: 3.2,
-    modularity: 0.30,
-    buffers: 0.35,
+    badge: "Observed public census · Dual-track triage",
+    lens: "Timeline root 1 · Cyber triage lens (OR = 54.5×)",
+    basis: "NIST NVD 2.0 (2019–2026 feeds) & CISA KEV v2026.12.16",
+    title: "2019–2026 · NIST NVD Backlog & CISA KEV Express Lane",
+    description: "2026 arrivals jumped +146.9% (108,094 non-rejected CVEs). Even as NIST's verified output rebounded +63.2% to 42,553, backlog hit 51.78% (64.34% peak in Nov 2026)—yet CISA KEVs stayed 98.56% analyzed via risk-based prioritization.",
+    lambda: 2.75,
+    mu: 1.35,
+    burst: 3.4,
+    modularity: 0.58,
+    buffers: 0.40,
+    window: 0.65
+  },
+  arxiv: {
+    badge: "Observed public census · Policy-lag null (FT-04)",
+    lens: "Timeline root 1 · Preprint arrival & policy-lag lens",
+    basis: "arXiv Official Monthly Submissions CSV (2012–Nov 2026)",
+    title: "2012–2026 · arXiv Acceleration & Oct 2026 Cap Test",
+    description: "Out-of-sample post-LLM arrivals grew +22.64%/yr vs +9.05%/yr baseline (+131,854 excess papers). After the Oct 1, 2026 2-paper/month cap, Oct (42,152) and Nov (41,912) both exceeded Sept (40,363)—demonstrating short-horizon policy lag.",
+    lambda: 2.55,
+    mu: 1.15,
+    burst: 2.9,
+    modularity: 0.38,
+    buffers: 0.42,
     window: 0.70
+  },
+  openalex: {
+    badge: "Observed census + Nature 2024 · Lag & collapse risk",
+    lens: "Timeline root 1 · Epistemic detection lag & synthetic feedback",
+    basis: "OpenAlex Census (91,872 retractions) + Shumailov et al. (2024)",
+    title: "2012–2026 · Retraction Wave & Recursive Model Collapse",
+    description: "Retractions spiked to 14.82/10k works in 2022 (Hindawi paper mills). Apparent 2025–2026 drops (0.59/10k) reflect 1–4 yr detection lag and an +89.9% denominator jump—creating unvetted loops vulnerable to Shumailov et al. tail collapse.",
+    lambda: 2.35,
+    mu: 1.10,
+    burst: 3.8,
+    modularity: 0.28,
+    buffers: 0.35,
+    window: 0.55
+  },
+  proofreading: {
+    badge: "Thermodynamic bound · Energy-latency-error triad",
+    lens: "Timeline root 1 · Physics & T-cell immune proofreading lens",
+    basis: "Hopfield (1974), McKeithan (1995), Barato & Seifert TUR (2015)",
+    title: "Thermodynamic & Immune Kinetic Proofreading Frontier",
+    description: "Disproves draft F's energy-latency cancellation (FT-01): free energy drives multi-step cascades (N = 4–6) to push error from 8.21% down to 0.02%–0.0004%, but strictly multiplies verification latency (2.95×–4.25×) unless modularized.",
+    lambda: 0.85,
+    mu: 1.15,
+    burst: 0.9,
+    modularity: 0.82,
+    buffers: 0.85,
+    window: 1.35
+  },
+  orbital: {
+    badge: "Autonomous delegation · Closed-loop telemetry",
+    lens: "Timeline root 1 · LEO orbital congestion & automated offload",
+    basis: "ESA Space Environment & Starlink (~355k maneuvers/yr, 2025–2026)",
+    title: "LEO Orbital Traffic & Autonomous Collision Avoidance",
+    description: "With >15k active payloads, manual agency vetting saturated; autonomous onboard maneuvering executes >355k avoidance burns/yr to bound local collision risk while shifting coordination risk toward multi-operator conjunction rules.",
+    lambda: 2.40,
+    mu: 2.15,
+    burst: 2.1,
+    modularity: 0.72,
+    buffers: 0.55,
+    window: 0.45
   },
   queued: {
     badge: "Empirical pilot · Queue delay & attrition",
+    lens: "Timeline root 1 · Infrastructure queue & speculative inflation",
     basis: "LBNL Queued Up 2025 & 2026 project-level data",
     title: "2008–2025 · U.S. Grid Interconnection Queues",
     description: "Active queues reached ~2.06 TW across ~8,200 projects (end-2025) with 55-month median wait times (2024) and 70%–77% historical withdrawal rates—amplified by speculative duplicate filings inflating nominal arrival rates.",
@@ -485,7 +617,8 @@ const presets = {
     window: 0.85
   },
   t1: {
-    badge: "Falsifying empirical control",
+    badge: "Falsifying empirical control · Beneficial adaptation",
+    lens: "Timeline root 1 · Pre-deadline automation control (FT-06)",
     basis: "DTCC & SEC post-T+1 operational metrics (May–July 2024)",
     title: "May 2024 · U.S. Securities T+1 Settlement Transition",
     description: "Halving the settlement window (T+2 to T+1) tested deadline compression. Pre-trade affirmation automation reached 94.55%, keeping CNS fails at 1.90% (below the 2.01% T+2 baseline) and cutting clearing funds 29% (-$3.7B).",
@@ -498,6 +631,7 @@ const presets = {
   },
   tokugawa: {
     badge: "Historical counter-case · Illustrative",
+    lens: "Timeline root 1 · Modular containment counter-case",
     basis: "Berry (2006) & Kornicki (1998) — non-numerical synthesis",
     title: "1603–1867 · Tokugawa Japan Print Counter-Case",
     description: "Commercial woodblock publishing, lending libraries and temple-school literacy boomed alongside >250 years of domestic peace. Modular political containment and hybrid manuscript/print rules prevented systemic collapse.",
@@ -509,10 +643,11 @@ const presets = {
     window: 1.35
   },
   print: {
-    badge: "Historical candidate · Illustrative",
+    badge: "Historical candidate · Open-effects print lens",
+    lens: "Timeline root 1 · Divergent print-era outcomes (1450–1648)",
     basis: "Johns (1998), Dittmar (2011), Rubin (2014), Osiander (2001)",
     title: "1450–1648 · Early Print & Institutional Change",
-    description: "Illustrative mapping only. Johns (1998) shows early print lacked reliability due to piracy and errata; Dittmar (2011) reports faster city growth; 1648 'Westphalian' reset coding remains histographically contested.",
+    description: "Illustrative mapping. Early print produced mixed effects—60% faster adopter city growth (Dittmar), contested 1648 sovereignty resets (Osiander vs Philpott), and piracy requiring guild verification (Johns)—proving one timeline contains multiple causal viewpoints.",
     lambda: 1.75,
     mu: 1.05,
     burst: 2.8,
@@ -522,6 +657,7 @@ const presets = {
   },
   industrial: {
     badge: "Historical candidate · Illustrative",
+    lens: "Timeline root 1 · Tight coupling & Perrow redundancy trap",
     basis: "Rail, telegraph, finance & Perrow coupling dynamics",
     title: "1840–1945 · Industrial Networks & Tight Coupling",
     description: "Illustrative mapping of tighter rail, telegraph and financial synchronization. When extra procedural layers are added without modular circuit breakers, Perrow's redundancy trap raises cascade risk.",
@@ -534,6 +670,7 @@ const presets = {
   },
   digital: {
     badge: "Historical candidate · Illustrative",
+    lens: "Timeline root 1 · Digital velocity & verification compression",
     basis: "High-frequency digital, algorithmic & AI connectivity",
     title: "1970–2026 · Digital & Algorithmic Acceleration",
     description: "Illustrative mapping of rapid information velocity, high burstiness and shrinking human verification windows. Ends at the 2026 boundary separating historical candidates from scenario monitoring.",
@@ -546,6 +683,7 @@ const presets = {
   },
   scenario: {
     badge: "Scenario only · No forecast",
+    lens: "Timeline root 1 · Prospective monitoring sandbox (2026–2035)",
     basis: "2026–2035 exploratory sandbox (non-predictive)",
     title: "2026–2035 · Prospective Scenario Sandbox",
     description: "Scenario exploration only—assumes no transition date or outcome. Adjust modular decoupling, verified throughput and burstiness to inspect conditions that separate triage collapse from containment.",
@@ -559,22 +697,30 @@ const presets = {
 };
 
 const overlayNodes = [
-  { key: "t1", label: "DTCC T+1 (2024)", short: "T+1", radius: 0.64, tilt: 0.25, speed: 0.6, color: "#16776f", dashed: false },
-  { key: "tokugawa", label: "Tokugawa (1603–1867)", short: "Tokugawa", radius: 0.76, tilt: -0.35, speed: 0.45, color: "#2b6e7d", dashed: false },
-  { key: "print", label: "Print Era (1450–1648)", short: "1450–1648", radius: 0.90, tilt: 0.55, speed: 0.55, color: "#3b5f73", dashed: false },
-  { key: "industrial", label: "Industrial (1840–1945)", short: "1840–1945", radius: 1.02, tilt: -0.60, speed: 0.7, color: "#4b5d6c", dashed: false },
-  { key: "queued", label: "LBNL Queues (2008–25)", short: "Grid Queues", radius: 1.14, tilt: 0.15, speed: 0.8, color: "#a76b1b", dashed: false },
-  { key: "nvd", label: "NIST NVD (2024–25)", short: "NIST NVD", radius: 1.24, tilt: -0.22, speed: 0.95, color: "#994e48", dashed: false },
-  { key: "digital", label: "Digital/AI (1970–2026)", short: "1970–2026", radius: 1.33, tilt: 0.42, speed: 1.05, color: "#153b4a", dashed: false },
-  { key: "scenario", label: "Scenario (2026–2035)", short: "2026–35", radius: 1.44, tilt: -0.45, speed: 0.5, color: "#a76b1b", dashed: true }
+  { key: "print", arm: "outward", pos: 0.22, short: "1450–1648 Print", color: "#3b5f73", dashed: false },
+  { key: "industrial", arm: "outward", pos: 0.40, short: "1840–1945 Ind.", color: "#4b5d6c", dashed: false },
+  { key: "digital", arm: "outward", pos: 0.58, short: "1970–2026 Digital", color: "#153b4a", dashed: false },
+  { key: "openalex", arm: "outward", pos: 0.68, short: "Retractions/AI", color: "#8c572a", dashed: false },
+  { key: "arxiv", arm: "outward", pos: 0.78, short: "arXiv 42k/mo", color: "#8f4a45", dashed: false },
+  { key: "nvd", arm: "outward", pos: 0.88, short: "NVD 108k/yr", color: "#994e48", dashed: false },
+  { key: "scenario", arm: "outward", pos: 0.98, short: "2026–35 Scenario", color: "#a76b1b", dashed: true },
+  { key: "queued", arm: "inward", pos: 0.22, short: "Grid Queues", color: "#a76b1b", dashed: false },
+  { key: "orbital", arm: "inward", pos: 0.44, short: "LEO Space", color: "#28656e", dashed: false },
+  { key: "tokugawa", arm: "inward", pos: 0.64, short: "Tokugawa", color: "#2b6e7d", dashed: false },
+  { key: "proofreading", arm: "inward", pos: 0.80, short: "Hopfield/TUR", color: "#1f6f58", dashed: false },
+  { key: "t1", arm: "inward", pos: 0.92, short: "DTCC T+1", color: "#16776f", dashed: false }
 ];
 
 const spiralCanvas = document.querySelector("#spiral-canvas");
 const trajectoryCanvas = document.querySelector("#trajectory-canvas");
 const epochTabs = Array.from(document.querySelectorAll(".epoch-tab"));
+const stageViewBtns = Array.from(document.querySelectorAll("[data-stage-view]"));
 const simPlayBtn = document.querySelector("#sim-play-btn");
 const simStepBtn = document.querySelector("#sim-step-btn");
 const simResetBtn = document.querySelector("#sim-reset-btn");
+const trajModeBtn = document.querySelector("#traj-mode-btn");
+const trajTitleEl = document.querySelector("#traj-title");
+const trajNoteEl = document.querySelector("#traj-note");
 
 const sliderEls = {
   lambda: document.querySelector("#input-lambda"),
@@ -595,6 +741,7 @@ const valEls = {
 };
 
 const presetBadgeEl = document.querySelector("#preset-badge");
+const presetLensEl = document.querySelector("#preset-lens");
 const presetBasisEl = document.querySelector("#preset-basis");
 const presetTitleEl = document.querySelector("#preset-title");
 const presetDescEl = document.querySelector("#preset-description");
@@ -602,12 +749,17 @@ const outRhoEl = document.querySelector("#out-rho");
 const outKingmanEl = document.querySelector("#out-kingman");
 const outTriageEl = document.querySelector("#out-triage");
 const outCascadeEl = document.querySelector("#out-cascade");
+const outProofreadEl = document.querySelector("#out-proofread");
+const outErrorEl = document.querySelector("#out-error");
 const outRegimeEl = document.querySelector("#output-regime");
 const outDiagEl = document.querySelector("#output-diagnostic");
 
+const EMPIRICAL_CAPABLE_PRESETS = new Set(["nvd", "arxiv", "openalex", "proofreading"]);
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const simState = {
   presetKey: "all",
+  stageView: "combined",
+  trajMode: "simulated",
   lambda: presets.all.lambda,
   mu: presets.all.mu,
   burst: presets.all.burst,
@@ -622,6 +774,8 @@ const simState = {
   dragMoved: false,
   lastPointerX: 0,
   lastPointerY: 0,
+  hoverPos: null,
+  hoveredHistIndex: -1,
   hitTargets: []
 };
 
@@ -657,20 +811,27 @@ function computeModelOutputs(state) {
     regimeClass = "regime-caution";
   }
 
+  const deltaE = 2.5;
+  const freeEnergyDrive = 0.5 + state.buffers * 2.5;
+  const rawSteps = Math.max(1, Math.min(6, Math.round(1 + state.modularity * state.window * 3.8)));
+  const effectiveSteps = state.lambda > state.mu * 1.15 ? Math.max(1, rawSteps - 1) : rawSteps;
+  const boostPerStep = Math.min(deltaE, freeEnergyDrive);
+  const minErrorPct = Math.exp(-(deltaE + (effectiveSteps - 1) * boostPerStep)) * 100;
+
   let diagnostic = "";
   if (redundancyTrap > 0.18) {
     diagnostic = `Perrow redundancy trap active: extra buffer layers (${state.buffers.toFixed(2)}) with low modularity (${state.modularity.toFixed(2)}) add interactive coupling instead of damping cascades.`;
   } else if (triageShare >= 20) {
-    diagnostic = `Arrivals exceed verified capacity (ρᵥ = ${rho.toFixed(2)}): queues saturate and ${triageShare.toFixed(1)}% of workload sheds unverified (epistemic triage collapse).`;
+    diagnostic = `Arrivals exceed verified capacity (ρᵥ = ${rho.toFixed(2)}): queues saturate and ${triageShare.toFixed(1)}% of workload sheds unverified (dual-track triage splits express checks from unvetted tail).`;
   } else if (rho < 0.85 && kingmanIndex > 2.4) {
     diagnostic = `Utilization is below 0.85 (ρᵥ = ${rho.toFixed(2)}), yet burstiness (${state.burst.toFixed(1)}) drives high Kingman delay (${kingmanIndex.toFixed(2)})—disproving fixed ρ cutoffs.`;
   } else if (state.window <= 0.6 && rho < 0.85 && state.burst < 0.8) {
     diagnostic = `Compressed time-to-impact (${state.window.toFixed(2)}×) remains stable because low burstiness and pre-deadline capacity (μ > λ) absorb the shorter window (DTCC T+1 pattern).`;
   } else {
-    diagnostic = `Verified capacity (${state.mu.toFixed(2)}×) and modular decoupling (${state.modularity.toFixed(2)}) currently contain arrival bursts within the ${state.window.toFixed(2)}× decision window.`;
+    diagnostic = `Hopfield ${effectiveSteps}-step proofreading holds error bound at ${minErrorPct < 0.01 ? minErrorPct.toFixed(4) : minErrorPct.toFixed(2)}% within the ${state.window.toFixed(2)}× decision window.`;
   }
 
-  return { rho, kingmanIndex, triageShare, couplingCascade, redundancyTrap, regime, regimeClass, diagnostic };
+  return { rho, kingmanIndex, triageShare, couplingCascade, redundancyTrap, effectiveSteps, minErrorPct, regime, regimeClass, diagnostic };
 }
 
 function project3D(x, y, z, cx, cy, scale) {
@@ -707,15 +868,14 @@ function syncCanvasResolution(canvas, cssWidth, cssHeight) {
   return ctx;
 }
 
-function drawWireSphere(ctx, cx, cy, radius, scale, color, alpha, dashed, segments) {
+function drawReferenceGlobe(ctx, cx, cy, radius, scale) {
   ctx.save();
-  ctx.strokeStyle = color;
-  ctx.globalAlpha = alpha;
-  ctx.lineWidth = 1;
-  ctx.setLineDash(dashed ? [4, 5] : []);
+  ctx.strokeStyle = "#5a7a82";
+  ctx.globalAlpha = 0.085;
+  ctx.lineWidth = 0.9;
+  ctx.setLineDash([2, 6]);
 
-  const latSteps = [-0.65, -0.32, 0, 0.32, 0.65];
-  latSteps.forEach((latFrac) => {
+  [-0.5, 0, 0.5].forEach((latFrac) => {
     const r = radius * Math.cos(latFrac * Math.PI * 0.5);
     const y = radius * Math.sin(latFrac * Math.PI * 0.5);
     ctx.beginPath();
@@ -728,11 +888,11 @@ function drawWireSphere(ctx, cx, cy, radius, scale, color, alpha, dashed, segmen
     ctx.stroke();
   });
 
-  for (let m = 0; m < segments; m += 1) {
-    const phi = (m / segments) * Math.PI;
+  for (let m = 0; m < 4; m += 1) {
+    const phi = (m / 4) * Math.PI;
     ctx.beginPath();
-    for (let i = 0; i <= 36; i += 1) {
-      const theta = (i / 36) * Math.PI * 2;
+    for (let i = 0; i <= 32; i += 1) {
+      const theta = (i / 32) * Math.PI * 2;
       const x = radius * Math.sin(theta) * Math.cos(phi);
       const y = radius * Math.cos(theta);
       const z = radius * Math.sin(theta) * Math.sin(phi);
@@ -745,47 +905,721 @@ function drawWireSphere(ctx, cx, cy, radius, scale, color, alpha, dashed, segmen
   ctx.restore();
 }
 
-function drawSpiralArm(ctx, cx, cy, scale, opts) {
-  const { radiusStart, radiusEnd, turns, phaseOffset, tilt, color, width, dashed, particles, particleColor } = opts;
+function evalSpiralPoint(t, opts) {
+  const {
+    radiusStart,
+    radiusEnd,
+    turns,
+    phaseOffset,
+    direction,
+    wobbleAmp,
+    elevFreq,
+    elevAmp,
+    maxRefR
+  } = opts;
+  const r = Math.max(0.03, radiusStart + (radiusEnd - radiusStart) * t + (wobbleAmp || 0) * Math.sin(t * Math.PI * 6));
+  const angle = direction * t * turns * Math.PI * 2 + phaseOffset;
+  const rhoNorm = Math.max(0, Math.min(1, (r - 0.04) / ((maxRefR || 1.48) - 0.04)));
+  const y = r * (elevAmp ?? 0.28) * Math.sin(rhoNorm * Math.PI * (elevFreq ?? 2.0));
+  return {
+    t,
+    r,
+    x: r * Math.cos(angle),
+    y,
+    z: r * Math.sin(angle)
+  };
+}
+
+function sampleSpiralCurve(opts, steps = 240) {
+  const pts = [];
+  for (let i = 0; i <= steps; i += 1) {
+    pts.push(evalSpiralPoint(i / steps, opts));
+  }
+  return pts;
+}
+
+function drawSampledSpiral(ctx, cx, cy, scale, pts, opts) {
   ctx.save();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = width;
-  ctx.setLineDash(dashed ? [5, 5] : []);
+  ctx.strokeStyle = opts.color;
+  ctx.lineWidth = opts.width;
+  ctx.globalAlpha = opts.alpha ?? 0.92;
+  ctx.setLineDash(opts.dashed ? [5, 5] : []);
   ctx.beginPath();
 
-  const steps = 90;
-  for (let i = 0; i <= steps; i += 1) {
-    const t = i / steps;
-    const angle = t * turns * Math.PI * 2 + phaseOffset;
-    const r = radiusStart + (radiusEnd - radiusStart) * t;
-    const yBase = (t - 0.5) * 0.9 * Math.sin(angle * 0.5 + tilt);
-    const x = r * Math.cos(angle);
-    const z = r * Math.sin(angle);
-    const y = yBase * Math.cos(tilt) + z * Math.sin(tilt) * 0.25;
-    const p = project3D(x, y, z, cx, cy, scale);
-    if (i === 0) ctx.moveTo(p.x, p.y);
+  pts.forEach((pt, idx) => {
+    const p = project3D(pt.x, pt.y, pt.z, cx, cy, scale);
+    if (idx === 0) ctx.moveTo(p.x, p.y);
     else ctx.lineTo(p.x, p.y);
-  }
+  });
   ctx.stroke();
 
-  if (particles > 0) {
+  if (opts.splitDashedFrom != null) {
+    // Optionally highlight final branch segment as dashed scenario extension
+    const startIdx = Math.floor(opts.splitDashedFrom * (pts.length - 1));
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = opts.splitColor || "#a76b1b";
+    ctx.beginPath();
+    for (let i = startIdx; i < pts.length; i += 1) {
+      const p = project3D(pts[i].x, pts[i].y, pts[i].z, cx, cy, scale);
+      if (i === startIdx) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.stroke();
+  }
+
+  if (opts.particles > 0) {
     ctx.setLineDash([]);
-    for (let k = 0; k < particles; k += 1) {
-      const t = ((simState.phase * 0.18 + k / particles) % 1);
-      const angle = t * turns * Math.PI * 2 + phaseOffset;
-      const r = radiusStart + (radiusEnd - radiusStart) * t;
-      const yBase = (t - 0.5) * 0.9 * Math.sin(angle * 0.5 + tilt);
-      const x = r * Math.cos(angle);
-      const z = r * Math.sin(angle);
-      const y = yBase * Math.cos(tilt) + z * Math.sin(tilt) * 0.25;
-      const p = project3D(x, y, z, cx, cy, scale);
-      ctx.fillStyle = particleColor;
+    ctx.globalAlpha = 1;
+    for (let k = 0; k < opts.particles; k += 1) {
+      const u = ((simState.phase * (opts.flowSpeed ?? 0.14) + k / opts.particles) % 1);
+      const pt = evalSpiralPoint(u, opts.evalOpts);
+      const p = project3D(pt.x, pt.y, pt.z, cx, cy, scale);
+      ctx.fillStyle = opts.particleColor || opts.color;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 2.8 * p.scale, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, 2.9 * p.scale, 0, Math.PI * 2);
       ctx.fill();
     }
   }
   ctx.restore();
+}
+
+function findSpiralIntersections(outPts, inPts) {
+  const mins = outPts.map((a, i) => {
+    if (i < 12 || i > outPts.length - 4 || a.r < 0.16) {
+      return { i, a, d: Infinity, b: null };
+    }
+    let bestDist = Infinity;
+    let bestB = null;
+    for (let j = 4; j < inPts.length - 10; j += 1) {
+      const b = inPts[j];
+      const d = Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+      if (d < bestDist) {
+        bestDist = d;
+        bestB = b;
+      }
+    }
+    return { i, a, d: bestDist, b: bestB };
+  });
+
+  const crossings = [];
+  const threshold = 0.19;
+  for (let k = 1; k < mins.length - 1; k += 1) {
+    const m = mins[k];
+    if (m.d < threshold && m.b && m.d <= mins[k - 1].d && m.d <= mins[k + 1].d) {
+      const mx = (m.a.x + m.b.x) * 0.5;
+      const my = (m.a.y + m.b.y) * 0.5;
+      const mz = (m.a.z + m.b.z) * 0.5;
+      if (!crossings.some((c) => Math.hypot(c.x - mx, c.y - my, c.z - mz) < 0.28)) {
+        crossings.push({
+          x: mx,
+          y: my,
+          z: mz,
+          r: (m.a.r + m.b.r) * 0.5,
+          dist: m.d,
+          outT: m.a.t,
+          inT: m.b.t
+        });
+      }
+    }
+  }
+  return crossings.slice(0, 6);
+}
+
+function computeQueueSimulation(state) {
+  const steps = 24;
+  const arrivals = [];
+  const verified = [];
+  const triageLoss = [];
+  let backlog = 0;
+
+  for (let i = 0; i < steps; i += 1) {
+    const burstWave = Math.sin(i * 1.35 + 0.4) * 0.5 + Math.cos(i * 2.15) * 0.5;
+    const spike = Math.max(0, burstWave) * (state.burst * 0.28);
+    const arr = Math.max(0.15, state.lambda * (0.82 + spike));
+    const available = arr + backlog;
+    const served = Math.min(available, state.mu);
+    const excess = Math.max(0, available - served);
+    const bufferCap = Math.max(0.15, state.buffers * state.modularity * 1.6);
+    const shed = Math.max(0, excess - bufferCap);
+    backlog = Math.min(bufferCap, excess);
+
+    arrivals.push(arr);
+    verified.push(served);
+    triageLoss.push(shed);
+  }
+
+  const maxY = Math.max(2.6, ...arrivals, state.mu * 1.15);
+  return { steps, arrivals, verified, triageLoss, maxY };
+}
+
+function buildHistogramBins(state) {
+  const snap = window.EMPIRICAL_SNAPSHOT;
+  if (snap && state.trajMode === "observed" && EMPIRICAL_CAPABLE_PRESETS.has(state.presetKey)) {
+    if (state.presetKey === "nvd" && snap.nvd?.series) {
+      const rows = snap.nvd.series;
+      const maxArr = Math.max(...rows.map((r) => r.arrivals), 1);
+      return {
+        title: "NIST NVD annual arrivals vs. verified CVEs (2019–2026)",
+        bins: rows.map((r) => ({
+          label: String(r.year),
+          short: `'${String(r.year).slice(-2)}`,
+          outNorm: r.arrivals / maxArr,
+          inNorm: r.verified / maxArr,
+          shedNorm: Math.max(0, (r.arrivals - r.verified) / maxArr),
+          alert: r.backlogPct >= 20,
+          detail: `${r.year}: ${r.arrivals.toLocaleString()} arrivals · ${r.verified.toLocaleString()} verified (${r.backlogPct}% backlog)`
+        }))
+      };
+    }
+
+    if (state.presetKey === "arxiv" && snap.arxiv?.monthly24) {
+      const rows = snap.arxiv.monthly24;
+      const maxObs = Math.max(...rows.map((r) => r.observed), 1);
+      return {
+        title: "arXiv monthly submissions vs. pre-LLM M0 baseline (24 mo)",
+        bins: rows.map((r, idx) => {
+          const excess = Math.max(0, r.observed - r.baseline);
+          const isCapMonth = r.month >= "2026-10";
+          return {
+            label: r.month,
+            short: idx % 3 === 0 || isCapMonth ? r.month.slice(2) : "",
+            outNorm: r.observed / maxObs,
+            inNorm: r.baseline / maxObs,
+            shedNorm: excess / maxObs,
+            alert: isCapMonth,
+            detail: `${r.month}: ${r.observed.toLocaleString()} obs vs ${r.baseline.toLocaleString()} M0${isCapMonth ? " · Oct 1 cap null" : ""}`
+          };
+        })
+      };
+    }
+
+    if (state.presetKey === "openalex" && snap.openalex?.series) {
+      const rows = snap.openalex.series;
+      const maxRate = Math.max(...rows.map((r) => r.per10k), 1);
+      const maxWorks = Math.max(...rows.map((r) => r.totalWorks), 1);
+      return {
+        title: "OpenAlex retractions / 10k works vs. indexed corpus (2012–2026)",
+        bins: rows.map((r, idx) => ({
+          label: String(r.year),
+          short: idx % 2 === 0 || r.rightCensored ? `'${String(r.year).slice(-2)}` : "",
+          outNorm: r.per10k / maxRate,
+          inNorm: r.totalWorks / maxWorks,
+          shedNorm: r.rightCensored ? (r.totalWorks / maxWorks) * 0.42 : 0,
+          alert: Boolean(r.rightCensored),
+          detail: `${r.year}: ${r.per10k.toFixed(2)}/10k (${r.retractedWorks.toLocaleString()} / ${(r.totalWorks / 1e6).toFixed(1)}M)${r.rightCensored ? " · lag-censored" : ""}`
+        }))
+      };
+    }
+
+    if (state.presetKey === "proofreading" && snap.thermo?.grid) {
+      const rows = snap.thermo.grid;
+      const maxLat = Math.max(...rows.map((r) => r.latency_multiplier), 1);
+      return {
+        title: "Hopfield kinetic proofreading: latency cost vs. sustainable λ",
+        bins: rows.map((r) => ({
+          label: `N=${r.proofreading_steps_N} · ${r.free_energy_per_step_kT}kT`,
+          short: `N${r.proofreading_steps_N}/${r.free_energy_per_step_kT}kT`,
+          outNorm: r.latency_multiplier / maxLat,
+          inNorm: r.max_sustainable_arrival_rel,
+          shedNorm: r.min_error_rate_pct > 5 ? 0.24 : 0,
+          alert: r.min_error_rate_pct > 5,
+          detail: `N=${r.proofreading_steps_N}, Δμ=${r.free_energy_per_step_kT}kBT: err ${r.min_error_rate_pct.toFixed(3)}%, ${r.latency_multiplier}× latency`
+        }))
+      };
+    }
+  }
+
+  if (state.presetKey === "all") {
+    const orderedKeys = [
+      "print",
+      "industrial",
+      "tokugawa",
+      "digital",
+      "queued",
+      "openalex",
+      "arxiv",
+      "nvd",
+      "proofreading",
+      "orbital",
+      "t1",
+      "scenario"
+    ];
+    return {
+      title: "Root 1 cross-domain comparison: workload (λ) vs. verification (μ)",
+      bins: orderedKeys.map((key) => {
+        const p = presets[key];
+        const node = overlayNodes.find((n) => n.key === key);
+        const effMu = p.mu * (0.65 + 0.45 * p.modularity);
+        const overload = Math.max(0, p.lambda - effMu);
+        return {
+          presetKey: key,
+          label: node ? node.short : key,
+          short: node ? node.short : key,
+          outNorm: Math.min(1, p.lambda / 3.0),
+          inNorm: Math.min(1, effMu / 2.6),
+          shedNorm: Math.min(0.65, overload / 2.8),
+          alert: key === "scenario" || overload > 0.65,
+          detail: `${node ? node.short : key}: λ=${p.lambda.toFixed(2)}× vs. verified μ=${p.mu.toFixed(2)}× (modularity ${p.modularity.toFixed(2)})`
+        };
+      })
+    };
+  }
+
+  const sim = computeQueueSimulation(state);
+  return {
+    title: "Simulated 24-cycle queue spiral: arrivals (λ) vs. verified service (μ)",
+    bins: sim.arrivals.map((arr, i) => ({
+      label: `Cycle t=${i + 1}`,
+      short: i % 3 === 0 || i === sim.steps - 1 ? `t${i + 1}` : "",
+      outNorm: arr / sim.maxY,
+      inNorm: sim.verified[i] / sim.maxY,
+      shedNorm: sim.triageLoss[i] / sim.maxY,
+      alert: sim.triageLoss[i] > 0.05,
+      detail: `Cycle t=${i + 1}: arrivals ${arr.toFixed(2)}× · verified ${sim.verified[i].toFixed(2)}× · shed ${sim.triageLoss[i].toFixed(2)}×`
+    }))
+  };
+}
+
+function drawHistoryOrigin(ctx, cx, cy, scale, origin3D) {
+  const p = project3D(origin3D.x, origin3D.y, origin3D.z, cx, cy, scale);
+  ctx.save();
+  ctx.fillStyle = "rgba(167, 107, 27, 0.22)";
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, 11 * p.scale, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#153b4a";
+  ctx.strokeStyle = "#a76b1b";
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, 5.2 * p.scale, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#153b4a";
+  ctx.font = "700 11px ui-sans-serif, system-ui, sans-serif";
+  ctx.fillText("Origin · Root 1 (t₀)", p.x + 10, p.y - 8);
+  ctx.restore();
+  return p;
+}
+
+function drawIntersectionMarkers(ctx, cx, cy, scale, crossings, stressColor) {
+  crossings.forEach((pt, idx) => {
+    const p = project3D(pt.x, pt.y, pt.z, cx, cy, scale);
+    const sz = 5.5 * p.scale;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = stressColor;
+    ctx.lineWidth = 2.1;
+    ctx.beginPath();
+    ctx.rect(-sz, -sz, sz * 2, sz * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle = stressColor;
+    ctx.font = "700 10px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText(`∩${idx + 1}`, p.x + 8, p.y - 6);
+    ctx.restore();
+  });
+}
+
+function drawTelemetryProbeHud(ctx, title, activeBin, totalBins, hint) {
+  const boxW = Math.min(430, ctx.canvas.clientWidth - 28 || 410);
+  const boxX = 14;
+  const boxY = 12;
+  const boxH = 44;
+
+  ctx.save();
+  ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+  ctx.strokeStyle = "#d5e2de";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.roundRect(boxX, boxY, boxW, boxH, 7);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#60737d";
+  ctx.font = "700 9.5px ui-sans-serif, system-ui, sans-serif";
+  ctx.fillText(`${title.toUpperCase()} · ${totalBins} BINS`, boxX + 10, boxY + 15);
+
+  ctx.fillStyle = activeBin?.alert ? "#994e48" : "#153b4a";
+  ctx.font = "600 11px ui-monospace, SFMono-Regular, monospace";
+  const line = activeBin ? activeBin.detail : hint;
+  ctx.fillText(line.length > 62 ? `${line.slice(0, 61)}…` : line, boxX + 10, boxY + 33);
+  ctx.restore();
+}
+
+function draw3DHistogramBars(ctx, cx, cy, scale, outOpts, histSeries, isAll) {
+  const bins = histSeries.bins;
+  const n = bins.length;
+  const barWidth = n <= 12 ? 4.6 : 3.2;
+  const hp = simState.hoverPos;
+  let hoveredIdx = -1;
+  let bestHoverDist = 20;
+
+  bins.forEach((bin, i) => {
+    const u = 0.09 + (i / Math.max(1, n - 1)) * 0.87;
+    const base = evalSpiralPoint(u, outOpts);
+    const invR = 1 / Math.max(0.08, base.r);
+    const nx = base.x * invR;
+    const nz = base.z * invR;
+
+    const totalLen = 0.07 + bin.outNorm * 0.34;
+    const inLen = 0.05 + bin.inNorm * 0.22;
+    const shedRatio = bin.shedNorm > 0.02 ? Math.min(0.68, bin.shedNorm / Math.max(0.1, bin.outNorm)) : 0;
+
+    const tipPt = {
+      x: base.x + nx * totalLen,
+      y: base.y + bin.outNorm * 0.08,
+      z: base.z + nz * totalLen
+    };
+    const inPt = {
+      x: base.x - nx * inLen * 0.72,
+      y: base.y - bin.inNorm * 0.04,
+      z: base.z - nz * inLen * 0.72
+    };
+
+    const pBase = project3D(base.x, base.y, base.z, cx, cy, scale);
+    const pTip = project3D(tipPt.x, tipPt.y, tipPt.z, cx, cy, scale);
+    const pIn = project3D(inPt.x, inPt.y, inPt.z, cx, cy, scale);
+
+    if (hp) {
+      const mx = (pBase.x + pTip.x) * 0.5;
+      const my = (pBase.y + pTip.y) * 0.5;
+      const dTip = Math.hypot(hp.x - pTip.x, hp.y - pTip.y);
+      const dMid = Math.hypot(hp.x - mx, hp.y - my);
+      const d = Math.min(dTip, dMid);
+      if (d < bestHoverDist) {
+        bestHoverDist = d;
+        hoveredIdx = i;
+      }
+    }
+
+    ctx.save();
+    ctx.lineCap = "butt";
+
+    // Inward verification counter-bar
+    ctx.strokeStyle = "rgba(22, 119, 111, 0.72)";
+    ctx.lineWidth = Math.max(2, barWidth * 0.85 * pBase.scale);
+    ctx.beginPath();
+    ctx.moveTo(pBase.x, pBase.y);
+    ctx.lineTo(pIn.x, pIn.y);
+    ctx.stroke();
+
+    // Outward demand/workload bar (split excess cap when present)
+    if (shedRatio > 0.05) {
+      const splitX = pBase.x + (pTip.x - pBase.x) * (1 - shedRatio);
+      const splitY = pBase.y + (pTip.y - pBase.y) * (1 - shedRatio);
+
+      ctx.strokeStyle = bin.alert ? "#345968" : "#153b4a";
+      ctx.lineWidth = Math.max(2.2, barWidth * pBase.scale);
+      ctx.beginPath();
+      ctx.moveTo(pBase.x, pBase.y);
+      ctx.lineTo(splitX, splitY);
+      ctx.stroke();
+
+      ctx.strokeStyle = bin.alert && simState.presetKey === "openalex" ? "#a76b1b" : "#994e48";
+      ctx.beginPath();
+      ctx.moveTo(splitX, splitY);
+      ctx.lineTo(pTip.x, pTip.y);
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = bin.alert ? "#a76b1b" : "#153b4a";
+      ctx.lineWidth = Math.max(2.2, barWidth * pBase.scale);
+      ctx.beginPath();
+      ctx.moveTo(pBase.x, pBase.y);
+      ctx.lineTo(pTip.x, pTip.y);
+      ctx.stroke();
+    }
+
+    if (bin.short && !isAll) {
+      ctx.fillStyle = "#526872";
+      ctx.font = "600 9.5px ui-monospace, SFMono-Regular, monospace";
+      ctx.fillText(bin.short, pTip.x + 3, pTip.y + 3);
+    }
+    ctx.restore();
+
+    if (bin.presetKey) {
+      simState.hitTargets.push({ key: bin.presetKey, x: pTip.x, y: pTip.y, r: 16 });
+    }
+  });
+
+  simState.hoveredHistIndex = hoveredIdx;
+  if (hoveredIdx >= 0) {
+    drawTelemetryProbeHud(ctx, histSeries.title, bins[hoveredIdx], n, "");
+  }
+}
+
+function drawSpiralHistogram2D(ctx, w, h, metrics) {
+  const cx = w * 0.5;
+  const cy = h * 0.55;
+  const maxR = Math.min(w, h) * 0.36;
+  const minR = 30;
+  const histSeries = buildHistogramBins(simState);
+  const bins = histSeries.bins;
+  const n = bins.length;
+  const turns = n <= 12 ? 1.45 : 1.75;
+  const totalAngle = turns * Math.PI * 2;
+  const rotOffset = -Math.PI * 0.5;
+  const pitch = (maxR - minR) / turns;
+  const maxBarOut = Math.min(52, pitch * 0.60);
+  const maxBarIn = Math.min(25, pitch * 0.28);
+
+  // Subtle concentric turn guide rings
+  ctx.save();
+  ctx.strokeStyle = "#d9e4e0";
+  ctx.lineWidth = 1;
+  ctx.setLineDash([2, 5]);
+  for (let ring = 1; ring <= 3; ring += 1) {
+    const rr = minR + ((maxR - minR) * ring) / 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+  for (let sp = 0; sp < 4; sp += 1) {
+    const a = (sp * Math.PI) / 2;
+    ctx.beginPath();
+    ctx.moveTo(cx + minR * Math.cos(a), cy + minR * Math.sin(a));
+    ctx.lineTo(cx + (maxR + 18) * Math.cos(a), cy + (maxR + 18) * Math.sin(a));
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Archimedean outward spiral backbone r(t) = minR + (maxR - minR)*t
+  const rAt = (t) => minR + (maxR - minR) * t;
+  const thAt = (t) => rotOffset + t * totalAngle;
+
+  // Counter-winding inward containment spiral from outer boundary toward Root 1
+  const inStartR = maxR + maxBarOut * 0.35;
+  const inTurns = 1.65;
+  const inPts2D = [];
+  for (let s = 0; s <= 180; s += 1) {
+    const u = s / 180;
+    const rr = inStartR - (inStartR - minR * 0.72) * u;
+    const th = rotOffset + Math.PI * 0.68 - u * inTurns * Math.PI * 2;
+    inPts2D.push({ x: cx + rr * Math.cos(th), y: cy + rr * Math.sin(th), u });
+  }
+
+  ctx.save();
+  ctx.strokeStyle = "rgba(22, 119, 111, 0.55)";
+  ctx.lineWidth = 1.7;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  inPts2D.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+  ctx.stroke();
+
+  // Animated inward containment flow beads
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#16776f";
+  for (let k = 0; k < 5; k += 1) {
+    const u = ((simState.phase * 0.12 + k / 5) % 1);
+    const idx = Math.min(inPts2D.length - 1, Math.floor(u * (inPts2D.length - 1)));
+    ctx.beginPath();
+    ctx.arc(inPts2D[idx].x, inPts2D[idx].y, 2.7, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Detect 2D crossings between outward spiral backbone and inward spiral
+  const outPts2D = [];
+  for (let s = 0; s <= 180; s += 1) {
+    const u = s / 180;
+    const rr = rAt(u);
+    const th = thAt(u);
+    outPts2D.push({ x: cx + rr * Math.cos(th), y: cy + rr * Math.sin(th), u });
+  }
+  const crossings2D = [];
+  for (let i = 10; i < outPts2D.length - 6; i += 1) {
+    let bestD = Infinity;
+    let bestP = null;
+    for (let j = 6; j < inPts2D.length - 10; j += 1) {
+      const d = Math.hypot(outPts2D[i].x - inPts2D[j].x, outPts2D[i].y - inPts2D[j].y);
+      if (d < bestD) {
+        bestD = d;
+        bestP = inPts2D[j];
+      }
+    }
+    if (bestD < 7.5 && bestP) {
+      const mx = (outPts2D[i].x + bestP.x) * 0.5;
+      const my = (outPts2D[i].y + bestP.y) * 0.5;
+      if (!crossings2D.some((c) => Math.hypot(c.x - mx, c.y - my) < 28)) {
+        crossings2D.push({ x: mx, y: my });
+      }
+    }
+  }
+
+  // Pre-compute closest hovered bin across all spiral histogram sectors
+  const hp = simState.hoverPos;
+  let hoveredIdx = -1;
+  let bestHoverDist = Infinity;
+  const slotSpan = totalAngle / n;
+  const barAngle = slotSpan * 0.78;
+
+  if (hp) {
+    bins.forEach((bin, i) => {
+      const tMid = (i + 0.5) / n;
+      const rSpine = rAt(tMid);
+      const thMid = thAt(tMid);
+      const hOut = Math.max(5, bin.outNorm * maxBarOut);
+      const hitX = cx + (rSpine + hOut * 0.45) * Math.cos(thMid);
+      const hitY = cy + (rSpine + hOut * 0.45) * Math.sin(thMid);
+      const d = Math.hypot(hp.x - hitX, hp.y - hitY);
+      if (d < 36 && d < bestHoverDist) {
+        bestHoverDist = d;
+        hoveredIdx = i;
+      }
+    });
+  }
+
+  bins.forEach((bin, i) => {
+    const tMid = (i + 0.5) / n;
+    const rSpine = rAt(tMid);
+    const thMid = thAt(tMid);
+    const th0 = thMid - barAngle * 0.5;
+    const th1 = thMid + barAngle * 0.5;
+    const hOut = Math.max(5, bin.outNorm * maxBarOut);
+    const hIn = Math.max(3, bin.inNorm * maxBarIn);
+    const shedRatio = bin.shedNorm > 0.02 ? Math.min(0.68, bin.shedNorm / Math.max(0.1, bin.outNorm)) : 0;
+
+    const hitX = cx + (rSpine + hOut * 0.45) * Math.cos(thMid);
+    const hitY = cy + (rSpine + hOut * 0.45) * Math.sin(thMid);
+    const isHovered = hoveredIdx === i;
+
+    const drawSector = (rInner, rOuter, fillStyle, strokeStyle) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, rInner, th0, th1);
+      ctx.arc(cx, cy, rOuter, th1, th0, true);
+      ctx.closePath();
+      ctx.fillStyle = fillStyle;
+      ctx.fill();
+      if (strokeStyle) {
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = isHovered ? 1.8 : 0.7;
+        ctx.stroke();
+      }
+    };
+
+    // Inward verification counter-bar
+    drawSector(Math.max(10, rSpine - hIn), rSpine, "rgba(22, 119, 111, 0.36)", "#16776f");
+
+    // Outward demand/workload bar (split excess cap)
+    if (shedRatio > 0.05) {
+      const splitR = rSpine + hOut * (1 - shedRatio);
+      drawSector(rSpine, splitR, isHovered ? "#215569" : "#153b4a", "#ffffff");
+      drawSector(
+        splitR,
+        rSpine + hOut,
+        bin.alert && simState.presetKey === "openalex" ? "#a76b1b" : "#994e48",
+        "#ffffff"
+      );
+    } else {
+      drawSector(
+        rSpine,
+        rSpine + hOut,
+        bin.alert ? "#a76b1b" : isHovered ? "#215569" : "#153b4a",
+        "#ffffff"
+      );
+    }
+
+    if (bin.short) {
+      const labelR = rSpine + hOut + 12;
+      const lx = cx + labelR * Math.cos(thMid);
+      const ly = cy + labelR * Math.sin(thMid);
+      ctx.save();
+      ctx.fillStyle = isHovered ? "#153b4a" : "#526872";
+      ctx.font = isHovered ? "700 10px ui-monospace, SFMono-Regular, monospace" : "600 9.5px ui-monospace, SFMono-Regular, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(bin.short, lx, ly);
+      ctx.restore();
+    }
+
+    if (bin.presetKey) {
+      simState.hitTargets.push({ key: bin.presetKey, x: hitX, y: hitY, r: 22 });
+    }
+  });
+
+  // Unbroken Archimedean spine on top
+  ctx.save();
+  ctx.strokeStyle = "#153b4a";
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  outPts2D.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+  ctx.stroke();
+  ctx.restore();
+
+  // Origin · Root 1 (t₀) at the spine start
+  const originP = outPts2D[0];
+  ctx.save();
+  ctx.strokeStyle = "#a76b1b";
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([2, 3]);
+  ctx.beginPath();
+  ctx.moveTo(cx, cy);
+  ctx.lineTo(originP.x, originP.y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = "#153b4a";
+  ctx.strokeStyle = "#a76b1b";
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.arc(originP.x, originP.y, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = "#153b4a";
+  ctx.font = "700 10.5px ui-sans-serif, system-ui, sans-serif";
+  ctx.fillText("Origin · Root 1 (t₀)", cx - 44, cy + 4);
+  ctx.restore();
+
+  // Mark 2D crossings between outward spiral spine and inward containment curve
+  const stressColor =
+    metrics.triageShare >= 20 || metrics.redundancyTrap > 0.18
+      ? "#994e48"
+      : metrics.rho >= 0.85
+        ? "#a76b1b"
+        : "#16776f";
+  crossings2D.slice(0, 5).forEach((pt, idx) => {
+    ctx.save();
+    ctx.translate(pt.x, pt.y);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = stressColor;
+    ctx.lineWidth = 2;
+    ctx.fillRect(-4.5, -4.5, 9, 9);
+    ctx.strokeRect(-4.5, -4.5, 9, 9);
+    ctx.restore();
+
+    ctx.save();
+    ctx.fillStyle = stressColor;
+    ctx.font = "700 9.5px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText(`∩${idx + 1}`, pt.x + 7, pt.y - 5);
+    ctx.restore();
+  });
+
+  simState.hoveredHistIndex = hoveredIdx;
+  const fallbackBin = bins[bins.length - 1];
+  drawTelemetryProbeHud(
+    ctx,
+    histSeries.title,
+    hoveredIdx >= 0 ? bins[hoveredIdx] : fallbackBin,
+    n,
+    "Hover any spiral bar to inspect values"
+  );
+
+  ctx.fillStyle = "#47606a";
+  ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+  ctx.fillText(
+    `2D Archimedean Spiral Histogram · Root 1 (t₀) -> ${n} radial bins · ${crossings2D.length} spiral intersections (∩)`,
+    16,
+    h - 14
+  );
 }
 
 function drawSpiralStage() {
@@ -796,124 +1630,92 @@ function drawSpiralStage() {
   const ctx = syncCanvasResolution(spiralCanvas, w, h);
 
   ctx.clearRect(0, 0, w, h);
-  const cx = w * 0.5;
-  const cy = h * 0.51;
-  const scale = Math.min(w, h) * 0.28;
+  spiralCanvas.classList.toggle("is-histogram-2d", simState.stageView === "histogram2d");
   const metrics = computeModelOutputs(simState);
-
   simState.hitTargets = [];
 
-  if (simState.presetKey === "all") {
-    drawWireSphere(ctx, cx, cy, 0.45, scale, "#16776f", 0.22, false, 4);
-    drawWireSphere(ctx, cx, cy, 1.44, scale, "#a76b1b", 0.24, true, 6);
-
-    overlayNodes.forEach((node, idx) => {
-      const r = node.radius * (0.92 + (simState.lambda - 1.5) * 0.04);
-      ctx.save();
-      ctx.strokeStyle = node.color;
-      ctx.lineWidth = node.dashed ? 1.4 : 1.7;
-      ctx.globalAlpha = node.dashed ? 0.8 : 0.72;
-      ctx.setLineDash(node.dashed ? [5, 5] : []);
-      ctx.beginPath();
-      for (let i = 0; i <= 64; i += 1) {
-        const theta = (i / 64) * Math.PI * 2;
-        const x = r * Math.cos(theta);
-        const y = r * Math.sin(theta) * Math.sin(node.tilt);
-        const z = r * Math.sin(theta) * Math.cos(node.tilt);
-        const p = project3D(x, y, z, cx, cy, scale);
-        if (i === 0) ctx.moveTo(p.x, p.y);
-        else ctx.lineTo(p.x, p.y);
-      }
-      ctx.stroke();
-
-      const orbAngle = simState.phase * 0.28 * node.speed + idx * 0.85;
-      const ox = r * Math.cos(orbAngle);
-      const oy = r * Math.sin(orbAngle) * Math.sin(node.tilt);
-      const oz = r * Math.sin(orbAngle) * Math.cos(node.tilt);
-      const p = project3D(ox, oy, oz, cx, cy, scale);
-
-      ctx.setLineDash([]);
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = node.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 5.5 * p.scale, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#182b36";
-      ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
-      ctx.fillText(node.short, p.x + 8, p.y + 4);
-      ctx.restore();
-
-      simState.hitTargets.push({ key: node.key, x: p.x, y: p.y, r: 18 });
-    });
-
-    ctx.fillStyle = "#60737d";
-    ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
-    ctx.fillText("2026 Boundary (outer dashed shell = scenario only)", 16, h - 14);
+  if (simState.stageView === "histogram2d") {
+    drawSpiralHistogram2D(ctx, w, h, metrics);
     return;
   }
 
-  const innerR = 0.42 + simState.mu * 0.22;
-  const outerR = Math.max(innerR + 0.16, 0.72 + simState.lambda * 0.26);
-  const sectorCount = Math.max(3, Math.round(3 + simState.modularity * 7));
+  const cx = w * 0.5;
+  const cy = h * 0.50;
+  const scale = Math.min(w, h) * 0.285;
+  const isAll = simState.presetKey === "all";
+  const maxOuter = isAll ? 1.48 : Math.min(1.52, Math.max(0.84, 0.56 + simState.lambda * 0.34));
+  const startInward = isAll ? 1.42 : Math.min(1.48, Math.max(0.80, 1.42 - (simState.window - 1) * 0.14));
+  const wobble = Math.min(0.11, simState.burst * 0.018);
 
-  drawWireSphere(ctx, cx, cy, outerR, scale, "#153b4a", 0.18, simState.presetKey === "scenario", 6);
-  drawWireSphere(ctx, cx, cy, innerR, scale, "#16776f", 0.34, false, sectorCount);
+  drawReferenceGlobe(ctx, cx, cy, Math.max(maxOuter, startInward), scale);
 
-  drawSpiralArm(ctx, cx, cy, scale, {
-    radiusStart: outerR * 1.05,
-    radiusEnd: innerR * 0.96,
-    turns: 1.65,
-    phaseOffset: simState.phase * 0.45,
-    tilt: 0.32,
+  const maxRefR = Math.max(maxOuter, startInward);
+  const outOpts = {
+    radiusStart: 0.04,
+    radiusEnd: maxOuter,
+    turns: isAll ? 2.25 : 1.95 + simState.lambda * 0.22,
+    phaseOffset: simState.phase * 0.25,
+    direction: 1,
+    wobbleAmp: wobble,
+    elevFreq: 2.0,
+    elevAmp: 0.28,
+    maxRefR
+  };
+
+  const inOpts = {
+    radiusStart: startInward,
+    radiusEnd: 0.04,
+    turns: isAll ? 2.15 : 1.85 + simState.modularity * 0.85,
+    phaseOffset: -simState.phase * 0.20 + Math.PI * 0.72,
+    direction: -1,
+    wobbleAmp: isAll ? 0.015 : metrics.redundancyTrap * 0.07,
+    elevFreq: 2.0,
+    elevAmp: 0.28,
+    maxRefR
+  };
+
+  const outPts = sampleSpiralCurve(outOpts, 300);
+  const inPts = sampleSpiralCurve(inOpts, 300);
+  const crossings = findSpiralIntersections(outPts, inPts);
+
+  drawSampledSpiral(ctx, cx, cy, scale, outPts, {
     color: "#153b4a",
-    width: 2.1,
-    dashed: false,
-    particles: Math.round(4 + simState.lambda * 4),
-    particleColor: "#153b4a"
+    width: 2.2,
+    dashed: simState.presetKey === "scenario",
+    splitDashedFrom: isAll ? 0.90 : null,
+    splitColor: "#a76b1b",
+    particles: Math.round(4 + simState.lambda * 3.5),
+    flowSpeed: 0.13,
+    evalOpts: outOpts
   });
 
-  drawSpiralArm(ctx, cx, cy, scale, {
-    radiusStart: innerR * 0.85,
-    radiusEnd: innerR * 1.04,
-    turns: 1.25,
-    phaseOffset: -simState.phase * 0.35 + Math.PI,
-    tilt: -0.28,
+  drawSampledSpiral(ctx, cx, cy, scale, inPts, {
     color: "#16776f",
     width: 2.2,
     dashed: false,
-    particles: Math.round(3 + simState.mu * 3),
-    particleColor: "#16776f"
+    particles: Math.round(3 + simState.mu * 3.5),
+    flowSpeed: 0.13,
+    evalOpts: inOpts
   });
 
-  if (metrics.rho > 0.85 || metrics.kingmanIndex > 2.2) {
-    const backlogR = innerR + (outerR - innerR) * 0.45;
-    ctx.save();
-    ctx.strokeStyle = metrics.rho > 1.15 ? "#994e48" : "#a76b1b";
-    ctx.lineWidth = 2 + Math.min(3.5, metrics.kingmanIndex * 0.35);
-    ctx.globalAlpha = 0.72;
-    ctx.beginPath();
-    for (let i = 0; i <= 48; i += 1) {
-      const th = (i / 48) * Math.PI * 2;
-      const p = project3D(backlogR * Math.cos(th), 0, backlogR * Math.sin(th), cx, cy, scale);
-      if (i === 0) ctx.moveTo(p.x, p.y);
-      else ctx.lineTo(p.x, p.y);
-    }
-    ctx.stroke();
-    ctx.restore();
-  }
+  const stressColor =
+    metrics.triageShare >= 20 || metrics.redundancyTrap > 0.18
+      ? "#994e48"
+      : metrics.rho >= 0.85
+        ? "#a76b1b"
+        : "#16776f";
 
-  if (metrics.redundancyTrap > 0.14) {
+  if (metrics.redundancyTrap > 0.14 && crossings.length > 0) {
     ctx.save();
     ctx.strokeStyle = "#994e48";
-    ctx.lineWidth = 1.4;
+    ctx.lineWidth = 1.3;
     ctx.setLineDash([3, 4]);
-    ctx.globalAlpha = Math.min(0.85, 0.3 + metrics.redundancyTrap);
-    for (let j = 0; j < 6; j += 1) {
-      const a1 = (j / 6) * Math.PI * 2 + simState.phase * 0.2;
-      const a2 = a1 + 1.15;
-      const p1 = project3D(innerR * Math.cos(a1), 0.2, innerR * Math.sin(a1), cx, cy, scale);
-      const p2 = project3D(outerR * Math.cos(a2), -0.25, outerR * Math.sin(a2), cx, cy, scale);
+    ctx.globalAlpha = Math.min(0.85, 0.35 + metrics.redundancyTrap);
+    for (let k = 0; k < crossings.length; k += 1) {
+      const cPt = crossings[k];
+      const oIdx = Math.min(outPts.length - 1, Math.round(cPt.outT * (outPts.length - 1)) + 16);
+      const p1 = project3D(cPt.x, cPt.y, cPt.z, cx, cy, scale);
+      const p2 = project3D(outPts[oIdx].x, outPts[oIdx].y, outPts[oIdx].z, cx, cy, scale);
       ctx.beginPath();
       ctx.moveTo(p1.x, p1.y);
       ctx.lineTo(p2.x, p2.y);
@@ -922,69 +1724,303 @@ function drawSpiralStage() {
     ctx.restore();
   }
 
-  if (metrics.triageShare > 8) {
-    const shedCount = Math.max(2, Math.round(metrics.triageShare / 12));
-    drawSpiralArm(ctx, cx, cy, scale, {
-      radiusStart: innerR * 1.02,
-      radiusEnd: outerR * 1.32,
-      turns: 0.9,
-      phaseOffset: simState.phase * 0.65 + 1.2,
-      tilt: 0.55,
-      color: "#994e48",
-      width: 1.8,
-      dashed: true,
-      particles: shedCount,
-      particleColor: "#994e48"
+  if (!isAll && metrics.triageShare > 8 && crossings.length > 0) {
+    const branchAnchor = crossings[crossings.length - 1];
+    const shedPts = [];
+    for (let s = 0; s <= 40; s += 1) {
+      const f = s / 40;
+      const th = Math.atan2(branchAnchor.z, branchAnchor.x) + f * 1.45;
+      const rr = branchAnchor.r + f * (0.35 + metrics.triageShare * 0.005);
+      shedPts.push({
+        x: rr * Math.cos(th),
+        y: branchAnchor.y + f * 0.34,
+        z: rr * Math.sin(th)
+      });
+    }
+    ctx.save();
+    ctx.strokeStyle = "#994e48";
+    ctx.lineWidth = 1.9;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    shedPts.forEach((pt, idx) => {
+      const p = project3D(pt.x, pt.y, pt.z, cx, cy, scale);
+      if (idx === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
     });
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  if (simState.stageView === "combined") {
+    const histSeries = buildHistogramBins(simState);
+    draw3DHistogramBars(ctx, cx, cy, scale, outOpts, histSeries, isAll);
+  }
+
+  drawHistoryOrigin(ctx, cx, cy, scale, outPts[0]);
+  drawIntersectionMarkers(ctx, cx, cy, scale, crossings, stressColor);
+
+  if (isAll) {
+    overlayNodes.forEach((node) => {
+      const pt = node.arm === "outward" ? evalSpiralPoint(node.pos, outOpts) : evalSpiralPoint(node.pos, inOpts);
+      const p = project3D(pt.x, pt.y, pt.z, cx, cy, scale);
+
+      ctx.save();
+      ctx.fillStyle = node.color;
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 5.2 * p.scale, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#182b36";
+      ctx.font = "600 10.5px ui-sans-serif, system-ui, sans-serif";
+      ctx.fillText(node.short, p.x + 8, p.y + 3.5);
+      ctx.restore();
+
+      simState.hitTargets.push({ key: node.key, x: p.x, y: p.y, r: 18 });
+    });
+
+    ctx.fillStyle = "#47606a";
+    ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
+    ctx.fillText(
+      `Root 1 (t₀) -> Outward expansion & Inward containment · ${crossings.length} intersections (∩)${simState.stageView === "combined" ? " · 12-domain spiral histogram" : ""}`,
+      16,
+      h - 14
+    );
+    return;
   }
 
   ctx.fillStyle = "#47606a";
   ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
   ctx.fillText(
-    `Outer shell: λ = ${simState.lambda.toFixed(2)}× · Inner core: μ = ${simState.mu.toFixed(2)}× (${sectorCount} modular sectors)`,
+    `Origin Root 1 -> Outward λ = ${simState.lambda.toFixed(2)}× vs. Inward μ = ${simState.mu.toFixed(2)}× · ${crossings.length} intersections (∩)`,
     16,
     h - 14
   );
+}
+
+function drawEmpiricalTrajectory(ctx, w, h, key, snap) {
+  const padL = 52;
+  const padR = 18;
+  const padT = 22;
+  const padB = 26;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+
+  ctx.strokeStyle = "#e3ece8";
+  ctx.lineWidth = 1;
+  [0, 0.5, 1].forEach((f) => {
+    const y = padT + plotH * (1 - f);
+    ctx.beginPath();
+    ctx.moveTo(padL, y);
+    ctx.lineTo(padL + plotW, y);
+    ctx.stroke();
+  });
+
+  if (key === "nvd" && snap.nvd?.series) {
+    const rows = snap.nvd.series;
+    const maxY = Math.max(...rows.map((r) => r.arrivals)) * 1.1;
+    const xOf = (i) => padL + (i / (rows.length - 1)) * plotW;
+    const yOf = (v) => padT + plotH * (1 - v / maxY);
+
+    ctx.fillStyle = "rgba(153, 78, 72, 0.17)";
+    ctx.beginPath();
+    ctx.moveTo(xOf(0), yOf(0));
+    rows.forEach((r, i) => ctx.lineTo(xOf(i), yOf(r.backlog)));
+    ctx.lineTo(xOf(rows.length - 1), yOf(0));
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = "#16776f";
+    ctx.lineWidth = 2.3;
+    ctx.beginPath();
+    rows.forEach((r, i) => (i === 0 ? ctx.moveTo(xOf(i), yOf(r.verified)) : ctx.lineTo(xOf(i), yOf(r.verified))));
+    ctx.stroke();
+
+    ctx.strokeStyle = "#153b4a";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    rows.forEach((r, i) => (i === 0 ? ctx.moveTo(xOf(i), yOf(r.arrivals)) : ctx.lineTo(xOf(i), yOf(r.arrivals))));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#60737d";
+    ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText("0", 14, padT + plotH + 3);
+    ctx.fillText(`${Math.round(maxY / 1000)}k`, 12, padT + 6);
+    rows.forEach((r, i) => {
+      ctx.fillText(String(r.year), xOf(i) - 12, h - 7);
+    });
+    ctx.fillStyle = "#153b4a";
+    ctx.fillText("-- Arrivals (108.1k in 2026)", padL + 6, padT - 6);
+    ctx.fillStyle = "#16776f";
+    ctx.fillText("— Verified (42.6k)", padL + 190, padT - 6);
+    ctx.fillStyle = "#994e48";
+    ctx.fillText("■ Backlog 51.8% (KEV unanalyzed 1.44%)", padL + 318, padT - 6);
+    return;
+  }
+
+  if (key === "arxiv" && snap.arxiv?.monthly24) {
+    const rows = snap.arxiv.monthly24;
+    const maxY = Math.max(...rows.map((r) => r.observed)) * 1.1;
+    const xOf = (i) => padL + (i / (rows.length - 1)) * plotW;
+    const yOf = (v) => padT + plotH * (1 - v / maxY);
+
+    ctx.fillStyle = "rgba(153, 78, 72, 0.14)";
+    ctx.beginPath();
+    rows.forEach((r, i) => (i === 0 ? ctx.moveTo(xOf(i), yOf(r.observed)) : ctx.lineTo(xOf(i), yOf(r.observed))));
+    for (let i = rows.length - 1; i >= 0; i -= 1) {
+      ctx.lineTo(xOf(i), yOf(rows[i].baseline));
+    }
+    ctx.closePath();
+    ctx.fill();
+
+    const octIdx = rows.findIndex((r) => r.month === "2026-10");
+    if (octIdx >= 0) {
+      ctx.strokeStyle = "#a76b1b";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(xOf(octIdx), padT);
+      ctx.lineTo(xOf(octIdx), padT + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    ctx.strokeStyle = "#16776f";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    rows.forEach((r, i) => (i === 0 ? ctx.moveTo(xOf(i), yOf(r.baseline)) : ctx.lineTo(xOf(i), yOf(r.baseline))));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = "#153b4a";
+    ctx.lineWidth = 2.3;
+    ctx.beginPath();
+    rows.forEach((r, i) => (i === 0 ? ctx.moveTo(xOf(i), yOf(r.observed)) : ctx.lineTo(xOf(i), yOf(r.observed))));
+    ctx.stroke();
+
+    ctx.fillStyle = "#60737d";
+    ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText("0", 14, padT + plotH + 3);
+    ctx.fillText(`${Math.round(maxY / 1000)}k/mo`, 6, padT + 6);
+    [0, 6, 12, 18, 23].forEach((idx) => {
+      if (rows[idx]) ctx.fillText(rows[idx].month, xOf(idx) - 18, h - 7);
+    });
+    ctx.fillStyle = "#153b4a";
+    ctx.fillText("— Observed (Oct 2026: 42.2k)", padL + 6, padT - 6);
+    ctx.fillStyle = "#16776f";
+    ctx.fillText("-- M0 pre-LLM (+9.1%/yr)", padL + 196, padT - 6);
+    ctx.fillStyle = "#a76b1b";
+    ctx.fillText("| Oct 1 cap (FT-04 null)", padL + 368, padT - 6);
+    return;
+  }
+
+  if (key === "openalex" && snap.openalex?.series) {
+    const rows = snap.openalex.series;
+    const maxY = Math.max(...rows.map((r) => r.per10k)) * 1.15;
+    const xOf = (i) => padL + (i / (rows.length - 1)) * plotW;
+    const yOf = (v) => padT + plotH * (1 - v / maxY);
+
+    const censorIdx = rows.findIndex((r) => r.rightCensored);
+    if (censorIdx >= 0) {
+      ctx.fillStyle = "rgba(167, 107, 27, 0.14)";
+      ctx.fillRect(xOf(censorIdx), padT, padL + plotW - xOf(censorIdx), plotH);
+    }
+
+    ctx.strokeStyle = "#8c572a";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    rows.forEach((r, i) => (i === 0 ? ctx.moveTo(xOf(i), yOf(r.per10k)) : ctx.lineTo(xOf(i), yOf(r.per10k))));
+    ctx.stroke();
+
+    rows.forEach((r, i) => {
+      ctx.fillStyle = r.rightCensored ? "#a76b1b" : "#8c572a";
+      ctx.beginPath();
+      ctx.arc(xOf(i), yOf(r.per10k), 3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.fillStyle = "#60737d";
+    ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText("0", 14, padT + plotH + 3);
+    ctx.fillText(`${maxY.toFixed(1)}/10k`, 4, padT + 6);
+    [0, 5, 10, 14].forEach((idx) => {
+      if (rows[idx]) ctx.fillText(String(rows[idx].year), xOf(idx) - 12, h - 7);
+    });
+    ctx.fillStyle = "#8c572a";
+    ctx.fillText("— Retracted per 10k works (2022 peak: 14.82)", padL + 6, padT - 6);
+    ctx.fillStyle = "#a76b1b";
+    ctx.fillText("■ 2024–26 detection-lag window (FT-05)", padL + 292, padT - 6);
+    return;
+  }
+
+  if (key === "proofreading" && snap.thermo?.grid) {
+    const pts = snap.thermo.grid.filter((g) => g.free_energy_per_step_kT === 2);
+    const maxLogErr = 1;
+    const minLogErr = -4;
+    const xOf = (idx) => padL + (idx / (pts.length - 1)) * plotW;
+    const yErr = (pct) => {
+      const val = Math.log10(Math.max(0.0001, pct));
+      const norm = (val - minLogErr) / (maxLogErr - minLogErr);
+      return padT + plotH * (1 - Math.max(0, Math.min(1, norm)));
+    };
+    const yCap = (cap) => padT + plotH * (1 - cap);
+
+    ctx.strokeStyle = "#994e48";
+    ctx.lineWidth = 2.3;
+    ctx.beginPath();
+    pts.forEach((p, i) => (i === 0 ? ctx.moveTo(xOf(i), yErr(p.min_error_rate_pct)) : ctx.lineTo(xOf(i), yErr(p.min_error_rate_pct))));
+    ctx.stroke();
+
+    ctx.strokeStyle = "#16776f";
+    ctx.lineWidth = 2.3;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    pts.forEach((p, i) => (i === 0 ? ctx.moveTo(xOf(i), yCap(p.max_sustainable_arrival_rel)) : ctx.lineTo(xOf(i), yCap(p.max_sustainable_arrival_rel))));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#60737d";
+    ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText("10⁻⁴%", 8, padT + plotH + 3);
+    ctx.fillText("10%", 14, padT + 6);
+    pts.forEach((p, i) => {
+      ctx.fillText(`N=${p.proofreading_steps_N} (${p.latency_multiplier}×τ)`, xOf(i) - 24, h - 7);
+    });
+    ctx.fillStyle = "#994e48";
+    ctx.fillText("— Log error bound (8.2% -> 0.0004%)", padL + 6, padT - 6);
+    ctx.fillStyle = "#16776f";
+    ctx.fillText("-- Max arrival rate (1.00 -> 0.235)", padL + 258, padT - 6);
+  }
 }
 
 function drawTrajectoryChart() {
   if (!trajectoryCanvas) return;
   const rect = trajectoryCanvas.getBoundingClientRect();
   const w = Math.max(300, rect.width || 760);
-  const h = Math.round(w * (150 / 760));
+  const h = Math.round(w * (165 / 760));
   const ctx = syncCanvasResolution(trajectoryCanvas, w, h);
 
   ctx.clearRect(0, 0, w, h);
+
+  const snap = window.EMPIRICAL_SNAPSHOT;
+  if (snap && simState.trajMode === "observed" && EMPIRICAL_CAPABLE_PRESETS.has(simState.presetKey)) {
+    drawEmpiricalTrajectory(ctx, w, h, simState.presetKey, snap);
+    return;
+  }
+
   const padL = 38;
   const padR = 16;
-  const padT = 16;
+  const padT = 18;
   const padB = 24;
   const plotW = w - padL - padR;
   const plotH = h - padT - padB;
 
-  const steps = 24;
-  const arrivals = [];
-  const verified = [];
-  const triageLoss = [];
-  let backlog = 0;
-
-  for (let i = 0; i < steps; i += 1) {
-    const burstWave = Math.sin(i * 1.35 + 0.4) * 0.5 + Math.cos(i * 2.15) * 0.5;
-    const spike = Math.max(0, burstWave) * (simState.burst * 0.28);
-    const arr = Math.max(0.15, simState.lambda * (0.82 + spike));
-    const available = arr + backlog;
-    const served = Math.min(available, simState.mu);
-    const excess = Math.max(0, available - served);
-    const bufferCap = Math.max(0.15, simState.buffers * simState.modularity * 1.6);
-    const shed = Math.max(0, excess - bufferCap);
-    backlog = Math.min(bufferCap, excess);
-
-    arrivals.push(arr);
-    verified.push(served);
-    triageLoss.push(shed);
-  }
-
-  const maxY = Math.max(2.6, ...arrivals, simState.mu * 1.15);
+  const { steps, arrivals, verified, triageLoss, maxY } = computeQueueSimulation(simState);
 
   ctx.strokeStyle = "#e3ece8";
   ctx.lineWidth = 1;
@@ -1042,6 +2078,35 @@ function drawTrajectoryChart() {
   ctx.fillText("■ Unverified triage shed", padL + 158, padT + 10);
 }
 
+function updateTrajHeader() {
+  const canObserved = Boolean(window.EMPIRICAL_SNAPSHOT && EMPIRICAL_CAPABLE_PRESETS.has(simState.presetKey));
+  if (trajModeBtn) {
+    trajModeBtn.hidden = !canObserved;
+    if (canObserved) {
+      trajModeBtn.textContent =
+        simState.trajMode === "observed" ? "Switch to simulated queue" : "Show observed empirical record";
+    }
+  }
+  if (canObserved && simState.trajMode === "observed") {
+    if (simState.presetKey === "nvd") {
+      trajTitleEl.textContent = "Observed NIST NVD 2.0 + CISA KEV census (2019–2026)";
+      trajNoteEl.textContent = "Exact public-domain annual CVE arrivals, verified count & 51.8% backlog";
+    } else if (simState.presetKey === "arxiv") {
+      trajTitleEl.textContent = "Observed arXiv submissions vs. pre-LLM M0 baseline (2024–2026)";
+      trajNoteEl.textContent = "Includes Oct 1, 2026 policy break showing zero immediate drop (FT-04)";
+    } else if (simState.presetKey === "openalex") {
+      trajTitleEl.textContent = "Observed OpenAlex retractions per 10k works (2012–2026)";
+      trajNoteEl.textContent = "Shaded 2024–26 zone marks 1–4 yr detection lag & denominator jump (FT-05)";
+    } else if (simState.presetKey === "proofreading") {
+      trajTitleEl.textContent = "Pilot 4 · Hopfield kinetic proofreading Pareto frontier (Δμ = 2 kBT)";
+      trajNoteEl.textContent = "Error bound falls 8.2% -> 0.0004% while sustainable arrival rate drops to 0.235×";
+    }
+  } else {
+    trajTitleEl.textContent = "Input vs. verified throughput across 24 cycles";
+    trajNoteEl.textContent = "Exploratory simulation of burstiness spikes (c²ₐ) & backlog/triage gap";
+  }
+}
+
 function updateLiveOutputs() {
   valEls.lambda.textContent = `${simState.lambda.toFixed(2)}×`;
   valEls.mu.textContent = `${simState.mu.toFixed(2)}×`;
@@ -1055,11 +2120,19 @@ function updateLiveOutputs() {
   outKingmanEl.textContent = metrics.kingmanIndex.toFixed(2);
   outTriageEl.textContent = `${metrics.triageShare.toFixed(1)}%`;
   outCascadeEl.textContent = metrics.couplingCascade.toFixed(2);
+  if (outProofreadEl) {
+    outProofreadEl.textContent = `${metrics.effectiveSteps} step${metrics.effectiveSteps > 1 ? "s" : ""}`;
+  }
+  if (outErrorEl) {
+    outErrorEl.textContent =
+      metrics.minErrorPct < 0.01 ? `${metrics.minErrorPct.toFixed(4)}%` : `${metrics.minErrorPct.toFixed(2)}%`;
+  }
 
   outRegimeEl.textContent = metrics.regime;
   outRegimeEl.className = `regime-label ${metrics.regimeClass}`;
   outDiagEl.textContent = metrics.diagnostic;
 
+  updateTrajHeader();
   drawTrajectoryChart();
   drawSpiralStage();
 }
@@ -1068,6 +2141,7 @@ function applyPreset(key) {
   const p = presets[key];
   if (!p) return;
   simState.presetKey = key;
+  simState.trajMode = EMPIRICAL_CAPABLE_PRESETS.has(key) ? "observed" : "simulated";
   simState.lambda = p.lambda;
   simState.mu = p.mu;
   simState.burst = p.burst;
@@ -1086,6 +2160,7 @@ function applyPreset(key) {
   });
 
   presetBadgeEl.textContent = p.badge;
+  if (presetLensEl) presetLensEl.textContent = p.lens || "Timeline root 1";
   presetBasisEl.textContent = p.basis;
   presetTitleEl.textContent = p.title;
   presetDescEl.textContent = p.description;
@@ -1097,9 +2172,29 @@ epochTabs.forEach((tab) => {
   tab.addEventListener("click", () => applyPreset(tab.dataset.preset));
 });
 
+stageViewBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    simState.stageView = btn.dataset.stageView || "combined";
+    stageViewBtns.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    drawSpiralStage();
+  });
+});
+
+if (trajModeBtn) {
+  trajModeBtn.addEventListener("click", () => {
+    simState.trajMode = simState.trajMode === "observed" ? "simulated" : "observed";
+    updateLiveOutputs();
+  });
+}
+
 Object.keys(sliderEls).forEach((k) => {
   sliderEls[k].addEventListener("input", (e) => {
     simState[k] = Number.parseFloat(e.target.value);
+    simState.trajMode = "simulated";
     updateLiveOutputs();
   });
 });
@@ -1126,15 +2221,26 @@ if (simResetBtn) {
 
 if (spiralCanvas) {
   spiralCanvas.addEventListener("pointerdown", (e) => {
-    simState.dragging = true;
+    simState.dragging = simState.stageView !== "histogram2d";
     simState.dragMoved = false;
     simState.lastPointerX = e.clientX;
     simState.lastPointerY = e.clientY;
-    spiralCanvas.setPointerCapture(e.pointerId);
+    if (simState.dragging) {
+      spiralCanvas.setPointerCapture(e.pointerId);
+    }
   });
 
   spiralCanvas.addEventListener("pointermove", (e) => {
-    if (!simState.dragging) return;
+    const rect = spiralCanvas.getBoundingClientRect();
+    simState.hoverPos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+
+    if (!simState.dragging) {
+      if (simState.stageView !== "spiral3d") {
+        drawSpiralStage();
+      }
+      return;
+    }
+
     const dx = e.clientX - simState.lastPointerX;
     const dy = e.clientY - simState.lastPointerY;
     if (Math.abs(dx) + Math.abs(dy) > 3) {
@@ -1145,6 +2251,14 @@ if (spiralCanvas) {
     simState.lastPointerX = e.clientX;
     simState.lastPointerY = e.clientY;
     drawSpiralStage();
+  });
+
+  spiralCanvas.addEventListener("pointerleave", () => {
+    simState.hoverPos = null;
+    simState.hoveredHistIndex = -1;
+    if (!simState.dragging) {
+      drawSpiralStage();
+    }
   });
 
   spiralCanvas.addEventListener("pointerup", (e) => {

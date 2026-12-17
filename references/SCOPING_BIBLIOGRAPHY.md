@@ -299,6 +299,62 @@ Peter (Structural-Demographic Theory).**
 - **Limit:** Primary texts remain to be extracted for formal proposition-by-
   proposition mapping.
 
+### Cross-domain thermodynamic, biological, AI, and orbital frontiers (3rd pass, 17 Dec 2026)
+
+**Hopfield, John J. 1974. “Kinetic Proofreading: A New Mechanism for Reducing
+Errors in Biosynthetic Processes Requiring High Specificity.” _Proceedings of
+the National Academy of Sciences_ 71(10): 4135–4139.
+[https://doi.org/10.1073/pnas.71.10.4135](https://doi.org/10.1073/pnas.71.10.4135).**
+
+- **Verification:** Bibliographic record and core kinetic proofreading bound
+  cross-checked (17 Dec 2026).
+- **Why read it:** Proves accuracy above Boltzmann equilibrium requires
+  irreversible energy-driven verification steps, disproving algebraic tradeoffs
+  where raw energy substitutes for multi-step checking time.
+- **Limit:** Biochemical reaction-network setting; institutional analogies test
+  structural constraints rather than molecular identity.
+
+**McKeithan, Timothy W. 1995. “Kinetic Proofreading in T-Cell Receptor Signal
+Transduction.” _Proceedings of the National Academy of Sciences_ 92(11):
+5042–5046.
+[https://doi.org/10.1073/pnas.92.11.5042](https://doi.org/10.1073/pnas.92.11.5042).**
+
+- **Verification:** Bibliographic record and serial-phosphorylation verification
+  delay mechanism verified (17 Dec 2026).
+- **Why read it:** Shows adaptive immunity deliberately trades response speed
+  for verification specificity to avoid self/non-self discrimination collapse.
+- **Limit:** Cellular signaling cascade; requires subsystem-specific delay
+  parameters if mapped elsewhere.
+
+**Barato, Andre C., and Udo Seifert. 2015. “Thermodynamic Uncertainty Relation
+for Biomolecular Processes.” _Physical Review Letters_ 114(15): 158101.
+[https://doi.org/10.1103/PhysRevLett.114.158101](https://doi.org/10.1103/PhysRevLett.114.158101).**
+
+- **Verification:** Primary physics citation and precision–dissipation bound
+  verified (17 Dec 2026).
+- **Why read it:** Establishes universal non-equilibrium bounds connecting
+  signal precision, observation latency, and entropy production.
+- **Limit:** Applies strictly to Markovian non-equilibrium steady states.
+
+**Shumailov, Ilia, Zakhar Shumaylov, Yiren Zhao, Nicolas Papernot, Ross
+Anderson, and Yarin Gal. 2024. “AI Models Collapse When Trained on Recursively
+Generated Data.” _Nature_ 631: 755–759.
+[https://doi.org/10.1038/s41586-024-07566-y](https://doi.org/10.1038/s41586-024-07566-y).**
+
+- **Verification:** Published *Nature* paper metadata and core tail-collapse
+  mechanism verified (17 Dec 2026).
+- **Why read it:** Demonstrates recursive feedback of unverified synthetic
+  outputs degrades tail fidelity and epistemic ground truth over generations.
+- **Limit:** Mitigation via fresh human/verified data injection reverses or
+  bounds collapse rates.
+
+**Institutional & Public Datasets Checked Directly (17 Dec 2026):**
+NIST NVD CVE 2.0 Annual JSON Feeds (`nvdcve-2.0-{2019..2026}.json.gz`),
+CISA KEV Catalog (`v2026.12.16`), arXiv Official Monthly Submissions CSV
+(`https://arxiv.org/stats/get_monthly_submissions`), OpenAlex Works & Retracted
+Works Census (`https://api.openalex.org/works`), and ESA Space Environment /
+Starlink LEO semi-annual maneuver filings (~355k maneuvers/yr mid-2025–2026).
+
 ## Discovery and verification notes
 
 - Discovery used exploratory Crossref and OpenAlex metadata queries around
