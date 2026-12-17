@@ -33,7 +33,7 @@ These windows are candidates, not proof of a common mechanism.
 ## Initial proposed friction ratio
 
 \[
-F = \frac{V \cdot S_{\\text{norm}}}{I \cdot E_{\\text{buffer}} \cdot T}
+F = \frac{V \cdot S_{\text{norm}}}{I \cdot E_{\text{buffer}} \cdot T}
 \]
 The labels initially refer to coordination velocity, normalized scale, institutional latency, energy headroom and epistemic trust. This expression is not validated. Every variable requires an operational definition, dimensional analysis, defensible normalization and empirical calibration. The suggested threshold F > 1 has no established scientific status. The project may replace or reject the equation.
 
