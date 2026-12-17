@@ -6,8 +6,8 @@ authors:
   - family-names: Mokoka
     given-names: Botshelo
 repository-code: "https://github.com/botshelomokoka/dual-spiral-hypothesis"
-license: CC-BY-4.0
-abstract: "An independent research project investigating whether expanding system scale and reach can outpace coordination, verification and institutional adaptation capacity."
+license: MIT
+abstract: "An independent research project investigating whether expanding system scale and reach can outpace coordination, verification and institutional adaptation capacity. The research text is licensed CC BY 4.0, original code is MIT, and third-party materials retain their own terms."
 keywords:
   - complex systems
   - institutional adaptation
