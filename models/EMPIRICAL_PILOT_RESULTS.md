@@ -12,20 +12,20 @@
 
 Data: Full census parsed from NIST NVD 2.0 annual feeds (`nvdcve-2.0-{2019..2026}.json.gz`) cross-checked with CISA KEV catalog `2026.12.16` (1,850 KEV entries).
 
-| Year | Non-rejected CVEs ($\lambda_t$) | Analyzed + Modified ($\mu_t$) | Unanalyzed / Deferred | Backlog share | KEV CVEs | KEV unanalyzed |
+| Year | Non-rejected CVEs ($\lambda_t$) | Analyzed + Modified ($\mu_t$) | Unanalyzed (`Received` + `Awaiting` + `Deferred`) | Unanalyzed share | KEV CVEs | KEV unanalyzed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2019 | 16,107 | 15,846 | 261 | 1.62% | 119 | 0 |
 | 2020 | 19,405 | 19,058 | 347 | 1.79% | 146 | 0 |
 | 2021 | 22,620 | 22,318 | 302 | 1.34% | 216 | 0 |
 | 2022 | 26,469 | 25,967 | 502 | 1.90% | 135 | 0 |
-| 2023 | 30,680 | 29,028 | 1,650 | 5.38% | 169 | 0 |
-| 2024 | 38,520 | 29,875 | 8,641 | 22.43% | 170 | 0 |
-| 2025 | 43,776 | 26,068 | 17,696 | 40.42% | 197 | 1 |
-| 2026 | 108,094 | 42,553 | 55,970 | 51.78% | 257 | 8 |
+| 2023 | 30,680 | 29,028 | 1,652 | 5.38% | 169 | 0 |
+| 2024 | 38,520 | 29,875 | 8,645 | 22.44% | 170 | 0 |
+| 2025 | 43,776 | 26,068 | 17,708 | 40.45% | 197 | 1 |
+| 2026 | 108,094 | 42,553 | 65,541 | 60.63% | 257 | 11 |
 
 ### Key findings & falsifications
-1. **Rejection of Null `M0b` ("capacity froze in 2024"):** NIST's verified output rebounded **+63.2%** from 26,068 (2025) to **42,553 (2026)**—proving real throughput expansion. Yet arrivals surged **+146.9%** in 2026 (`108,094` non-rejected CVEs), pushing total unanalyzed/deferred backlog to **51.78%** (peaking in **November 2026 at 64.34%**).
-2. **Confirmation of Dual-Track Epistemic Triage (`OR = 54.5×`):** Across 2024–2026, only **1.44%** (`9 / 624`) of CISA KEV vulnerabilities remained unanalyzed or deferred, compared to **45.68%** (`82,298 / 180,179`) of non-KEV CVEs—an odds ratio of **`54.5×` (95% CI: `28.7 – 103.4`)**. Institutions under overload do **not** fail symmetrically; they bifurcate into a high-reliability express lane and an unverified tail.
+1. **Rejection of Null `M0b` ("capacity froze in 2024"):** NIST's verified output rebounded **+63.2%** from 26,068 (2025) to **42,553 (2026)**—proving real throughput expansion. Yet arrivals surged **+146.9%** in 2026 (`108,094` non-rejected CVEs, including `9,571` in `Received` awaiting triage), pushing total unanalyzed backlog to **60.63%** (`65,541`, peaking in **November 2026 at 80.62%**).
+2. **Confirmation of Dual-Track Epistemic Triage (`OR = 46.0×`):** Across 2024–2026, only **1.92%** (`12 / 624`) of CISA KEV vulnerabilities remained unanalyzed (`Received`, `Awaiting/Undergoing Analysis`, or `Deferred`), compared to **48.42%** (`91,882 / 189,766`) of non-KEV CVEs—an odds ratio of **`46.0×` (95% CI: `26.3 – 80.5`)**. Institutions under overload do **not** fail symmetrically; they bifurcate into a high-reliability express lane and an unverified tail.
 
 ---
 
@@ -45,11 +45,11 @@ Data: Official arXiv monthly submissions (`data/raw_arxiv_monthly_submissions.cs
 
 ## 3. Pilot 3 — OpenAlex Retractions & Epistemic Detection-Lag Trap (2000–2026)
 
-Data: OpenAlex API aggregate census (`91,872` total retracted works across all years).
+Data: OpenAlex API aggregate census (`91,939` total retracted works across all years).
 
-- **2022 peak:** `14,811` retracted works out of `9,996,974` (`14.815` per 10k works), reflecting the Hindawi/Wiley special-issue collapse.
-- **Naive tail slope (`2022–2026`):** `-3.266` retractions/10k/yr (2024: `6.582`; 2025: `2.550`; 2026: `0.588`).
-- **Diagnosis (Measurement Artifact):** Driven by (1) **1–4 year post-publication detection lag** (right-censoring of 2025–2026 cohorts) and (2) an **`+89.9%` jump in indexed `total_works`** (`10.98M` in 2024 to `20.86M` in 2026). Treating recent low retraction counts by publication year as "improved integrity" is a textbook observational bias.
+- **2022 peak:** `14,821` retracted works out of `9,997,133` (`14.825` per 10k works), reflecting the Hindawi/Wiley special-issue collapse.
+- **Naive tail slope (`2022–2026`):** `-3.269` retractions/10k/yr (2024: `6.588`; 2025: `2.558`; 2026: `0.591`).
+- **Diagnosis (Measurement Artifact):** Driven by (1) **1–4 year post-publication detection lag** (right-censoring of 2025–2026 cohorts) and (2) a **`+90.7%` jump in indexed `total_works`** (`10.98M` in 2024 to `20.94M` in 2026). Treating recent low retraction counts by publication year as "improved integrity" is a textbook observational bias.
 
 ---
 
@@ -65,3 +65,13 @@ Baseline intrinsic discrimination gap $\Delta E = 2.5\,k_B T$ (equilibrium singl
 | 6 | 2.0 | 12.0 | 0.0004% | 4.25× | 0.235 |
 
 **Structural takeaway:** Energy dissipation ($\Delta\mu$) does **not** cancel missing verification time as the retired friction ratio $F$ assumed. At $N = 1$, spending `10×` more energy (`0.5 -> 5.0 k_B T`) produces **zero error reduction** (`8.2085%`). Energy buys accuracy **only by driving irreversible multi-step kinetic proofreading ($N \ge 2$)**, which necessarily slows per-item cycle time and tightens the queueing ceiling $\lambda_{\max}$—requiring parallel decoupling or express triage under overload.
+
+---
+
+## 5. Pilot 5 — Earth Planetary Continuum (4.0 Ga → 2100 CE) & Does History Continue Past 2033?
+
+Data: `data/planetary_earth_history.json` unifying OWID / HYDE 3.3 / UN WPP 2024 global population (`-10000` BCE to `2100` CE, `338` world checkpoints), Maddison 2023 world GDP/capita (`1820–2022`), Energy Institute / Smil global primary energy (`1800–2025`), and Panov (2005) / Snooks (1996) / Korotayev (2018) 20 biospheric & historical phase transitions (`4.0 Ga -> 1991 CE`).
+
+1. **Panov–Snooks Geometric Compression (`R² = 0.9957`):** Across 9 orders of magnitude (`4.0 Ga` Origin of Life to `1991 CE` global integration), phase-transition intervals contract by **`α = 2.679` (`t* = 2027`)** / **`α = 2.669` (`t* = 2033`)**, reproducing the published **2027–2033 Singularity Zone**.
+2. **Demographic Singularity Falsified (`FT-07`):** Fitting Von Foerster's 1960 hyperbolic equation ($N(t) = 1.79\times 10^{11} / (2026.87 - t)^{0.99}$) predicted **`46.88 billion`** humans by `2023` and blowup around `2027–2033`. In reality, global demographic growth peaked in **`1964` (`+2.25%/yr`)**, slowed to **`+0.88%/yr` (`8.092B`) in `2023`**, and UN WPP 2024 crosses **`2033` smoothly at `8.761B` (`+0.73%/yr`)**, peaking near **`10.289B` in `2084`** (`10.180B` in `2100`).
+3. **Post-2033 Verdict:** History **continues past 2033**. Because Pilot 4's Hopfield/TUR bound enforces positive verification latency ($\tau_N > 0$), intervals cannot shrink to zero; instead, the `2026–2035` zone splits into three post-2033 branches measured across Pilots 1–4: **Pre-Verified Stabilization** (`DTCC T+1`), **Stratified Dual-Track Triage** (`NVD + KEV`, `OR = 46.0×`), or **Epistemic Lag / Simplification Reset** (`OpenAlex / Shumailov / World3`).

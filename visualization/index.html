@@ -35,6 +35,8 @@
         <a href="#evidence">Evidence</a>
         <a href="#measures">Measures</a>
         <a href="#challenges">Challenges</a>
+        <a href="#arena">Arena</a>
+        <a href="#engine">Engine</a>
         <a href="#library">Library</a>
       </nav>
     </header>
@@ -129,6 +131,8 @@
 
         <div class="epoch-bar" role="tablist" aria-label="Epoch and empirical pilot presets">
           <button type="button" class="epoch-tab is-active" data-preset="all" aria-selected="true">All epochs &amp; frontiers</button>
+          <button type="button" class="epoch-tab" data-preset="earth" aria-selected="false">4.0 Ga–2026 · Earth Continuum</button>
+          <button type="button" class="epoch-tab" data-preset="post2033" aria-selected="false">2026–2050 · Past 2033?</button>
           <button type="button" class="epoch-tab" data-preset="nvd" aria-selected="false">2019–26 · NIST NVD + KEV</button>
           <button type="button" class="epoch-tab" data-preset="arxiv" aria-selected="false">2012–26 · arXiv Surge</button>
           <button type="button" class="epoch-tab" data-preset="openalex" aria-selected="false">2012–26 · Retractions &amp; AI</button>
@@ -149,7 +153,7 @@
               <div class="stage-meta">
                 <span id="preset-badge" class="stage-state-label">Multi-epoch overlay</span>
                 <span class="meta-sep" aria-hidden="true">·</span>
-                <span id="preset-basis" class="stage-basis">History Origin (Root 1) · drag to rotate · click any node</span>
+                <span id="preset-basis" class="stage-basis">History Origin (Root 1) · drag to rotate · click any domain node or bar</span>
               </div>
               <div class="stage-actions">
                 <div class="view-switch" role="group" aria-label="Visualization geometry mode">
@@ -281,14 +285,14 @@
           </aside>
         </div>
         <p class="boundary-note">
-          <span aria-hidden="true">↳</span> Timeline root is 1, while each frontier tests a distinct mechanism: real public census trajectories (NIST NVD + CISA KEV 2019–2026, arXiv 2012–2026, OpenAlex 2012–2026), Hopfield/McKeithan thermodynamic proofreading bounds, autonomous orbital avoidance, and illustrative historical epochs remain clearly separated.
+          <span aria-hidden="true">↳</span> Timeline root is 1, unifying planetary history from 4.0 Ga (`Panov 20`, `OWID/HYDE/UN -10000..2100`, `Maddison GDP`, `Primary Energy`) with modern pilots (`NIST NVD + KEV`, `arXiv`, `OpenAlex`, `Hopfield/TUR`, `LEO`). All regimes cross 2033 via distinct mechanisms rather than hitting a mathematical infinity.
         </p>
       </section>
 
       <section class="section section-mechanism" id="mechanism" aria-labelledby="mechanism-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">02 / Candidate causal map</p>
+            <p class="eyebrow">03 / Candidate causal map</p>
             <h2 id="mechanism-title">Trace the process, not a single score.</h2>
           </div>
           <span class="tag tag-hypothesis">Hypotheses, not findings</span>
@@ -392,7 +396,7 @@
       <section class="section section-evidence" id="evidence" aria-labelledby="evidence-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">03 / Evidence landscape</p>
+            <p class="eyebrow">04 / Evidence landscape</p>
             <h2 id="evidence-title">What has actually been checked?</h2>
           </div>
           <p class="section-intro">
@@ -433,7 +437,7 @@
       <section class="section section-measures" id="measures" aria-labelledby="measures-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">04 / Candidate measurements</p>
+            <p class="eyebrow">05 / Candidate measurements</p>
             <h2 id="measures-title">A register of questions, not ready-made indicators.</h2>
           </div>
           <p class="section-intro">
@@ -465,7 +469,7 @@
       <section class="section section-challenges" id="challenges" aria-labelledby="challenges-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">05 / Disproofs, counter-cases &amp; pilots</p>
+            <p class="eyebrow">06 / Disproofs, counter-cases &amp; pilots</p>
             <h2 id="challenges-title">Where the hypothesis breaks—and where to test it next.</h2>
           </div>
           <p class="section-intro">
@@ -493,6 +497,308 @@
         <a class="text-link" href="../research/CRITICAL_CHALLENGES_AND_EXPANSION.md">Read the full critical challenges &amp; expansion record <span aria-hidden="true">→</span></a>
       </section>
 
+      <section class="section section-arena" id="arena" aria-labelledby="arena-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">07 / Theory juxtaposition &amp; community arena</p>
+            <h2 id="arena-title">Connect every era, juxtapose rival models, prove or disprove live.</h2>
+          </div>
+          <p class="section-intro">
+            Synthesizing Earth-scale Pilots 1–6 into three falsifiable laws, testing them head-to-head against five rival frameworks, verifying live external feeds, and opening the ledger to community challenges.
+          </p>
+        </div>
+
+        <div class="arena-panel">
+          <div class="arena-panel-head">
+            <div>
+              <p class="eyebrow">Pilot 6 · Substrate Migration Proof (1964–2026)</p>
+              <h3>Acceleration didn&rsquo;t end in 1964&mdash;it migrated substrates at <span id="substrate-ratio-badge" class="tabular-num">20.2×</span> speed</h3>
+            </div>
+            <p class="arena-panel-note">
+              Human biological growth peaked in 1964 (+2.25%/yr &rarr; +0.88%/yr), while informational artifacts hyper-accelerated—causing real institutional verification queues to saturate right inside the 2026&ndash;2033 Panov window.
+            </p>
+          </div>
+          <div id="substrate-bars" class="substrate-grid" aria-live="polite"></div>
+        </div>
+
+        <div class="arena-panel">
+          <div class="arena-panel-head">
+            <div>
+              <p class="eyebrow">Head-to-Head Falsification Matrix</p>
+              <h3>Juxtapose two theories on any empirical stress-test</h3>
+            </div>
+            <div class="stress-quick-row" role="group" aria-label="One-click adversarial stress scenarios">
+              <button type="button" class="sim-btn stress-btn" data-stress="nvd_shock">Stress: NVD 2026 Backlog</button>
+              <button type="button" class="sim-btn stress-btn" data-stress="dtcc_preverify">Control: DTCC T+1</button>
+              <button type="button" class="sim-btn stress-btn" data-stress="openalex_lag">Trap: OpenAlex Lag</button>
+              <button type="button" class="sim-btn stress-btn" data-stress="post2033_cliff">Macro: 2033 Singularity</button>
+            </div>
+          </div>
+
+          <div class="juxtapose-controls">
+            <label class="filter-label" for="jux-theory-a">
+              <span>Framework A</span>
+              <select id="jux-theory-a"></select>
+            </label>
+            <label class="filter-label" for="jux-theory-b">
+              <span>Framework B (Rival)</span>
+              <select id="jux-theory-b"></select>
+            </label>
+            <label class="filter-label" for="jux-domain">
+              <span>Empirical test domain</span>
+              <select id="jux-domain"></select>
+            </label>
+          </div>
+
+          <div class="juxtapose-grid">
+            <article class="jux-card" id="jux-card-a"></article>
+            <article class="jux-card" id="jux-card-b"></article>
+          </div>
+
+          <div class="conservation-sandbox">
+            <div class="sandbox-head">
+              <div>
+                <p class="eyebrow">Theory A Equation Tester</p>
+                <h4>Verification Conservation Inequality: &lambda;<sub>raw</sub> &middot; &tau;<sub>verify</sub>(N) &le; C<sub>verified</sub> &middot; M<sub>parallel</sub></h4>
+              </div>
+              <span id="sandbox-regime" class="regime-label">Checking regime</span>
+            </div>
+            <div class="sandbox-sliders">
+              <label class="slider-row" for="sb-lambda">
+                <span class="slider-head"><span>Raw Arrival Multiplier (&lambda;<sub>raw</sub>)</span><output id="sb-val-lambda" class="tabular-num">2.50×</output></span>
+                <input id="sb-lambda" type="range" min="0.5" max="6.0" step="0.1" value="2.5">
+              </label>
+              <label class="slider-row" for="sb-steps">
+                <span class="slider-head"><span>Proofreading Depth (N stages)</span><output id="sb-val-steps" class="tabular-num">3 stages</output></span>
+                <input id="sb-steps" type="range" min="1" max="6" step="1" value="3">
+              </label>
+              <label class="slider-row" for="sb-parallel">
+                <span class="slider-head"><span>Upstream Parallel Pre-Verification (M)</span><output id="sb-val-parallel" class="tabular-num">1.40×</output></span>
+                <input id="sb-parallel" type="range" min="0.5" max="6.0" step="0.1" value="1.4">
+              </label>
+              <label class="slider-row" for="sb-capacity">
+                <span class="slider-head"><span>Base Verification Throughput (C)</span><output id="sb-val-capacity" class="tabular-num">1.20×</output></span>
+                <input id="sb-capacity" type="range" min="0.5" max="4.0" step="0.1" value="1.2">
+              </label>
+            </div>
+            <div class="sandbox-readout">
+              <div class="sandbox-kpi">
+                <span>Required Cost / Capacity</span>
+                <strong id="sandbox-ratio" class="tabular-num">3.42×</strong>
+              </div>
+              <p id="sandbox-detail" class="sandbox-detail"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="arena-panel">
+          <div class="arena-panel-head">
+            <div>
+              <p class="eyebrow">Real-Time Upstream Cross-Check</p>
+              <h3>Verify local snapshots directly against live public APIs</h3>
+            </div>
+            <div class="live-verify-actions">
+              <button type="button" class="button button-primary button-compact" id="verify-live-btn">Run live feed check</button>
+              <span id="verify-live-status" class="verify-status-text">Checks live arXiv, OpenAlex &amp; CISA KEV endpoints via server</span>
+            </div>
+          </div>
+          <div id="verify-live-results" class="live-verify-grid" aria-live="polite"></div>
+        </div>
+
+        <div class="arena-panel">
+          <div class="arena-panel-head">
+            <div>
+              <p class="eyebrow">Open Community Proof &amp; Disproof Ledger</p>
+              <h3>Challenge assumptions, submit counter-examples, or propose new theories</h3>
+            </div>
+            <div class="ledger-export-actions">
+              <button type="button" class="sim-btn" id="export-ledger-md-btn">Copy full ledger (Markdown)</button>
+              <button type="button" class="sim-btn" id="export-ledger-json-btn">Download JSON</button>
+            </div>
+          </div>
+
+          <div class="ledger-toolbar">
+            <div class="epoch-bar ledger-tabs" role="tablist" aria-label="Filter community ledger by submission kind">
+              <button type="button" class="epoch-tab is-active" data-ledger-kind="all" aria-selected="true">All entries</button>
+              <button type="button" class="epoch-tab" data-ledger-kind="disprove" aria-selected="false">Disprove</button>
+              <button type="button" class="epoch-tab" data-ledger-kind="counter" aria-selected="false">Counter-case</button>
+              <button type="button" class="epoch-tab" data-ledger-kind="theory" aria-selected="false">New theory</button>
+              <button type="button" class="epoch-tab" data-ledger-kind="confirm" aria-selected="false">Confirm / Replicate</button>
+            </div>
+            <label class="search-label ledger-search-box" for="ledger-search">
+              <span>Search community ledger</span>
+              <input id="ledger-search" type="search" placeholder="Search claims, targets, or tests">
+            </label>
+          </div>
+          <p class="result-count" id="ledger-count" aria-live="polite"></p>
+
+          <div class="arena-board-layout">
+            <div id="ledger-list" class="ledger-list" aria-live="polite"></div>
+
+            <aside class="challenge-form-card" aria-label="Submit a challenge or new theory">
+              <h4>Submit to the open ledger</h4>
+              <p class="form-intro">Entries persist in <code>data/community_challenges.json</code> and include a 1-click GitHub PR Markdown formatter.</p>
+              <form id="challenge-form" class="challenge-form">
+                <label>
+                  <span>Your name or handle</span>
+                  <input id="cf-author" name="author" type="text" maxlength="80" required placeholder="e.g. Dr. A. Researcher or @handle">
+                </label>
+                <label>
+                  <span>Contribution type</span>
+                  <select id="cf-kind" name="kind">
+                    <option value="disprove">Disprove a model / prediction</option>
+                    <option value="counter">Historical or domain counter-case</option>
+                    <option value="theory">Propose new theory / mechanism</option>
+                    <option value="confirm">Confirm / replicate pilot</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Target theory, epoch, or pilot</span>
+                  <input id="cf-target" name="target" type="text" maxlength="120" required placeholder="e.g. Substrate Migration, FT-04 arXiv, Tokugawa">
+                </label>
+                <label>
+                  <span>Empirical claim or counter-argument (min 12 chars)</span>
+                  <textarea id="cf-claim" name="claim" rows="4" minlength="12" maxlength="600" required placeholder="State exact numbers, mechanism, or contradiction..."></textarea>
+                </label>
+                <label>
+                  <span>How to falsify or replicate this entry</span>
+                  <textarea id="cf-test" name="falsificationTest" rows="2" maxlength="400" placeholder="Optional: state what data would refute your submission"></textarea>
+                </label>
+                <label>
+                  <span>Source / dataset link (optional)</span>
+                  <input id="cf-url" name="evidenceUrl" type="text" maxlength="300" placeholder="https://... or ../data/...">
+                </label>
+                <button type="submit" class="button button-primary button-full" id="cf-submit-btn">Publish to challenge ledger</button>
+                <p id="challenge-form-status" class="form-status" aria-live="polite"></p>
+              </form>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-engine" id="engine" aria-labelledby="engine-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">08 / Programmable verification engine</p>
+            <h2 id="engine-title">Turn the hypothesis into an operational simulation &amp; intervention engine.</h2>
+          </div>
+          <p class="section-intro">
+            Powered by <code>engine/dual_spiral_engine.mjs</code> (<code>POST /api/engine/simulate</code> &amp; <code>/api/engine/sweep</code>). Test 2026–2046 saturation cliffs, quantify Detection-Lag blindspots, sweep 64 phase states, and compute minimum Pareto fixes across six real-world domains.
+          </p>
+        </div>
+
+        <div class="engine-telemetry-ribbon">
+          <div class="engine-ribbon-left">
+            <span id="engine-status-label" class="engine-state-tag">Equilibrated</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span id="engine-horizon-summary" class="engine-ribbon-text">Calibrating domain trajectory...</span>
+          </div>
+          <div class="engine-ribbon-actions">
+            <button type="button" class="sim-btn" id="engine-apply-save-btn">Apply stabilizing fix</button>
+            <button type="button" class="sim-btn" id="engine-export-csv-btn">Export CSV</button>
+            <button type="button" class="sim-btn" id="engine-export-json-btn">Export JSON</button>
+          </div>
+        </div>
+
+        <div class="engine-console">
+          <aside class="engine-controls-col" aria-label="Engine calibration parameters">
+            <label class="filter-label engine-profile-field" for="engine-profile-select">
+              <span>Operational domain profile</span>
+              <select id="engine-profile-select"></select>
+            </label>
+            <p id="engine-domain-question" class="engine-domain-question"></p>
+
+            <div class="engine-slider-stack">
+              <label class="slider-row" for="eng-arrival-growth">
+                <span class="slider-head"><span>Arrival surge CAGR</span><output id="eng-val-arrival" class="tabular-num">+24.0%/yr</output></span>
+                <input id="eng-arrival-growth" type="range" min="0" max="45" step="0.5" value="24.0">
+              </label>
+
+              <label class="slider-row" for="eng-capacity-growth">
+                <span class="slider-head"><span>Base staffing / capacity growth</span><output id="eng-val-capacity" class="tabular-num">+8.5%/yr</output></span>
+                <input id="eng-capacity-growth" type="range" min="0" max="35" step="0.5" value="8.5">
+              </label>
+
+              <label class="slider-row" for="eng-preverify">
+                <span class="slider-head"><span>Upstream pre-verification share</span><output id="eng-val-preverify" class="tabular-num">35%</output></span>
+                <input id="eng-preverify" type="range" min="0" max="0.96" step="0.02" value="0.35">
+              </label>
+
+              <label class="slider-row" for="eng-steps">
+                <span class="slider-head"><span>Proofreading depth (N stages)</span><output id="eng-val-steps" class="tabular-num">3 stages</output></span>
+                <input id="eng-steps" type="range" min="1" max="6" step="1" value="3">
+              </label>
+
+              <label class="slider-row" for="eng-modularity">
+                <span class="slider-head"><span>Modular decoupling (Simon)</span><output id="eng-val-modularity" class="tabular-num">0.62</output></span>
+                <input id="eng-modularity" type="range" min="0.05" max="0.95" step="0.05" value="0.62">
+              </label>
+
+              <label class="slider-row" for="eng-audit-lag">
+                <span class="slider-head"><span>Detection / audit lag (&tau;<sub>audit</sub>)</span><output id="eng-val-lag" class="tabular-num">0.4 yr</output></span>
+                <input id="eng-audit-lag" type="range" min="0.1" max="5.0" step="0.1" value="0.4">
+              </label>
+
+              <label class="engine-checkbox-row" for="eng-triage-toggle">
+                <input id="eng-triage-toggle" type="checkbox" checked>
+                <span>Enable critical express-lane triage</span>
+              </label>
+            </div>
+          </aside>
+
+          <div class="engine-stage-col">
+            <div class="engine-kpi-strip">
+              <div class="engine-kpi-cell">
+                <span>End-of-horizon backlog</span>
+                <strong id="eng-kpi-backlog" class="tabular-num">0.0%</strong>
+              </div>
+              <div class="engine-kpi-cell">
+                <span>Saturation / overload year</span>
+                <strong id="eng-kpi-tipping" class="tabular-num">&mdash;</strong>
+              </div>
+              <div class="engine-kpi-cell">
+                <span>Detection-lag blindspot</span>
+                <strong id="eng-kpi-blindspot" class="tabular-num">1.00×</strong>
+              </div>
+              <div class="engine-kpi-cell">
+                <span>Perrow cascade risk</span>
+                <strong id="eng-kpi-cascade" class="tabular-num">0.00</strong>
+              </div>
+            </div>
+
+            <div class="engine-charts-grid">
+              <div class="engine-chart-box">
+                <div class="engine-chart-head">
+                  <strong>20-year rollout trajectory</strong>
+                  <span>Arrivals vs. verified clearance &amp; backlog %</span>
+                </div>
+                <canvas id="engine-rollout-canvas" width="540" height="260" aria-label="Engine 20-year rollout chart of arrivals, verified output, and backlog"></canvas>
+              </div>
+              <div class="engine-chart-box">
+                <div class="engine-chart-head">
+                  <strong>64-cell bifurcation phase map</strong>
+                  <span id="engine-phase-hover" class="tabular-num">Growth %/yr vs. upstream pre-verify</span>
+                </div>
+                <canvas id="engine-phase-canvas" width="380" height="260" aria-label="8 by 8 bifurcation phase heatmap sweeping arrival growth against pre-verification"></canvas>
+              </div>
+            </div>
+
+            <div class="engine-optimizer-bar">
+              <span class="engine-opt-label">Pareto solver recommendation</span>
+              <p id="engine-intervention-note" class="engine-opt-note"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="engine-capabilities-wrap">
+          <div class="engine-cap-header">
+            <h3>Six operational sectors enabled by running all profiles simultaneously</h3>
+            <span>Click any sector card to load its calibrated parameters directly into the engine</span>
+          </div>
+          <div id="engine-capabilities-grid" class="engine-cap-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
       <section class="section section-guardrails" aria-labelledby="guardrails-title">
         <div class="guardrail-panel">
           <div class="guardrail-heading">
@@ -511,12 +817,17 @@
       <section class="section section-library" id="library" aria-labelledby="library-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">06 / Research library</p>
+            <p class="eyebrow">09 / Research library</p>
             <h2 id="library-title">Go from the map to the source documents.</h2>
           </div>
           <p class="section-intro">The written research records remain authoritative; this atlas is a navigable overview.</p>
         </div>
         <div class="library-grid">
+          <a class="library-card" href="../CHALLENGE.md"><span>Track 2 open falsification</span><strong>Top-level CHALLENGE.md</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../benchmarks/nvd_kev/"><span>CISA / FIRST practitioner benchmark</span><strong>NIST NVD + KEV Benchmark</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../submissions/SFI_TRACK1_BRIEF.md"><span>Complexity science synthesis</span><strong>SFI Track 1 brief</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../submissions/COS_OSF_PREREGISTRATION_2026_2035.md"><span>Prospective 2026–2035</span><strong>COS / OSF preregistration</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../CHANGELOG.md"><span>Release v1.0.0-challenge</span><strong>Changelog</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/CHARTER.md"><span>Research scope</span><strong>Charter</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/PROGRAM_SPEC.md"><span>Program requirements</span><strong>Research specification</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/METHODOLOGY.md"><span>Research workflow</span><strong>Methodology</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
@@ -526,9 +837,13 @@
           <a class="library-card" href="../research/PROPOSAL_AUDIT.md"><span>Claims &amp; methods</span><strong>Proposal audit</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/CRITICAL_CHALLENGES_AND_EXPANSION.md"><span>Disproofs &amp; bounded pilots</span><strong>Critical challenges</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/CROSS_DOMAIN_FRONTIERS.md"><span>Physics, bio, AI &amp; space</span><strong>Cross-domain frontiers</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
-          <a class="library-card" href="../models/EMPIRICAL_PILOT_RESULTS.md"><span>NVD, arXiv, OpenAlex &amp; TUR</span><strong>Empirical pilot results</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
-          <a class="library-card" href="../models/FAILED_TESTS_LEDGER.md"><span>FT-01 through FT-06</span><strong>Failed-tests ledger</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../research/UNIFIED_THEORY_SYNTHESIS.md"><span>Theories A–C &amp; bounties</span><strong>Unified theory synthesis</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../research/ENGINE_CAPABILITIES.md"><span>API, CLI &amp; 6 sectors</span><strong>Engine capabilities spec</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../engine/dual_spiral_engine.mjs"><span>Simulation &amp; Pareto solver</span><strong>Dual-Spiral Engine (ESM)</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../models/EMPIRICAL_PILOT_RESULTS.md"><span>NVD, arXiv, OpenAlex, TUR &amp; 2033</span><strong>Empirical pilot results</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../models/FAILED_TESTS_LEDGER.md"><span>FT-01 through FT-07</span><strong>Failed-tests ledger</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../models/stage3_pilot_spec.md"><span>Dated null-model spec</span><strong>Stage 3 specification</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
+          <a class="library-card" href="../data/planetary_earth_history.json"><span>4.0 Ga–2100 CE JSON</span><strong>Earth continuum &amp; UN 2100 data</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../data/nvd_backlog_timeseries.json"><span>Public census JSON</span><strong>NVD + KEV 2019–26 data</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../data/arxiv_monthly_submissions.json"><span>426-month CSV/JSON</span><strong>arXiv 1991–26 data</strong><span class="library-arrow" aria-hidden="true">↗</span></a>
           <a class="library-card" href="../research/DATA_SOURCE_AUDIT.md"><span>Coverage &amp; licensing</span><strong>Data-source audit</strong><span class="library-arrow" aria-hidden="true">↗</span></a>

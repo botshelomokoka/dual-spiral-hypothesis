@@ -226,6 +226,7 @@ async function fetchNvdFeeds(kevInfo) {
   const statusKeys = [
     'Analyzed',
     'Modified',
+    'Received',
     'Awaiting Analysis',
     'Undergoing Analysis',
     'Deferred',
@@ -247,6 +248,7 @@ async function fetchNvdFeeds(kevInfo) {
       non_rejected: 0,
       Analyzed: 0,
       Modified: 0,
+      Received: 0,
       'Awaiting Analysis': 0,
       'Undergoing Analysis': 0,
       Deferred: 0,
@@ -274,6 +276,7 @@ async function fetchNvdFeeds(kevInfo) {
           total: 0,
           non_rejected: 0,
           analyzed_or_modified: 0,
+          received: 0,
           awaiting_or_undergoing: 0,
           deferred: 0,
           kev_total: 0,
@@ -284,6 +287,7 @@ async function fetchNvdFeeds(kevInfo) {
       m.total += 1;
       if (st !== 'Rejected') m.non_rejected += 1;
       if (st === 'Analyzed' || st === 'Modified') m.analyzed_or_modified += 1;
+      if (st === 'Received') m.received += 1;
       if (st === 'Awaiting Analysis' || st === 'Undergoing Analysis') m.awaiting_or_undergoing += 1;
       if (st === 'Deferred') m.deferred += 1;
 
@@ -299,11 +303,16 @@ async function fetchNvdFeeds(kevInfo) {
         m.kev_total += 1;
         totalKevMatchedInNvd += 1;
         kevStatusBreakdown[st] = (kevStatusBreakdown[st] ?? 0) + 1;
-        if (st === 'Awaiting Analysis' || st === 'Undergoing Analysis' || st === 'Deferred') {
+        if (
+          st === 'Received' ||
+          st === 'Awaiting Analysis' ||
+          st === 'Undergoing Analysis' ||
+          st === 'Deferred'
+        ) {
           counts.kev_unanalyzed_or_deferred += 1;
           m.kev_unanalyzed += 1;
           kevUnanalyzedOrDeferred += 1;
-          if (kevUnanalyzedExamples.length < 12) {
+          if (kevUnanalyzedExamples.length < 15) {
             kevUnanalyzedExamples.push({
               id: cve.id,
               published: cve.published,
@@ -320,7 +329,10 @@ async function fetchNvdFeeds(kevInfo) {
     }
 
     counts.unanalyzed_or_deferred_total =
-      counts['Awaiting Analysis'] + counts['Undergoing Analysis'] + counts.Deferred;
+      counts.Received +
+      counts['Awaiting Analysis'] +
+      counts['Undergoing Analysis'] +
+      counts.Deferred;
     counts.backlog_share_non_rejected =
       counts.non_rejected > 0
         ? Number((counts.unanalyzed_or_deferred_total / counts.non_rejected).toFixed(4))
@@ -328,7 +340,7 @@ async function fetchNvdFeeds(kevInfo) {
 
     annual.push(counts);
     console.log(
-      `    NVD ${year}: total=${counts.total_published}, awaiting=${counts['Awaiting Analysis']}, undergoing=${counts['Undergoing Analysis']}, deferred=${counts.Deferred}, backlog_share=${(counts.backlog_share_non_rejected * 100).toFixed(2)}%`
+      `    NVD ${year}: total=${counts.total_published}, received=${counts.Received}, awaiting=${counts['Awaiting Analysis']}, undergoing=${counts['Undergoing Analysis']}, deferred=${counts.Deferred}, backlog_share=${(counts.backlog_share_non_rejected * 100).toFixed(2)}%`
     );
   }
 
@@ -339,7 +351,7 @@ async function fetchNvdFeeds(kevInfo) {
       ...m,
       backlog_share:
         m.non_rejected > 0
-          ? Number(((m.awaiting_or_undergoing + m.deferred) / m.non_rejected).toFixed(4))
+          ? Number(((m.received + m.awaiting_or_undergoing + m.deferred) / m.non_rejected).toFixed(4))
           : 0,
       partial_month: m.month === '2026-12',
     }));
@@ -443,13 +455,152 @@ async function fetchOpenAlexRetractions() {
   return payload;
 }
 
+async function fetchPlanetaryEarthHistory() {
+  console.log('[5/5] Fetching Earth macro-history series (OWID/HYDE/UN Population -10000..2100, Maddison GDP, Energy 1800..2025)...');
+  const urls = {
+    popHist: 'https://ourworldindata.org/grapher/population.csv?v=1&csvType=full&useColumnShortNames=true',
+    popProj: 'https://ourworldindata.org/grapher/population-with-un-projections.csv?v=1&csvType=full&useColumnShortNames=true',
+    gdp: 'https://ourworldindata.org/grapher/gdp-per-capita-maddison.csv?v=1&csvType=full&useColumnShortNames=true',
+    energy: 'https://ourworldindata.org/grapher/global-primary-energy.csv?v=1&csvType=full&useColumnShortNames=true',
+  };
+
+  const [popHistCsv, popProjCsv, gdpCsv, energyCsv] = await Promise.all([
+    fetchBuffer(urls.popHist).then((b) => b.toString('utf8')),
+    fetchBuffer(urls.popProj).then((b) => b.toString('utf8')),
+    fetchBuffer(urls.gdp).then((b) => b.toString('utf8')),
+    fetchBuffer(urls.energy).then((b) => b.toString('utf8')),
+  ]);
+
+  const parseWorldSeries = (csvText, mapper) => {
+    const lines = csvText.trim().split(/\r?\n/);
+    const out = [];
+    for (let i = 1; i < lines.length; i++) {
+      if (!lines[i].startsWith('World,OWID_WRL,')) continue;
+      const parts = lines[i].split(',');
+      const year = Number.parseInt(parts[2], 10);
+      if (Number.isFinite(year)) {
+        const mapped = mapper(year, parts);
+        if (mapped) out.push(mapped);
+      }
+    }
+    return out.sort((a, b) => a.year - b.year);
+  };
+
+  const popMap = new Map();
+  parseWorldSeries(popHistCsv, (year, parts) => {
+    const v = Number.parseFloat(parts[3]);
+    return Number.isFinite(v) ? { year, population: Math.round(v), is_projection: false, source: 'HYDE 3.3 / Gapminder / UN WPP' } : null;
+  }).forEach((row) => popMap.set(row.year, row));
+
+  parseWorldSeries(popProjCsv, (year, parts) => {
+    const histVal = Number.parseFloat(parts[3]);
+    const projVal = Number.parseFloat(parts[4]);
+    if (Number.isFinite(projVal) && year >= 2024) {
+      return { year, population: Math.round(projVal), is_projection: true, source: 'UN WPP 2024 Medium Variant' };
+    }
+    if (Number.isFinite(histVal) && !popMap.has(year)) {
+      return { year, population: Math.round(histVal), is_projection: false, source: 'UN WPP 2024 Historical' };
+    }
+    return null;
+  }).forEach((row) => {
+    if (!popMap.has(row.year) || row.year >= 2024) popMap.set(row.year, row);
+  });
+
+  const populationFull = Array.from(popMap.values()).sort((a, b) => a.year - b.year);
+
+  const gdpSeries = parseWorldSeries(gdpCsv, (year, parts) => {
+    const v = Number.parseFloat(parts[3]);
+    return Number.isFinite(v) ? { year, gdp_per_capita_2011_usd: Number(v.toFixed(2)) } : null;
+  });
+
+  const energySeries = parseWorldSeries(energyCsv, (year, parts) => {
+    // Columns: entity,code,year,other_renewables,biofuels,solar,wind,hydro,nuclear,gas,oil,coal,traditional_biomass
+    let totalTwh = 0;
+    let modernTwh = 0;
+    for (let idx = 3; idx < parts.length; idx++) {
+      const val = Number.parseFloat(parts[idx]);
+      if (Number.isFinite(val)) {
+        totalTwh += val;
+        if (idx < 12) modernTwh += val;
+      }
+    }
+    const biomassTwh = Number.parseFloat(parts[12]);
+    return totalTwh > 0
+      ? {
+          year,
+          total_primary_energy_twh: Number(totalTwh.toFixed(1)),
+          modern_energy_twh: Number(modernTwh.toFixed(1)),
+          traditional_biomass_twh: Number.isFinite(biomassTwh) ? Number(biomassTwh.toFixed(1)) : 0,
+        }
+      : null;
+  });
+
+  // Published Panov (2005) / Snooks (1996) / Korotayev (2018) 19-transition Earth biosphere + historical sequence
+  // Stored explicitly as published literature chronology (years_before_2000 for uniform log scaling).
+  const panovTransitions = [
+    { index: 0, label: 'Origin of life (Prokaryotic biosphere)', yearsAgo: 4.0e9, calendarLabel: '~4.0 Ga', domain: 'Biosphere' },
+    { index: 1, label: 'Neoproterozoic oxygen crisis & eukaryotes', yearsAgo: 1.5e9, calendarLabel: '~1.5 Ga', domain: 'Biosphere' },
+    { index: 2, label: 'Cambrian explosion (Multicellular phyla)', yearsAgo: 5.7e8, calendarLabel: '~570 Ma', domain: 'Biosphere' },
+    { index: 3, label: 'Mesozoic reptiles revolution (Permian-Triassic)', yearsAgo: 2.35e8, calendarLabel: '~235 Ma', domain: 'Biosphere' },
+    { index: 4, label: 'Cenozoic mammalian radiation (K-Pg)', yearsAgo: 6.6e7, calendarLabel: '~66 Ma', domain: 'Biosphere' },
+    { index: 5, label: 'Neogene hominoid divergence', yearsAgo: 2.4e7, calendarLabel: '~24 Ma', domain: 'Evolution' },
+    { index: 6, label: 'Quaternary hominid / Homo transition', yearsAgo: 4.4e6, calendarLabel: '~4.4 Ma', domain: 'Hominin' },
+    { index: 7, label: 'Lower Paleolithic (Oldowan stone tools)', yearsAgo: 1.6e6, calendarLabel: '~1.6 Ma', domain: 'Hominin' },
+    { index: 8, label: 'Controlled fire & Chellean spread', yearsAgo: 7.0e5, calendarLabel: '~700 ka', domain: 'Hominin' },
+    { index: 9, label: 'Acheulean standardized toolmaking', yearsAgo: 4.0e5, calendarLabel: '~400 ka', domain: 'Hominin' },
+    { index: 10, label: 'Middle Paleolithic / Mousterian culture', yearsAgo: 1.5e5, calendarLabel: '~150 ka', domain: 'Human' },
+    { index: 11, label: 'Upper Paleolithic symbolic revolution', yearsAgo: 4.0e4, calendarLabel: '~40 ka', domain: 'Human' },
+    { index: 12, label: 'Neolithic agricultural revolution', yearsAgo: 1.1e4, calendarLabel: '~9000 BCE', domain: 'Civilization' },
+    { index: 13, label: 'Urban & state/writing revolution', yearsAgo: 5.0e3, calendarLabel: '~3000 BCE', domain: 'Civilization' },
+    { index: 14, label: 'Imperial antiquity & Axial Iron Age', yearsAgo: 2.75e3, calendarLabel: '~750 BCE', domain: 'Civilization' },
+    { index: 15, label: 'Eurasian medieval & regional scaling', yearsAgo: 1.5e3, calendarLabel: '~500 CE', domain: 'Civilization' },
+    { index: 16, label: 'Early modern print & oceanic globalization', yearsAgo: 5.0e2, calendarLabel: '~1500 CE', domain: 'Historical' },
+    { index: 17, label: 'Industrial steam & energy revolution', yearsAgo: 1.7e2, calendarLabel: '~1830 CE', domain: 'Historical' },
+    { index: 18, label: 'Information & computing revolution', yearsAgo: 5.0e1, calendarLabel: '~1950 CE', domain: 'Modern' },
+    { index: 19, label: 'Global network & post-Cold War integration', yearsAgo: 9.0, calendarLabel: '~1991 CE', domain: 'Modern' },
+  ];
+
+  const payload = {
+    dataset_id: 'planetary_earth_history_continuum',
+    title: 'Earth Macro-Historical & Planetary Continuum (4.0 Ga to 2100 CE)',
+    sources: [
+      { name: 'OWID / HYDE 3.3 / Gapminder / UN WPP 2024 Population', url: urls.popHist, licence: 'CC BY 4.0' },
+      { name: 'UN World Population Prospects 2024 Projections', url: urls.popProj, licence: 'CC BY 4.0' },
+      { name: 'Maddison Project Database 2023 via OWID', url: urls.gdp, licence: 'CC BY 4.0' },
+      { name: 'Energy Institute / Vaclav Smil via OWID', url: urls.energy, licence: 'CC BY 4.0' },
+      { name: 'Panov (2005) / Snooks (1996) / Korotayev (2018) Phase Transition Chronology', url: 'https://arxiv.org/abs/physics/0412096', licence: 'Published academic chronology' },
+    ],
+    retrieval_timestamp_utc: RETRIEVAL_DATE,
+    known_limitations: [
+      'Deep geological/biological phase transition dates (Panov 2005) carry paleontological uncertainty and are kept separate from modern empirical censuses.',
+      'Pre-1950 population and pre-1950 Maddison GDP per capita rely on historical reconstruction (HYDE 3.3 / MPD 2023).',
+      '2024–2100 population figures are UN WPP 2024 medium-variant demographic projections, explicitly flagged with is_projection: true.',
+    ],
+    panov_transitions: panovTransitions,
+    population_world: populationFull,
+    gdp_per_capita_world: gdpSeries,
+    primary_energy_world: energySeries,
+  };
+
+  await fs.writeFile(
+    path.join(DATA_DIR, 'planetary_earth_history.json'),
+    JSON.stringify(payload, null, 2),
+    'utf8'
+  );
+  console.log(
+    `    Saved planetary Earth history: ${populationFull.length} pop rows (${populationFull[0]?.year}..${populationFull.at(-1)?.year}), ${gdpSeries.length} GDP rows, ${energySeries.length} energy rows, ${panovTransitions.length} Panov transitions.`
+  );
+  return payload;
+}
+
 async function main() {
   await fs.mkdir(DATA_DIR, { recursive: true });
   await fetchArxiv();
   const kevInfo = await fetchCisaKev();
   await fetchNvdFeeds(kevInfo);
   await fetchOpenAlexRetractions();
-  console.log('Done: all empirical pilot datasets fetched and documented in data/.');
+  await fetchPlanetaryEarthHistory();
+  console.log('Done: all empirical pilot & planetary datasets fetched and documented in data/.');
 }
 
 main().catch((err) => {

@@ -1,0 +1,2765 @@
+{
+  "dataset_id": "planetary_earth_history_continuum",
+  "title": "Earth Macro-Historical & Planetary Continuum (4.0 Ga to 2100 CE)",
+  "sources": [
+    {
+      "name": "OWID / HYDE 3.3 / Gapminder / UN WPP 2024 Population",
+      "url": "https://ourworldindata.org/grapher/population.csv?v=1&csvType=full&useColumnShortNames=true",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "UN World Population Prospects 2024 Projections",
+      "url": "https://ourworldindata.org/grapher/population-with-un-projections.csv?v=1&csvType=full&useColumnShortNames=true",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Maddison Project Database 2023 via OWID",
+      "url": "https://ourworldindata.org/grapher/gdp-per-capita-maddison.csv?v=1&csvType=full&useColumnShortNames=true",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Energy Institute / Vaclav Smil via OWID",
+      "url": "https://ourworldindata.org/grapher/global-primary-energy.csv?v=1&csvType=full&useColumnShortNames=true",
+      "licence": "CC BY 4.0"
+    },
+    {
+      "name": "Panov (2005) / Snooks (1996) / Korotayev (2018) Phase Transition Chronology",
+      "url": "https://arxiv.org/abs/physics/0412096",
+      "licence": "Published academic chronology"
+    }
+  ],
+  "retrieval_timestamp_utc": "2026-12-17T09:06:33.776Z",
+  "known_limitations": [
+    "Deep geological/biological phase transition dates (Panov 2005) carry paleontological uncertainty and are kept separate from modern empirical censuses.",
+    "Pre-1950 population and pre-1950 Maddison GDP per capita rely on historical reconstruction (HYDE 3.3 / MPD 2023).",
+    "2024–2100 population figures are UN WPP 2024 medium-variant demographic projections, explicitly flagged with is_projection: true."
+  ],
+  "panov_transitions": [
+    {
+      "index": 0,
+      "label": "Origin of life (Prokaryotic biosphere)",
+      "yearsAgo": 4000000000,
+      "calendarLabel": "~4.0 Ga",
+      "domain": "Biosphere"
+    },
+    {
+      "index": 1,
+      "label": "Neoproterozoic oxygen crisis & eukaryotes",
+      "yearsAgo": 1500000000,
+      "calendarLabel": "~1.5 Ga",
+      "domain": "Biosphere"
+    },
+    {
+      "index": 2,
+      "label": "Cambrian explosion (Multicellular phyla)",
+      "yearsAgo": 570000000,
+      "calendarLabel": "~570 Ma",
+      "domain": "Biosphere"
+    },
+    {
+      "index": 3,
+      "label": "Mesozoic reptiles revolution (Permian-Triassic)",
+      "yearsAgo": 235000000,
+      "calendarLabel": "~235 Ma",
+      "domain": "Biosphere"
+    },
+    {
+      "index": 4,
+      "label": "Cenozoic mammalian radiation (K-Pg)",
+      "yearsAgo": 66000000,
+      "calendarLabel": "~66 Ma",
+      "domain": "Biosphere"
+    },
+    {
+      "index": 5,
+      "label": "Neogene hominoid divergence",
+      "yearsAgo": 24000000,
+      "calendarLabel": "~24 Ma",
+      "domain": "Evolution"
+    },
+    {
+      "index": 6,
+      "label": "Quaternary hominid / Homo transition",
+      "yearsAgo": 4400000,
+      "calendarLabel": "~4.4 Ma",
+      "domain": "Hominin"
+    },
+    {
+      "index": 7,
+      "label": "Lower Paleolithic (Oldowan stone tools)",
+      "yearsAgo": 1600000,
+      "calendarLabel": "~1.6 Ma",
+      "domain": "Hominin"
+    },
+    {
+      "index": 8,
+      "label": "Controlled fire & Chellean spread",
+      "yearsAgo": 700000,
+      "calendarLabel": "~700 ka",
+      "domain": "Hominin"
+    },
+    {
+      "index": 9,
+      "label": "Acheulean standardized toolmaking",
+      "yearsAgo": 400000,
+      "calendarLabel": "~400 ka",
+      "domain": "Hominin"
+    },
+    {
+      "index": 10,
+      "label": "Middle Paleolithic / Mousterian culture",
+      "yearsAgo": 150000,
+      "calendarLabel": "~150 ka",
+      "domain": "Human"
+    },
+    {
+      "index": 11,
+      "label": "Upper Paleolithic symbolic revolution",
+      "yearsAgo": 40000,
+      "calendarLabel": "~40 ka",
+      "domain": "Human"
+    },
+    {
+      "index": 12,
+      "label": "Neolithic agricultural revolution",
+      "yearsAgo": 11000,
+      "calendarLabel": "~9000 BCE",
+      "domain": "Civilization"
+    },
+    {
+      "index": 13,
+      "label": "Urban & state/writing revolution",
+      "yearsAgo": 5000,
+      "calendarLabel": "~3000 BCE",
+      "domain": "Civilization"
+    },
+    {
+      "index": 14,
+      "label": "Imperial antiquity & Axial Iron Age",
+      "yearsAgo": 2750,
+      "calendarLabel": "~750 BCE",
+      "domain": "Civilization"
+    },
+    {
+      "index": 15,
+      "label": "Eurasian medieval & regional scaling",
+      "yearsAgo": 1500,
+      "calendarLabel": "~500 CE",
+      "domain": "Civilization"
+    },
+    {
+      "index": 16,
+      "label": "Early modern print & oceanic globalization",
+      "yearsAgo": 500,
+      "calendarLabel": "~1500 CE",
+      "domain": "Historical"
+    },
+    {
+      "index": 17,
+      "label": "Industrial steam & energy revolution",
+      "yearsAgo": 170,
+      "calendarLabel": "~1830 CE",
+      "domain": "Historical"
+    },
+    {
+      "index": 18,
+      "label": "Information & computing revolution",
+      "yearsAgo": 50,
+      "calendarLabel": "~1950 CE",
+      "domain": "Modern"
+    },
+    {
+      "index": 19,
+      "label": "Global network & post-Cold War integration",
+      "yearsAgo": 9,
+      "calendarLabel": "~1991 CE",
+      "domain": "Modern"
+    }
+  ],
+  "population_world": [
+    {
+      "year": -10000,
+      "population": 4501152,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": -9000,
+      "population": 5687125,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": -8000,
+      "population": 7314623,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": -7000,
+      "population": 9651703,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": -6000,
+      "population": 13278309,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": -5000,
+      "population": 19155698,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": -4000,
+      "population": 28859174,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": -3000,
+      "population": 44577880,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": -2000,
+      "population": 72685064,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": -1000,
+      "population": 110530464,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 0,
+      "population": 232268832,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 100,
+      "population": 237052192,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 200,
+      "population": 240762160,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 300,
+      "population": 227702848,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 400,
+      "population": 241697008,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 500,
+      "population": 253395808,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 600,
+      "population": 271638944,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 700,
+      "population": 278346080,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 800,
+      "population": 285870176,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 900,
+      "population": 311142688,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1000,
+      "population": 323462624,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1100,
+      "population": 397889888,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1200,
+      "population": 444653984,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1300,
+      "population": 456248096,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1400,
+      "population": 442309216,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1500,
+      "population": 503051104,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1600,
+      "population": 516147616,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1700,
+      "population": 595456896,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1710,
+      "population": 617975872,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1720,
+      "population": 648184768,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1730,
+      "population": 670899968,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1740,
+      "population": 702227776,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1750,
+      "population": 753279296,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1760,
+      "population": 788254976,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1770,
+      "population": 827951488,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1780,
+      "population": 900945152,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1790,
+      "population": 942261696,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1800,
+      "population": 983104755,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1801,
+      "population": 986464967,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1802,
+      "population": 989864750,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1803,
+      "population": 993304404,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1804,
+      "population": 996784263,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1805,
+      "population": 1000304675,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1806,
+      "population": 1003866016,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1807,
+      "population": 1007468698,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1808,
+      "population": 1011113144,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1809,
+      "population": 1014799822,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1810,
+      "population": 1020150076,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1811,
+      "population": 1025557675,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1812,
+      "population": 1031616616,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1813,
+      "population": 1038342722,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1814,
+      "population": 1045238421,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1815,
+      "population": 1052307852,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1816,
+      "population": 1059555372,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1817,
+      "population": 1066985519,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1818,
+      "population": 1074603043,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1819,
+      "population": 1082114553,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1820,
+      "population": 1089507052,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1821,
+      "population": 1096534977,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1822,
+      "population": 1103392066,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1823,
+      "population": 1110594705,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1824,
+      "population": 1117897019,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1825,
+      "population": 1125304048,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1826,
+      "population": 1132861806,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1827,
+      "population": 1140524282,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1828,
+      "population": 1148292956,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1829,
+      "population": 1155618460,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1830,
+      "population": 1162497339,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1831,
+      "population": 1168886301,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1832,
+      "population": 1174792985,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1833,
+      "population": 1180213555,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1834,
+      "population": 1185694036,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1835,
+      "population": 1191237685,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1836,
+      "population": 1196838401,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1837,
+      "population": 1202503348,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1838,
+      "population": 1208233715,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1839,
+      "population": 1213934891,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1840,
+      "population": 1219617217,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1841,
+      "population": 1225283810,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1842,
+      "population": 1230929323,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1843,
+      "population": 1236555463,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1844,
+      "population": 1242258939,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1845,
+      "population": 1248042343,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1846,
+      "population": 1253907423,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1847,
+      "population": 1259855932,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1848,
+      "population": 1265889730,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1849,
+      "population": 1271136843,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1850,
+      "population": 1275602897,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1851,
+      "population": 1278768180,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1852,
+      "population": 1281158448,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1853,
+      "population": 1282781891,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1854,
+      "population": 1284514999,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1855,
+      "population": 1286359120,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1856,
+      "population": 1288315736,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1857,
+      "population": 1290386388,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1858,
+      "population": 1292572700,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1859,
+      "population": 1295121860,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1860,
+      "population": 1298027373,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1861,
+      "population": 1301279942,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1862,
+      "population": 1304883100,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1863,
+      "population": 1308825538,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1864,
+      "population": 1312850777,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1865,
+      "population": 1316952210,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1866,
+      "population": 1321129252,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1867,
+      "population": 1325389634,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1868,
+      "population": 1329732282,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1869,
+      "population": 1334654211,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1870,
+      "population": 1340168478,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1871,
+      "population": 1346202715,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1872,
+      "population": 1352896118,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1873,
+      "population": 1360163018,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1874,
+      "population": 1367501771,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1875,
+      "population": 1374940414,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1876,
+      "population": 1382459121,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1877,
+      "population": 1390028839,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1878,
+      "population": 1397666358,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1879,
+      "population": 1405838237,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1880,
+      "population": 1414583216,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1881,
+      "population": 1423919001,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1882,
+      "population": 1433850986,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1883,
+      "population": 1444371648,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1884,
+      "population": 1455021634,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1885,
+      "population": 1465857041,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1886,
+      "population": 1476798447,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1887,
+      "population": 1487893376,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1888,
+      "population": 1499115427,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1889,
+      "population": 1510109709,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1890,
+      "population": 1520891633,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1891,
+      "population": 1531425085,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1892,
+      "population": 1541712153,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1893,
+      "population": 1551756342,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1894,
+      "population": 1561938512,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1895,
+      "population": 1572272041,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1896,
+      "population": 1582693744,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1897,
+      "population": 1593261169,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1898,
+      "population": 1603953574,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1899,
+      "population": 1615300901,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1900,
+      "population": 1627273655,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1901,
+      "population": 1639887187,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1902,
+      "population": 1653151632,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1903,
+      "population": 1667064512,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1904,
+      "population": 1681154888,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1905,
+      "population": 1695427510,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1906,
+      "population": 1709887300,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1907,
+      "population": 1724558347,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1908,
+      "population": 1739441480,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1909,
+      "population": 1753729257,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1910,
+      "population": 1767417985,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1911,
+      "population": 1780422213,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1912,
+      "population": 1792912374,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1913,
+      "population": 1804803374,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1914,
+      "population": 1816884694,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1915,
+      "population": 1829102909,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1916,
+      "population": 1841395693,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1917,
+      "population": 1853777065,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1918,
+      "population": 1866778878,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1919,
+      "population": 1880624916,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1920,
+      "population": 1895426673,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1921,
+      "population": 1910916276,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1922,
+      "population": 1927207651,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1923,
+      "population": 1944216846,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1924,
+      "population": 1961489200,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1925,
+      "population": 1979027667,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1926,
+      "population": 1996813608,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1927,
+      "population": 2014848732,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1928,
+      "population": 2033160306,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1929,
+      "population": 2052125441,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1930,
+      "population": 2071786711,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1931,
+      "population": 2092158599,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1932,
+      "population": 2113215566,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1933,
+      "population": 2134919626,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1934,
+      "population": 2156892673,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1935,
+      "population": 2179140887,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1936,
+      "population": 2201762907,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1937,
+      "population": 2224730578,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1938,
+      "population": 2248127325,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1939,
+      "population": 2270675197,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1940,
+      "population": 2291979566,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1941,
+      "population": 2312098978,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1942,
+      "population": 2331135363,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1943,
+      "population": 2349014611,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1944,
+      "population": 2366918849,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1945,
+      "population": 2384671779,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1946,
+      "population": 2402301767,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1947,
+      "population": 2421291820,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1948,
+      "population": 2441897177,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1949,
+      "population": 2467923023,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1950,
+      "population": 2493092852,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1951,
+      "population": 2536927034,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1952,
+      "population": 2584086340,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1953,
+      "population": 2634106241,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1954,
+      "population": 2685894857,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1955,
+      "population": 2740213796,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1956,
+      "population": 2795409991,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1957,
+      "population": 2852618331,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1958,
+      "population": 2911249671,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1959,
+      "population": 2965950350,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1960,
+      "population": 3015470889,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1961,
+      "population": 3064869675,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1962,
+      "population": 3123374312,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1963,
+      "population": 3192807826,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1964,
+      "population": 3264487343,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1965,
+      "population": 3334533710,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1966,
+      "population": 3404041131,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1967,
+      "population": 3473412877,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1968,
+      "population": 3545187246,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1969,
+      "population": 3619491581,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1970,
+      "population": 3694683794,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1971,
+      "population": 3769847867,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1972,
+      "population": 3844917684,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1973,
+      "population": 3920805041,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1974,
+      "population": 3996416100,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1975,
+      "population": 4070735279,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1976,
+      "population": 4144246382,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1977,
+      "population": 4217863796,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1978,
+      "population": 4292097499,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1979,
+      "population": 4368539520,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1980,
+      "population": 4447606240,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1981,
+      "population": 4528777306,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1982,
+      "population": 4612673415,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1983,
+      "population": 4697327573,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1984,
+      "population": 4782175518,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1985,
+      "population": 4868943457,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1986,
+      "population": 4958072839,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1987,
+      "population": 5049746390,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1988,
+      "population": 5141992540,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1989,
+      "population": 5234431736,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1990,
+      "population": 5327803106,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1991,
+      "population": 5418735886,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1992,
+      "population": 5505989815,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1993,
+      "population": 5591544802,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1994,
+      "population": 5675551258,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1995,
+      "population": 5758878977,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1996,
+      "population": 5842055730,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1997,
+      "population": 5924787819,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1998,
+      "population": 6007066691,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 1999,
+      "population": 6089006328,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2000,
+      "population": 6171702992,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2001,
+      "population": 6254936464,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2002,
+      "population": 6337730343,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2003,
+      "population": 6420361633,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2004,
+      "population": 6503377774,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2005,
+      "population": 6586970132,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2006,
+      "population": 6671452019,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2007,
+      "population": 6757308776,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2008,
+      "population": 6844457659,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2009,
+      "population": 6932766416,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2010,
+      "population": 7021732143,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2011,
+      "population": 7110923773,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2012,
+      "population": 7201202478,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2013,
+      "population": 7291793585,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2014,
+      "population": 7381616239,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2015,
+      "population": 7470491876,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2016,
+      "population": 7558554527,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2017,
+      "population": 7645617952,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2018,
+      "population": 7729902779,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2019,
+      "population": 7811293699,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2020,
+      "population": 7887001289,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2021,
+      "population": 7954448387,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2022,
+      "population": 8021407196,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2023,
+      "population": 8091734933,
+      "is_projection": false,
+      "source": "HYDE 3.3 / Gapminder / UN WPP"
+    },
+    {
+      "year": 2024,
+      "population": 8161972574,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2025,
+      "population": 8231613067,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2026,
+      "population": 8300678396,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2027,
+      "population": 8369094344,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2028,
+      "population": 8436618881,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2029,
+      "population": 8503285316,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2030,
+      "population": 8569124917,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2031,
+      "population": 8634119328,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2032,
+      "population": 8698229811,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2033,
+      "population": 8761449082,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2034,
+      "population": 8823784910,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2035,
+      "population": 8885210180,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2036,
+      "population": 8945686621,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2037,
+      "population": 9005152615,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2038,
+      "population": 9063572924,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2039,
+      "population": 9120928368,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2040,
+      "population": 9177190199,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2041,
+      "population": 9232281571,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2042,
+      "population": 9286110373,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2043,
+      "population": 9338661313,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2044,
+      "population": 9389873693,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2045,
+      "population": 9439639664,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2046,
+      "population": 9487889603,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2047,
+      "population": 9534545979,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2048,
+      "population": 9579536037,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2049,
+      "population": 9622824030,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2050,
+      "population": 9664378585,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2051,
+      "population": 9704192294,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2052,
+      "population": 9742264517,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2053,
+      "population": 9778614615,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2054,
+      "population": 9813251657,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2055,
+      "population": 9846237566,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2056,
+      "population": 9877680389,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2057,
+      "population": 9907637192,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2058,
+      "population": 9936164376,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2059,
+      "population": 9963337084,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2060,
+      "population": 9989232293,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2061,
+      "population": 10013916203,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2062,
+      "population": 10037466594,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2063,
+      "population": 10059950036,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2064,
+      "population": 10081402737,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2065,
+      "population": 10101849558,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2066,
+      "population": 10121317108,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2067,
+      "population": 10139808356,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2068,
+      "population": 10157301940,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2069,
+      "population": 10173782133,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2070,
+      "population": 10189241950,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2071,
+      "population": 10203681571,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2072,
+      "population": 10217055171,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2073,
+      "population": 10229327828,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2074,
+      "population": 10240485058,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2075,
+      "population": 10250496436,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2076,
+      "population": 10259351438,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2077,
+      "population": 10267045018,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2078,
+      "population": 10273556322,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2079,
+      "population": 10278887467,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2080,
+      "population": 10283078027,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2081,
+      "population": 10286161733,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2082,
+      "population": 10288205059,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2083,
+      "population": 10289247324,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2084,
+      "population": 10289315239,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2085,
+      "population": 10288456610,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2086,
+      "population": 10286708355,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2087,
+      "population": 10284111371,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2088,
+      "population": 10280704579,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2089,
+      "population": 10276518274,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2090,
+      "population": 10271565066,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2091,
+      "population": 10265861714,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2092,
+      "population": 10259408378,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2093,
+      "population": 10252184759,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2094,
+      "population": 10244185834,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2095,
+      "population": 10235403600,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2096,
+      "population": 10225850873,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2097,
+      "population": 10215549308,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2098,
+      "population": 10204489860,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2099,
+      "population": 10192689070,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    },
+    {
+      "year": 2100,
+      "population": 10180160744,
+      "is_projection": true,
+      "source": "UN WPP 2024 Medium Variant"
+    }
+  ],
+  "gdp_per_capita_world": [
+    {
+      "year": 1820,
+      "gdp_per_capita_2011_usd": 1127.73
+    },
+    {
+      "year": 1850,
+      "gdp_per_capita_2011_usd": 1300.5
+    },
+    {
+      "year": 1870,
+      "gdp_per_capita_2011_usd": 1543.23
+    },
+    {
+      "year": 1900,
+      "gdp_per_capita_2011_usd": 2265.47
+    },
+    {
+      "year": 1920,
+      "gdp_per_capita_2011_usd": 2493.32
+    },
+    {
+      "year": 1940,
+      "gdp_per_capita_2011_usd": 3413.2
+    },
+    {
+      "year": 1950,
+      "gdp_per_capita_2011_usd": 3360.16
+    },
+    {
+      "year": 1960,
+      "gdp_per_capita_2011_usd": 4403.65
+    },
+    {
+      "year": 1970,
+      "gdp_per_capita_2011_usd": 5970.66
+    },
+    {
+      "year": 1980,
+      "gdp_per_capita_2011_usd": 7239.19
+    },
+    {
+      "year": 1990,
+      "gdp_per_capita_2011_usd": 8210.97
+    },
+    {
+      "year": 2000,
+      "gdp_per_capita_2011_usd": 9903.86
+    },
+    {
+      "year": 2010,
+      "gdp_per_capita_2011_usd": 13121.59
+    },
+    {
+      "year": 2015,
+      "gdp_per_capita_2011_usd": 14713.45
+    },
+    {
+      "year": 2016,
+      "gdp_per_capita_2011_usd": 15029.05
+    },
+    {
+      "year": 2017,
+      "gdp_per_capita_2011_usd": 15416.33
+    },
+    {
+      "year": 2018,
+      "gdp_per_capita_2011_usd": 15814.85
+    },
+    {
+      "year": 2019,
+      "gdp_per_capita_2011_usd": 16091.45
+    },
+    {
+      "year": 2020,
+      "gdp_per_capita_2011_usd": 15461.19
+    },
+    {
+      "year": 2021,
+      "gdp_per_capita_2011_usd": 16282.98
+    },
+    {
+      "year": 2022,
+      "gdp_per_capita_2011_usd": 16676.75
+    }
+  ],
+  "primary_energy_world": [
+    {
+      "year": 1800,
+      "total_primary_energy_twh": 5653,
+      "modern_energy_twh": 97,
+      "traditional_biomass_twh": 5556
+    },
+    {
+      "year": 1810,
+      "total_primary_energy_twh": 5961,
+      "modern_energy_twh": 128,
+      "traditional_biomass_twh": 5833
+    },
+    {
+      "year": 1820,
+      "total_primary_energy_twh": 6264,
+      "modern_energy_twh": 153,
+      "traditional_biomass_twh": 6111
+    },
+    {
+      "year": 1830,
+      "total_primary_energy_twh": 6653,
+      "modern_energy_twh": 264,
+      "traditional_biomass_twh": 6389
+    },
+    {
+      "year": 1840,
+      "total_primary_energy_twh": 7300,
+      "modern_energy_twh": 356,
+      "traditional_biomass_twh": 6944
+    },
+    {
+      "year": 1850,
+      "total_primary_energy_twh": 7791,
+      "modern_energy_twh": 569,
+      "traditional_biomass_twh": 7222
+    },
+    {
+      "year": 1860,
+      "total_primary_energy_twh": 8005,
+      "modern_energy_twh": 1061,
+      "traditional_biomass_twh": 6944
+    },
+    {
+      "year": 1870,
+      "total_primary_energy_twh": 8592,
+      "modern_energy_twh": 1648,
+      "traditional_biomass_twh": 6944
+    },
+    {
+      "year": 1880,
+      "total_primary_energy_twh": 9519,
+      "modern_energy_twh": 2575,
+      "traditional_biomass_twh": 6944
+    },
+    {
+      "year": 1890,
+      "total_primary_energy_twh": 10659,
+      "modern_energy_twh": 3992,
+      "traditional_biomass_twh": 6667
+    },
+    {
+      "year": 1900,
+      "total_primary_energy_twh": 12101,
+      "modern_energy_twh": 5990,
+      "traditional_biomass_twh": 6111
+    },
+    {
+      "year": 1910,
+      "total_primary_energy_twh": 15617,
+      "modern_energy_twh": 9228,
+      "traditional_biomass_twh": 6389
+    },
+    {
+      "year": 1920,
+      "total_primary_energy_twh": 17963,
+      "modern_energy_twh": 11019,
+      "traditional_biomass_twh": 6944
+    },
+    {
+      "year": 1930,
+      "total_primary_energy_twh": 19837,
+      "modern_energy_twh": 12615,
+      "traditional_biomass_twh": 7222
+    },
+    {
+      "year": 1940,
+      "total_primary_energy_twh": 22528,
+      "modern_energy_twh": 15306,
+      "traditional_biomass_twh": 7222
+    },
+    {
+      "year": 1950,
+      "total_primary_energy_twh": 27972,
+      "modern_energy_twh": 20472,
+      "traditional_biomass_twh": 7500
+    },
+    {
+      "year": 1960,
+      "total_primary_energy_twh": 40589,
+      "modern_energy_twh": 31700,
+      "traditional_biomass_twh": 8889
+    },
+    {
+      "year": 1965,
+      "total_primary_energy_twh": 50744.2,
+      "modern_energy_twh": 41582.2,
+      "traditional_biomass_twh": 9162
+    },
+    {
+      "year": 1966,
+      "total_primary_energy_twh": 53055.5,
+      "modern_energy_twh": 43837.5,
+      "traditional_biomass_twh": 9218
+    },
+    {
+      "year": 1967,
+      "total_primary_energy_twh": 54747,
+      "modern_energy_twh": 45473,
+      "traditional_biomass_twh": 9274
+    },
+    {
+      "year": 1968,
+      "total_primary_energy_twh": 57539.9,
+      "modern_energy_twh": 48208.9,
+      "traditional_biomass_twh": 9331
+    },
+    {
+      "year": 1969,
+      "total_primary_energy_twh": 60931.1,
+      "modern_energy_twh": 51544.1,
+      "traditional_biomass_twh": 9387
+    },
+    {
+      "year": 1970,
+      "total_primary_energy_twh": 64364.6,
+      "modern_energy_twh": 54920.6,
+      "traditional_biomass_twh": 9444
+    },
+    {
+      "year": 1971,
+      "total_primary_energy_twh": 66582.6,
+      "modern_energy_twh": 57083.6,
+      "traditional_biomass_twh": 9499
+    },
+    {
+      "year": 1972,
+      "total_primary_energy_twh": 69805.6,
+      "modern_energy_twh": 60252.6,
+      "traditional_biomass_twh": 9553
+    },
+    {
+      "year": 1973,
+      "total_primary_energy_twh": 73471.6,
+      "modern_energy_twh": 63863.6,
+      "traditional_biomass_twh": 9608
+    },
+    {
+      "year": 1974,
+      "total_primary_energy_twh": 73653.7,
+      "modern_energy_twh": 63990.7,
+      "traditional_biomass_twh": 9663
+    },
+    {
+      "year": 1975,
+      "total_primary_energy_twh": 74167.5,
+      "modern_energy_twh": 64449.5,
+      "traditional_biomass_twh": 9718
+    },
+    {
+      "year": 1976,
+      "total_primary_energy_twh": 77839.6,
+      "modern_energy_twh": 68065.6,
+      "traditional_biomass_twh": 9774
+    },
+    {
+      "year": 1977,
+      "total_primary_energy_twh": 80382.1,
+      "modern_energy_twh": 70552.1,
+      "traditional_biomass_twh": 9830
+    },
+    {
+      "year": 1978,
+      "total_primary_energy_twh": 83088.5,
+      "modern_energy_twh": 73202.5,
+      "traditional_biomass_twh": 9886
+    },
+    {
+      "year": 1979,
+      "total_primary_energy_twh": 85528.8,
+      "modern_energy_twh": 75585.8,
+      "traditional_biomass_twh": 9943
+    },
+    {
+      "year": 1980,
+      "total_primary_energy_twh": 84853.2,
+      "modern_energy_twh": 74853.2,
+      "traditional_biomass_twh": 10000
+    },
+    {
+      "year": 1981,
+      "total_primary_energy_twh": 84573.5,
+      "modern_energy_twh": 74467.5,
+      "traditional_biomass_twh": 10106
+    },
+    {
+      "year": 1982,
+      "total_primary_energy_twh": 84247.9,
+      "modern_energy_twh": 74034.9,
+      "traditional_biomass_twh": 10213
+    },
+    {
+      "year": 1983,
+      "total_primary_energy_twh": 85569.9,
+      "modern_energy_twh": 75248.9,
+      "traditional_biomass_twh": 10321
+    },
+    {
+      "year": 1984,
+      "total_primary_energy_twh": 89146.2,
+      "modern_energy_twh": 78716.2,
+      "traditional_biomass_twh": 10430
+    },
+    {
+      "year": 1985,
+      "total_primary_energy_twh": 91438.1,
+      "modern_energy_twh": 80897.1,
+      "traditional_biomass_twh": 10541
+    },
+    {
+      "year": 1986,
+      "total_primary_energy_twh": 93409,
+      "modern_energy_twh": 82756,
+      "traditional_biomass_twh": 10653
+    },
+    {
+      "year": 1987,
+      "total_primary_energy_twh": 96624.5,
+      "modern_energy_twh": 85859.5,
+      "traditional_biomass_twh": 10765
+    },
+    {
+      "year": 1988,
+      "total_primary_energy_twh": 99980.1,
+      "modern_energy_twh": 89101.1,
+      "traditional_biomass_twh": 10879
+    },
+    {
+      "year": 1989,
+      "total_primary_energy_twh": 101977.4,
+      "modern_energy_twh": 90982.4,
+      "traditional_biomass_twh": 10995
+    },
+    {
+      "year": 1990,
+      "total_primary_energy_twh": 103124.3,
+      "modern_energy_twh": 92013.3,
+      "traditional_biomass_twh": 11111
+    },
+    {
+      "year": 1991,
+      "total_primary_energy_twh": 103937.4,
+      "modern_energy_twh": 92694.4,
+      "traditional_biomass_twh": 11243
+    },
+    {
+      "year": 1992,
+      "total_primary_energy_twh": 104667.9,
+      "modern_energy_twh": 93291.9,
+      "traditional_biomass_twh": 11376
+    },
+    {
+      "year": 1993,
+      "total_primary_energy_twh": 105346.2,
+      "modern_energy_twh": 93835.2,
+      "traditional_biomass_twh": 11511
+    },
+    {
+      "year": 1994,
+      "total_primary_energy_twh": 106736,
+      "modern_energy_twh": 95089,
+      "traditional_biomass_twh": 11647
+    },
+    {
+      "year": 1995,
+      "total_primary_energy_twh": 108759.4,
+      "modern_energy_twh": 96974.4,
+      "traditional_biomass_twh": 11785
+    },
+    {
+      "year": 1996,
+      "total_primary_energy_twh": 111782.1,
+      "modern_energy_twh": 99857.1,
+      "traditional_biomass_twh": 11925
+    },
+    {
+      "year": 1997,
+      "total_primary_energy_twh": 112864.2,
+      "modern_energy_twh": 100798.2,
+      "traditional_biomass_twh": 12066
+    },
+    {
+      "year": 1998,
+      "total_primary_energy_twh": 113595,
+      "modern_energy_twh": 101386,
+      "traditional_biomass_twh": 12209
+    },
+    {
+      "year": 1999,
+      "total_primary_energy_twh": 115590.3,
+      "modern_energy_twh": 103176.3,
+      "traditional_biomass_twh": 12414
+    },
+    {
+      "year": 2000,
+      "total_primary_energy_twh": 118481.4,
+      "modern_energy_twh": 105981.4,
+      "traditional_biomass_twh": 12500
+    },
+    {
+      "year": 2001,
+      "total_primary_energy_twh": 119806.3,
+      "modern_energy_twh": 107306.3,
+      "traditional_biomass_twh": 12500
+    },
+    {
+      "year": 2002,
+      "total_primary_energy_twh": 122202.8,
+      "modern_energy_twh": 109732.8,
+      "traditional_biomass_twh": 12470
+    },
+    {
+      "year": 2003,
+      "total_primary_energy_twh": 126066.1,
+      "modern_energy_twh": 113737.1,
+      "traditional_biomass_twh": 12329
+    },
+    {
+      "year": 2004,
+      "total_primary_energy_twh": 131546.8,
+      "modern_energy_twh": 119386.8,
+      "traditional_biomass_twh": 12160
+    },
+    {
+      "year": 2005,
+      "total_primary_energy_twh": 135438,
+      "modern_energy_twh": 123362,
+      "traditional_biomass_twh": 12076
+    },
+    {
+      "year": 2006,
+      "total_primary_energy_twh": 138967.5,
+      "modern_energy_twh": 126974.5,
+      "traditional_biomass_twh": 11993
+    },
+    {
+      "year": 2007,
+      "total_primary_energy_twh": 142859.9,
+      "modern_energy_twh": 130948.9,
+      "traditional_biomass_twh": 11911
+    },
+    {
+      "year": 2008,
+      "total_primary_energy_twh": 143998.7,
+      "modern_energy_twh": 132169.7,
+      "traditional_biomass_twh": 11829
+    },
+    {
+      "year": 2009,
+      "total_primary_energy_twh": 141670.8,
+      "modern_energy_twh": 129923.8,
+      "traditional_biomass_twh": 11747
+    },
+    {
+      "year": 2010,
+      "total_primary_energy_twh": 147912.2,
+      "modern_energy_twh": 136245.2,
+      "traditional_biomass_twh": 11667
+    },
+    {
+      "year": 2011,
+      "total_primary_energy_twh": 150856.9,
+      "modern_energy_twh": 139303.9,
+      "traditional_biomass_twh": 11553
+    },
+    {
+      "year": 2012,
+      "total_primary_energy_twh": 152426.7,
+      "modern_energy_twh": 140985.7,
+      "traditional_biomass_twh": 11441
+    },
+    {
+      "year": 2013,
+      "total_primary_energy_twh": 154446.4,
+      "modern_energy_twh": 143116.4,
+      "traditional_biomass_twh": 11330
+    },
+    {
+      "year": 2014,
+      "total_primary_energy_twh": 155628.3,
+      "modern_energy_twh": 144408.3,
+      "traditional_biomass_twh": 11220
+    },
+    {
+      "year": 2015,
+      "total_primary_energy_twh": 156610.6,
+      "modern_energy_twh": 145499.6,
+      "traditional_biomass_twh": 11111
+    },
+    {
+      "year": 2016,
+      "total_primary_energy_twh": 158004.4,
+      "modern_energy_twh": 146893.4,
+      "traditional_biomass_twh": 11111
+    },
+    {
+      "year": 2017,
+      "total_primary_energy_twh": 160838.3,
+      "modern_energy_twh": 149727.3,
+      "traditional_biomass_twh": 11111
+    },
+    {
+      "year": 2018,
+      "total_primary_energy_twh": 164729.1,
+      "modern_energy_twh": 153618.1,
+      "traditional_biomass_twh": 11111
+    },
+    {
+      "year": 2019,
+      "total_primary_energy_twh": 165835.6,
+      "modern_energy_twh": 154724.6,
+      "traditional_biomass_twh": 11111
+    },
+    {
+      "year": 2020,
+      "total_primary_energy_twh": 159193.6,
+      "modern_energy_twh": 148082.6,
+      "traditional_biomass_twh": 11111
+    },
+    {
+      "year": 2021,
+      "total_primary_energy_twh": 166787.2,
+      "modern_energy_twh": 155676.2,
+      "traditional_biomass_twh": 11111
+    },
+    {
+      "year": 2022,
+      "total_primary_energy_twh": 169176.2,
+      "modern_energy_twh": 158065.2,
+      "traditional_biomass_twh": 11111
+    },
+    {
+      "year": 2023,
+      "total_primary_energy_twh": 172104.5,
+      "modern_energy_twh": 160993.5,
+      "traditional_biomass_twh": 11111
+    },
+    {
+      "year": 2024,
+      "total_primary_energy_twh": 175604.6,
+      "modern_energy_twh": 164493.6,
+      "traditional_biomass_twh": 11111
+    },
+    {
+      "year": 2025,
+      "total_primary_energy_twh": 177864.6,
+      "modern_energy_twh": 166753.6,
+      "traditional_biomass_twh": 11111
+    }
+  ]
+}

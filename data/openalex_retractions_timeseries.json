@@ -6,10 +6,10 @@
     "https://api.openalex.org/works?filter=is_retracted:true&group_by=publication_year",
     "https://api.openalex.org/works?group_by=publication_year"
   ],
-  "retrieval_timestamp_utc": "2026-12-17T08:16:29.147Z",
+  "retrieval_timestamp_utc": "2026-12-17T09:06:33.776Z",
   "licence_or_terms": "CC0 1.0 Universal Public Domain Dedication",
   "units": "Indexed scholarly works per publication year",
-  "total_retracted_all_years": 91872,
+  "total_retracted_all_years": 91939,
   "known_limitations": [
     "Grouped by publication_year rather than retraction_year: recent years (2024–2026) appear artificially low due to epistemic detection lag.",
     "OpenAlex indexing coverage expands slightly over time; normalized per 10,000 indexed works partially adjusts for corpus growth."
@@ -17,191 +17,191 @@
   "annual": [
     {
       "year": 2000,
-      "total_works": 3462275,
+      "total_works": 3463287,
       "retracted_works": 199,
       "retracted_per_10k_works": 0.575,
       "note": null
     },
     {
       "year": 2001,
-      "total_works": 3650238,
+      "total_works": 3651407,
       "retracted_works": 288,
       "retracted_per_10k_works": 0.789,
       "note": null
     },
     {
       "year": 2002,
-      "total_works": 4245007,
+      "total_works": 4246201,
       "retracted_works": 346,
       "retracted_per_10k_works": 0.815,
       "note": null
     },
     {
       "year": 2003,
-      "total_works": 4482438,
+      "total_works": 4483601,
       "retracted_works": 413,
       "retracted_per_10k_works": 0.921,
       "note": null
     },
     {
       "year": 2004,
-      "total_works": 4816279,
+      "total_works": 4817681,
       "retracted_works": 542,
       "retracted_per_10k_works": 1.125,
       "note": null
     },
     {
       "year": 2005,
-      "total_works": 5222337,
+      "total_works": 5223573,
       "retracted_works": 610,
       "retracted_per_10k_works": 1.168,
       "note": null
     },
     {
       "year": 2006,
-      "total_works": 5675428,
+      "total_works": 5676604,
       "retracted_works": 747,
       "retracted_per_10k_works": 1.316,
       "note": null
     },
     {
       "year": 2007,
-      "total_works": 6120564,
+      "total_works": 6122268,
       "retracted_works": 1046,
       "retracted_per_10k_works": 1.709,
       "note": null
     },
     {
       "year": 2008,
-      "total_works": 6481885,
+      "total_works": 6483449,
       "retracted_works": 968,
       "retracted_per_10k_works": 1.493,
       "note": null
     },
     {
       "year": 2009,
-      "total_works": 6960382,
+      "total_works": 6962206,
       "retracted_works": 1802,
-      "retracted_per_10k_works": 2.589,
+      "retracted_per_10k_works": 2.588,
       "note": null
     },
     {
       "year": 2010,
-      "total_works": 7495488,
+      "total_works": 7497756,
       "retracted_works": 3461,
-      "retracted_per_10k_works": 4.617,
+      "retracted_per_10k_works": 4.616,
       "note": null
     },
     {
       "year": 2011,
-      "total_works": 8019530,
+      "total_works": 8022125,
       "retracted_works": 5368,
-      "retracted_per_10k_works": 6.694,
+      "retracted_per_10k_works": 6.691,
       "note": null
     },
     {
       "year": 2012,
-      "total_works": 8320686,
+      "total_works": 8323301,
       "retracted_works": 1682,
       "retracted_per_10k_works": 2.021,
       "note": null
     },
     {
       "year": 2013,
-      "total_works": 8712312,
+      "total_works": 8715618,
       "retracted_works": 1978,
-      "retracted_per_10k_works": 2.27,
+      "retracted_per_10k_works": 2.269,
       "note": null
     },
     {
       "year": 2014,
-      "total_works": 9208562,
+      "total_works": 9211234,
       "retracted_works": 2281,
-      "retracted_per_10k_works": 2.477,
+      "retracted_per_10k_works": 2.476,
       "note": null
     },
     {
       "year": 2015,
-      "total_works": 9400389,
-      "retracted_works": 2300,
+      "total_works": 9402693,
+      "retracted_works": 2301,
       "retracted_per_10k_works": 2.447,
       "note": null
     },
     {
       "year": 2016,
-      "total_works": 9750742,
-      "retracted_works": 2450,
-      "retracted_per_10k_works": 2.513,
+      "total_works": 9750862,
+      "retracted_works": 2451,
+      "retracted_per_10k_works": 2.514,
       "note": null
     },
     {
       "year": 2017,
-      "total_works": 9664341,
+      "total_works": 9666271,
       "retracted_works": 3064,
       "retracted_per_10k_works": 3.17,
       "note": null
     },
     {
       "year": 2018,
-      "total_works": 9710288,
-      "retracted_works": 4288,
+      "total_works": 9712193,
+      "retracted_works": 4289,
       "retracted_per_10k_works": 4.416,
       "note": null
     },
     {
       "year": 2019,
-      "total_works": 10183076,
+      "total_works": 10184545,
       "retracted_works": 4744,
-      "retracted_per_10k_works": 4.659,
+      "retracted_per_10k_works": 4.658,
       "note": null
     },
     {
       "year": 2020,
-      "total_works": 10706773,
-      "retracted_works": 7030,
-      "retracted_per_10k_works": 6.566,
+      "total_works": 10704096,
+      "retracted_works": 7035,
+      "retracted_per_10k_works": 6.572,
       "note": null
     },
     {
       "year": 2021,
-      "total_works": 10198523,
-      "retracted_works": 10638,
-      "retracted_per_10k_works": 10.431,
+      "total_works": 10200080,
+      "retracted_works": 10653,
+      "retracted_per_10k_works": 10.444,
       "note": "Peak Hindawi / Wiley special-issue paper-mill retraction wave."
     },
     {
       "year": 2022,
-      "total_works": 9996974,
-      "retracted_works": 14811,
-      "retracted_per_10k_works": 14.815,
+      "total_works": 9997133,
+      "retracted_works": 14821,
+      "retracted_per_10k_works": 14.825,
       "note": "Peak Hindawi / Wiley special-issue paper-mill retraction wave."
     },
     {
       "year": 2023,
-      "total_works": 10584377,
-      "retracted_works": 7149,
-      "retracted_per_10k_works": 6.754,
+      "total_works": 10557505,
+      "retracted_works": 7155,
+      "retracted_per_10k_works": 6.777,
       "note": null
     },
     {
       "year": 2024,
-      "total_works": 10984791,
-      "retracted_works": 7230,
-      "retracted_per_10k_works": 6.582,
+      "total_works": 10981917,
+      "retracted_works": 7235,
+      "retracted_per_10k_works": 6.588,
       "note": "Right-censored: post-publication retraction detection typically lags 1–3+ years."
     },
     {
       "year": 2025,
-      "total_works": 14621111,
-      "retracted_works": 3729,
-      "retracted_per_10k_works": 2.55,
+      "total_works": 14624268,
+      "retracted_works": 3741,
+      "retracted_per_10k_works": 2.558,
       "note": "Right-censored: post-publication retraction detection typically lags 1–3+ years."
     },
     {
       "year": 2026,
-      "total_works": 20856652,
-      "retracted_works": 1226,
-      "retracted_per_10k_works": 0.588,
+      "total_works": 20938618,
+      "retracted_works": 1237,
+      "retracted_per_10k_works": 0.591,
       "note": "Right-censored: post-publication retraction detection typically lags 1–3+ years."
     }
   ]

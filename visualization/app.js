@@ -155,7 +155,7 @@ const sources = [
     kindLabel: "Verification queue pilot",
     status: "checked",
     statusLabel: "Full census audited",
-    summary: "2026 arrivals surged +146.9% to 108,094 non-rejected CVEs; verified output rebounded +63.2% to 42,553, yet 51.78% (55,970) remained unanalyzed/deferred—while CISA KEV triage kept KEV backlog at 1.44% (OR = 54.5×).",
+    summary: "2026 arrivals surged +146.9% to 108,094 non-rejected CVEs; verified output rebounded +63.2% to 42,553, yet 60.63% (65,541 incl. Received, Awaiting & Deferred) stayed unanalyzed—while CISA KEV triage kept KEV unanalyzed at 1.92% (OR = 46.0×).",
     limit: "Dual-track prioritization invalidates uniform-collapse assumptions (FT-02/03); status is a Dec 2026 cross-section.",
     href: "../models/EMPIRICAL_PILOT_RESULTS.md"
   },
@@ -175,7 +175,7 @@ const sources = [
     kindLabel: "Epistemic correction record",
     status: "checked",
     statusLabel: "Bias audit complete",
-    summary: "Indexed 91,872 retracted works (CC0), peaking at 14.82 per 10k works in 2022 (Hindawi collapse); raw declines in 2024–2026 reflect 1–4 yr detection lag and +89.9% denominator jump.",
+    summary: "Indexed 91,939 retracted works (CC0), peaking at 14.83 per 10k works in 2022 (Hindawi collapse); raw declines in 2024–2026 reflect 1–4 yr detection lag and +90.7% denominator jump.",
     limit: "Demonstrates right-censoring detection bias by publication_year (FT-05); never infer instant quality recovery.",
     href: "../data/openalex_retractions_timeseries.json"
   },
@@ -228,6 +228,26 @@ const sources = [
     summary: "Halving settlement time-to-impact left CNS fails at 1.90% (below 2.01% T+2 norm) as pre-trade affirmation hit 94.55%.",
     limit: "Falsifies naive deadline-compression claims: automated pre-verification neutralized the 50% shorter window (FT-06).",
     href: "../models/FAILED_TESTS_LEDGER.md"
+  },
+  {
+    title: "Panov (2005), Snooks (1996) & Korotayev (2018) · Biosphere & Historical Transitions",
+    kind: "study",
+    kindLabel: "Macrohistory & Big History scaling",
+    status: "checked",
+    statusLabel: "20-transition scaling fitted",
+    summary: "Tracks 20 major planetary transitions from Origin of Life (~4.0 Ga) through Paleolithic, Neolithic, Print, Industrial and Information ages; geometric compression fits ln(dt) at R² = 0.9957 (α ≈ 2.679), clustering a transition zone near 2027–2033.",
+    limit: "Mathematical vertical asymptote cannot cross zero verification latency (Hopfield/TUR bound); predicts a phase transition rather than literal end of history.",
+    href: "../research/CROSS_DOMAIN_FRONTIERS.md"
+  },
+  {
+    title: "OWID / HYDE 3.3 / UN WPP 2024 & Energy Institute · Earth Continuum (-10000–2100)",
+    kind: "dataset",
+    kindLabel: "Planetary demographic & energy series",
+    status: "checked",
+    statusLabel: "Ingested (338 world rows)",
+    summary: "Global population from 4.5M (10,000 BCE) to 8.09B (2023) and UN WPP 2024 projections crossing 2033 (8.76B) toward a 2084 peak (10.29B), paired with +31.5× global primary energy (1800–2025) and +14.8× Maddison GDP/cap.",
+    limit: "Pre-1950 totals are historical reconstructions; 2024–2100 values are explicitly flagged UN medium-variant projections.",
+    href: "../data/planetary_earth_history.json"
   }
 ];
 
@@ -327,8 +347,8 @@ const challenges = [
     typeLabel: "Empirical census · FT-02 & FT-03",
     outcome: "pilot",
     outcomeLabel: "Dual-track triage",
-    title: "NIST NVD + CISA KEV census (2019–2026): OR = 54.5×",
-    finding: "2026 verified output actually rebounded +63.2% (42,553 analyzed), disproving capacity freeze (FT-03)—yet arrivals jumped +146.9% (108,094), leaving 51.78% backlog overall while keeping CISA KEV unanalyzed at 1.44% vs 45.68% non-KEV.",
+    title: "NIST NVD + CISA KEV census (2019–2026): OR = 46.0×",
+    finding: "2026 verified output actually rebounded +63.2% (42,553 analyzed), disproving capacity freeze (FT-03)—yet arrivals jumped +146.9% (108,094), leaving 60.63% unanalyzed overall (incl. Received) while keeping CISA KEV unanalyzed at 1.92% vs 48.42% non-KEV.",
     implication: "Overload does not cause uniform failure (FT-02); institutions split into an express lane for known-exploited risk and shed the tail."
   },
   {
@@ -346,7 +366,7 @@ const challenges = [
     outcome: "disproved",
     outcomeLabel: "Detection lag",
     title: "OpenAlex retractions (2012–2026) & AI model collapse trap",
-    finding: "Retractions peaked at 14.82/10k in 2022 (14,811 papers); raw 2025–2026 drops (2.55 -> 0.59/10k) come from 1–4 yr retraction detection lag and an +89.9% indexed works jump (10.98M -> 20.86M).",
+    finding: "Retractions peaked at 14.83/10k in 2022 (14,821 papers); raw 2025–2026 drops (2.56 -> 0.59/10k) come from 1–4 yr retraction detection lag and a +90.7% indexed works jump (10.98M -> 20.94M).",
     implication: "Epistemic lag hides quality erosion in real-time metrics, enabling unverified outputs to enter training loops (Shumailov et al. 2024)."
   },
   {
@@ -366,6 +386,15 @@ const challenges = [
     title: "DTCC U.S. T+1 settlement transition (May 2024)",
     finding: "Cutting settlement windows by 50% (T+2 to T+1) kept CNS fail rates at 1.90% (below 2.01% T+2 baseline) and cut clearing funds 29% (-$3.7B) because pre-trade affirmation hit 94.55%.",
     implication: "Proves window compression does not cause strain when automated verification scales ahead of the deadline."
+  },
+  {
+    type: "pilot",
+    typeLabel: "Planetary continuum · FT-07",
+    outcome: "disproved",
+    outcomeLabel: "Continues past 2033",
+    title: "Does history hit a 2033 wall? (Von Foerster / Panov vs. UN WPP + TUR)",
+    finding: "Von Foerster (1960) extrapolated infinite population near 2026.87 (predicting 46.88B by 2023), and Panov's 20 transitions compress toward ~2027–2033 (R² = 0.9957). Yet real growth peaked in 1964 (+2.25%/yr), slowed to +0.88% (8.09B) in 2023, and crosses 2033 smoothly at 8.76B (+0.73%/yr).",
+    implication: "History continues past 2033: thermodynamic latency (τ_N > 0) turns the hyperbolic curve into a 2026–2035 regime bifurcation across Pre-Verification, Dual-Track Triage, or Simplification Reset."
   }
 ];
 
@@ -527,10 +556,10 @@ renderChallenges();
 const presets = {
   all: {
     badge: "Multi-epoch & cross-domain overlay",
-    lens: "Timeline root 1 · 12 divergent domains & eras side by side",
-    basis: "Drag sphere to rotate · click any orbital node to inspect",
-    title: "All Epochs & Cross-Domain Frontiers Together",
-    description: "Unifies verified empirical pilots (NIST NVD + KEV, arXiv Surge, OpenAlex/Model Collapse, DTCC T+1), physics & biology (Hopfield/TCR Proofreading), LEO autonomous space traffic, and historical candidates along Timeline Root 1—keeping divergent effects visibly distinct.",
+    lens: "Timeline root 1 · 14 domains from 4.0 Ga Earth origins past 2033",
+    basis: "History Origin (Root 1 · 4.0 Ga -> 2050) · drag 3D stage to rotate · click any node or bar",
+    title: "All Earth Epochs, Operational Pilots & Post-2033 Trajectory",
+    description: "Unifies all periods on Earth (4.0 Ga Origin of Life -> Paleolithic/Neolithic -> Print -> Industrial -> Digital) with modern verification censuses (NIST NVD + KEV, arXiv, OpenAlex, DTCC T+1), physics/bio bounds, and 2026–2050 trajectories crossing 2033 along Timeline Root 1.",
     lambda: 1.75,
     mu: 1.25,
     burst: 2.2,
@@ -538,12 +567,38 @@ const presets = {
     buffers: 0.45,
     window: 1.00
   },
+  earth: {
+    badge: "Planetary continuum · 4.0 Ga to 2026 CE",
+    lens: "Timeline root 1 · Biosphere, human & energy/GDP scaling (Pilot 5)",
+    basis: "Panov (2005) 20 transitions + OWID/HYDE/Maddison/Energy Institute",
+    title: "4.0 Ga–2026 · Earth Evolutionary & Historical Continuum",
+    description: "Feeds all 20 planetary phase transitions (4.0 Ga Origin of Life -> Cambrian -> Mammals -> Hominoids -> Neolithic -> Print -> Industrial -> 1991 Global Network) alongside 31.5× energy growth and 14.8× GDP/cap expansion. Compression fits ln(dt) at R² = 0.9957 (α = 2.679), approaching the 2027–2033 transition zone.",
+    lambda: 2.10,
+    mu: 1.45,
+    burst: 2.5,
+    modularity: 0.62,
+    buffers: 0.55,
+    window: 0.95
+  },
+  post2033: {
+    badge: "Singularity test (FT-07) · Continues past 2033",
+    lens: "Timeline root 1 · 2026–2050 bifurcation vs. hyperbolic asymptote",
+    basis: "UN WPP 2024 (1950–2100) + Von Foerster (1960) + Pilots 1–4",
+    title: "2026–2050 · Does History Continue Past 2033?",
+    description: "Directly tests 2027–2033 hyperbolic wall models against real data. Population growth peaked in 1964 (+2.25%/yr), already breaking off Von Foerster's 2026.87 blowup (which missed 2023 by 5.8×), and crosses 2033 at 8.76B (+0.73%/yr). History continues via Pre-Verification, Dual-Track Triage, or Simplification Reset.",
+    lambda: 2.30,
+    mu: 1.65,
+    burst: 2.6,
+    modularity: 0.68,
+    buffers: 0.58,
+    window: 0.72
+  },
   nvd: {
     badge: "Observed public census · Dual-track triage",
-    lens: "Timeline root 1 · Cyber triage lens (OR = 54.5×)",
+    lens: "Timeline root 1 · Cyber triage lens (OR = 46.0×)",
     basis: "NIST NVD 2.0 (2019–2026 feeds) & CISA KEV v2026.12.16",
     title: "2019–2026 · NIST NVD Backlog & CISA KEV Express Lane",
-    description: "2026 arrivals jumped +146.9% (108,094 non-rejected CVEs). Even as NIST's verified output rebounded +63.2% to 42,553, backlog hit 51.78% (64.34% peak in Nov 2026)—yet CISA KEVs stayed 98.56% analyzed via risk-based prioritization.",
+    description: "2026 arrivals jumped +146.9% (108,094 non-rejected CVEs). Even as NIST's verified output rebounded +63.2% to 42,553, unanalyzed share hit 60.63% (65,541 incl. Received; 80.62% peak in Nov 2026)—yet CISA KEVs stayed 98.08% analyzed via risk-based prioritization.",
     lambda: 2.75,
     mu: 1.35,
     burst: 3.4,
@@ -567,9 +622,9 @@ const presets = {
   openalex: {
     badge: "Observed census + Nature 2024 · Lag & collapse risk",
     lens: "Timeline root 1 · Epistemic detection lag & synthetic feedback",
-    basis: "OpenAlex Census (91,872 retractions) + Shumailov et al. (2024)",
+    basis: "OpenAlex Census (91,939 retractions) + Shumailov et al. (2024)",
     title: "2012–2026 · Retraction Wave & Recursive Model Collapse",
-    description: "Retractions spiked to 14.82/10k works in 2022 (Hindawi paper mills). Apparent 2025–2026 drops (0.59/10k) reflect 1–4 yr detection lag and an +89.9% denominator jump—creating unvetted loops vulnerable to Shumailov et al. tail collapse.",
+    description: "Retractions spiked to 14.83/10k works in 2022 (Hindawi paper mills). Apparent 2025–2026 drops (0.59/10k) reflect 1–4 yr detection lag and a +90.7% denominator jump—creating unvetted loops vulnerable to Shumailov et al. tail collapse.",
     lambda: 2.35,
     mu: 1.10,
     burst: 3.8,
@@ -697,13 +752,15 @@ const presets = {
 };
 
 const overlayNodes = [
-  { key: "print", arm: "outward", pos: 0.22, short: "1450–1648 Print", color: "#3b5f73", dashed: false },
-  { key: "industrial", arm: "outward", pos: 0.40, short: "1840–1945 Ind.", color: "#4b5d6c", dashed: false },
-  { key: "digital", arm: "outward", pos: 0.58, short: "1970–2026 Digital", color: "#153b4a", dashed: false },
-  { key: "openalex", arm: "outward", pos: 0.68, short: "Retractions/AI", color: "#8c572a", dashed: false },
-  { key: "arxiv", arm: "outward", pos: 0.78, short: "arXiv 42k/mo", color: "#8f4a45", dashed: false },
-  { key: "nvd", arm: "outward", pos: 0.88, short: "NVD 108k/yr", color: "#994e48", dashed: false },
-  { key: "scenario", arm: "outward", pos: 0.98, short: "2026–35 Scenario", color: "#a76b1b", dashed: true },
+  { key: "earth", arm: "outward", pos: 0.11, short: "4.0 Ga Earth", color: "#2c5f4e", dashed: false },
+  { key: "print", arm: "outward", pos: 0.24, short: "1450–1648 Print", color: "#3b5f73", dashed: false },
+  { key: "industrial", arm: "outward", pos: 0.38, short: "1840–1945 Ind.", color: "#4b5d6c", dashed: false },
+  { key: "digital", arm: "outward", pos: 0.52, short: "1970–2026 Digital", color: "#153b4a", dashed: false },
+  { key: "openalex", arm: "outward", pos: 0.63, short: "Retractions/AI", color: "#8c572a", dashed: false },
+  { key: "arxiv", arm: "outward", pos: 0.73, short: "arXiv 42k/mo", color: "#8f4a45", dashed: false },
+  { key: "nvd", arm: "outward", pos: 0.82, short: "NVD 108k/yr", color: "#994e48", dashed: false },
+  { key: "scenario", arm: "outward", pos: 0.91, short: "2026–35 Zone", color: "#a76b1b", dashed: true },
+  { key: "post2033", arm: "outward", pos: 0.99, short: "2033->2050+", color: "#16776f", dashed: true },
   { key: "queued", arm: "inward", pos: 0.22, short: "Grid Queues", color: "#a76b1b", dashed: false },
   { key: "orbital", arm: "inward", pos: 0.44, short: "LEO Space", color: "#28656e", dashed: false },
   { key: "tokugawa", arm: "inward", pos: 0.64, short: "Tokugawa", color: "#2b6e7d", dashed: false },
@@ -713,7 +770,7 @@ const overlayNodes = [
 
 const spiralCanvas = document.querySelector("#spiral-canvas");
 const trajectoryCanvas = document.querySelector("#trajectory-canvas");
-const epochTabs = Array.from(document.querySelectorAll(".epoch-tab"));
+const epochTabs = Array.from(document.querySelectorAll("#spiral-live .epoch-tab"));
 const stageViewBtns = Array.from(document.querySelectorAll("[data-stage-view]"));
 const simPlayBtn = document.querySelector("#sim-play-btn");
 const simStepBtn = document.querySelector("#sim-step-btn");
@@ -754,7 +811,7 @@ const outErrorEl = document.querySelector("#out-error");
 const outRegimeEl = document.querySelector("#output-regime");
 const outDiagEl = document.querySelector("#output-diagnostic");
 
-const EMPIRICAL_CAPABLE_PRESETS = new Set(["nvd", "arxiv", "openalex", "proofreading"]);
+const EMPIRICAL_CAPABLE_PRESETS = new Set(["earth", "post2033", "nvd", "arxiv", "openalex", "proofreading"]);
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const simState = {
   presetKey: "all",
@@ -1127,10 +1184,54 @@ function buildHistogramBins(state) {
         }))
       };
     }
+    if (state.presetKey === "earth" && snap.planetary?.panovTransitions) {
+      const rows = snap.planetary.panovTransitions;
+      const maxLog = Math.log10(4.0e9 + 33);
+      return {
+        title: "Earth 20 planetary phase transitions (4.0 Ga -> 1991 CE, Panov scaling)",
+        bins: rows.map((r, idx) => {
+          const paceNorm = Math.min(1, Math.max(0.12, 1 - Math.log10(r.yearsAgo + 33) / maxLog));
+          const containment = r.domain === "Biosphere" || r.domain === "Evolution" ? 0.72 : r.domain === "Modern" ? 0.52 : 0.62;
+          return {
+            label: `${r.calendarLabel} · ${r.label}`,
+            short: idx === 0 || idx === 2 || idx === 4 || idx === 12 || idx === 16 || idx >= 17 ? r.calendarLabel.replace("~", "") : "",
+            outNorm: paceNorm,
+            inNorm: containment,
+            shedNorm: idx >= 17 ? 0.24 : 0,
+            alert: idx >= 17,
+            detail: `#${r.index} (${r.calendarLabel}): ${r.label} [${r.domain}]`
+          };
+        })
+      };
+    }
+
+    if (state.presetKey === "post2033" && snap.planetary?.trajectory1950_2060) {
+      const rows = snap.planetary.trajectory1950_2060;
+      const maxPop = Math.max(...rows.map((r) => r.popB), 10);
+      return {
+        title: "World population & growth deceleration across 2033 (UN WPP 2024 vs 1964 peak)",
+        bins: rows.map((r, idx) => {
+          const growth = r.growthPct ?? 1.0;
+          // Higher stabilization headroom as demographic growth slows away from hyperbolic blowup
+          const stabHeadroom = Math.min(1, Math.max(0.18, 1 - growth / 2.6));
+          const isBoundary = r.year === 2033 || r.year === 2026 || r.year === 1964;
+          return {
+            label: String(r.year),
+            short: r.year === 1950 || r.year === 1964 || r.year === 2000 || r.year === 2026 || r.year === 2033 || r.year === 2050 || r.year === 2060 ? String(r.year) : "",
+            outNorm: r.popB / maxPop,
+            inNorm: stabHeadroom,
+            shedNorm: r.year >= 2026 && r.year <= 2035 ? 0.22 : 0,
+            alert: isBoundary,
+            detail: `${r.year}${r.isProj ? " (UN proj)" : ""}: ${r.popB.toFixed(2)}B (${growth >= 0 ? "+" : ""}${growth}%/yr)${r.year === 2033 ? " · crosses 2033 smoothly" : ""}`
+          };
+        })
+      };
+    }
   }
 
   if (state.presetKey === "all") {
     const orderedKeys = [
+      "earth",
       "print",
       "industrial",
       "tokugawa",
@@ -1142,10 +1243,11 @@ function buildHistogramBins(state) {
       "proofreading",
       "orbital",
       "t1",
-      "scenario"
+      "scenario",
+      "post2033"
     ];
     return {
-      title: "Root 1 cross-domain comparison: workload (λ) vs. verification (μ)",
+      title: "Root 1 Earth continuum & cross-domain overlay (4.0 Ga -> 2050)",
       bins: orderedKeys.map((key) => {
         const p = presets[key];
         const node = overlayNodes.find((n) => n.key === key);
@@ -1158,7 +1260,7 @@ function buildHistogramBins(state) {
           outNorm: Math.min(1, p.lambda / 3.0),
           inNorm: Math.min(1, effMu / 2.6),
           shedNorm: Math.min(0.65, overload / 2.8),
-          alert: key === "scenario" || overload > 0.65,
+          alert: key === "scenario" || key === "post2033" || overload > 0.65,
           detail: `${node ? node.short : key}: λ=${p.lambda.toFixed(2)}× vs. verified μ=${p.mu.toFixed(2)}× (modularity ${p.modularity.toFixed(2)})`
         };
       })
@@ -1227,96 +1329,116 @@ function drawIntersectionMarkers(ctx, cx, cy, scale, crossings, stressColor) {
   });
 }
 
-function drawTelemetryProbeHud(ctx, title, activeBin, totalBins, hint) {
-  const boxW = Math.min(430, ctx.canvas.clientWidth - 28 || 410);
+function fitCanvasLine(ctx, text, maxW) {
+  if (ctx.measureText(text).width <= maxW) return text;
+  let s = text;
+  while (s.length > 8 && ctx.measureText(`${s}…`).width > maxW) {
+    s = s.slice(0, -1);
+  }
+  return `${s}…`;
+}
+
+function drawTelemetryProbeHud(ctx, title, activeBin, totalBins, hint, canvasW) {
+  const w = canvasW || 760;
+  const boxW = Math.min(480, Math.max(240, w - 28));
   const boxX = 14;
-  const boxY = 12;
-  const boxH = 44;
+  const boxY = 10;
+  const boxH = 42;
 
   ctx.save();
-  ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+  ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
   ctx.strokeStyle = "#d5e2de";
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.roundRect(boxX, boxY, boxW, boxH, 7);
+  if (typeof ctx.roundRect === "function") {
+    ctx.roundRect(boxX, boxY, boxW, boxH, 7);
+  } else {
+    ctx.rect(boxX, boxY, boxW, boxH);
+  }
   ctx.fill();
   ctx.stroke();
 
+  const maxTextW = boxW - 20;
   ctx.fillStyle = "#60737d";
   ctx.font = "700 9.5px ui-sans-serif, system-ui, sans-serif";
-  ctx.fillText(`${title.toUpperCase()} · ${totalBins} BINS`, boxX + 10, boxY + 15);
+  ctx.fillText(fitCanvasLine(ctx, `${title.toUpperCase()} · ${totalBins} BINS`, maxTextW), boxX + 10, boxY + 14);
 
   ctx.fillStyle = activeBin?.alert ? "#994e48" : "#153b4a";
-  ctx.font = "600 11px ui-monospace, SFMono-Regular, monospace";
+  ctx.font = "600 10.5px ui-monospace, SFMono-Regular, monospace";
   const line = activeBin ? activeBin.detail : hint;
-  ctx.fillText(line.length > 62 ? `${line.slice(0, 61)}…` : line, boxX + 10, boxY + 33);
+  ctx.fillText(fitCanvasLine(ctx, line, maxTextW), boxX + 10, boxY + 32);
   ctx.restore();
 }
 
-function draw3DHistogramBars(ctx, cx, cy, scale, outOpts, histSeries, isAll) {
+function draw3DHistogramBars(ctx, cx, cy, scale, outOpts, histSeries, isAll, canvasW) {
   const bins = histSeries.bins;
   const n = bins.length;
-  const barWidth = n <= 12 ? 4.6 : 3.2;
+  const barWidth = n <= 12 ? 4.4 : 3.0;
   const hp = simState.hoverPos;
   let hoveredIdx = -1;
-  let bestHoverDist = 20;
+  let bestHoverDist = 22;
 
-  bins.forEach((bin, i) => {
+  const projected = bins.map((bin, i) => {
     const u = 0.09 + (i / Math.max(1, n - 1)) * 0.87;
     const base = evalSpiralPoint(u, outOpts);
     const invR = 1 / Math.max(0.08, base.r);
     const nx = base.x * invR;
     const nz = base.z * invR;
 
-    const totalLen = 0.07 + bin.outNorm * 0.34;
-    const inLen = 0.05 + bin.inNorm * 0.22;
+    const totalLen = 0.06 + bin.outNorm * 0.30;
+    const inLen = 0.04 + bin.inNorm * 0.20;
     const shedRatio = bin.shedNorm > 0.02 ? Math.min(0.68, bin.shedNorm / Math.max(0.1, bin.outNorm)) : 0;
 
-    const tipPt = {
-      x: base.x + nx * totalLen,
-      y: base.y + bin.outNorm * 0.08,
-      z: base.z + nz * totalLen
-    };
-    const inPt = {
-      x: base.x - nx * inLen * 0.72,
-      y: base.y - bin.inNorm * 0.04,
-      z: base.z - nz * inLen * 0.72
-    };
-
     const pBase = project3D(base.x, base.y, base.z, cx, cy, scale);
-    const pTip = project3D(tipPt.x, tipPt.y, tipPt.z, cx, cy, scale);
-    const pIn = project3D(inPt.x, inPt.y, inPt.z, cx, cy, scale);
+    const pTip = project3D(
+      base.x + nx * totalLen,
+      base.y + bin.outNorm * 0.07,
+      base.z + nz * totalLen,
+      cx,
+      cy,
+      scale
+    );
+    const pIn = project3D(
+      base.x - nx * inLen * 0.72,
+      base.y - bin.inNorm * 0.04,
+      base.z - nz * inLen * 0.72,
+      cx,
+      cy,
+      scale
+    );
 
     if (hp) {
       const mx = (pBase.x + pTip.x) * 0.5;
       const my = (pBase.y + pTip.y) * 0.5;
-      const dTip = Math.hypot(hp.x - pTip.x, hp.y - pTip.y);
-      const dMid = Math.hypot(hp.x - mx, hp.y - my);
-      const d = Math.min(dTip, dMid);
+      const d = Math.min(Math.hypot(hp.x - pTip.x, hp.y - pTip.y), Math.hypot(hp.x - mx, hp.y - my));
       if (d < bestHoverDist) {
         bestHoverDist = d;
         hoveredIdx = i;
       }
     }
 
+    return { bin, i, shedRatio, pBase, pTip, pIn };
+  });
+
+  projected.forEach(({ bin, i, shedRatio, pBase, pTip, pIn }) => {
+    const isHovered = hoveredIdx === i;
     ctx.save();
     ctx.lineCap = "butt";
 
-    // Inward verification counter-bar
-    ctx.strokeStyle = "rgba(22, 119, 111, 0.72)";
+    ctx.strokeStyle = isHovered ? "#0f5c55" : "rgba(22, 119, 111, 0.72)";
     ctx.lineWidth = Math.max(2, barWidth * 0.85 * pBase.scale);
     ctx.beginPath();
     ctx.moveTo(pBase.x, pBase.y);
     ctx.lineTo(pIn.x, pIn.y);
     ctx.stroke();
 
-    // Outward demand/workload bar (split excess cap when present)
+    const baseWidth = Math.max(2.2, (isHovered ? barWidth + 1.4 : barWidth) * pBase.scale);
     if (shedRatio > 0.05) {
       const splitX = pBase.x + (pTip.x - pBase.x) * (1 - shedRatio);
       const splitY = pBase.y + (pTip.y - pBase.y) * (1 - shedRatio);
 
       ctx.strokeStyle = bin.alert ? "#345968" : "#153b4a";
-      ctx.lineWidth = Math.max(2.2, barWidth * pBase.scale);
+      ctx.lineWidth = baseWidth;
       ctx.beginPath();
       ctx.moveTo(pBase.x, pBase.y);
       ctx.lineTo(splitX, splitY);
@@ -1328,18 +1450,18 @@ function draw3DHistogramBars(ctx, cx, cy, scale, outOpts, histSeries, isAll) {
       ctx.lineTo(pTip.x, pTip.y);
       ctx.stroke();
     } else {
-      ctx.strokeStyle = bin.alert ? "#a76b1b" : "#153b4a";
-      ctx.lineWidth = Math.max(2.2, barWidth * pBase.scale);
+      ctx.strokeStyle = bin.alert ? "#a76b1b" : isHovered ? "#215569" : "#153b4a";
+      ctx.lineWidth = baseWidth;
       ctx.beginPath();
       ctx.moveTo(pBase.x, pBase.y);
       ctx.lineTo(pTip.x, pTip.y);
       ctx.stroke();
     }
 
-    if (bin.short && !isAll) {
-      ctx.fillStyle = "#526872";
+    if (bin.short && !isAll && pTip.y > 58 && pTip.y < 432) {
+      ctx.fillStyle = isHovered ? "#153b4a" : "#526872";
       ctx.font = "600 9.5px ui-monospace, SFMono-Regular, monospace";
-      ctx.fillText(bin.short, pTip.x + 3, pTip.y + 3);
+      ctx.fillText(bin.short, pTip.x + 4, pTip.y + 3);
     }
     ctx.restore();
 
@@ -1350,26 +1472,29 @@ function draw3DHistogramBars(ctx, cx, cy, scale, outOpts, histSeries, isAll) {
 
   simState.hoveredHistIndex = hoveredIdx;
   if (hoveredIdx >= 0) {
-    drawTelemetryProbeHud(ctx, histSeries.title, bins[hoveredIdx], n, "");
+    drawTelemetryProbeHud(ctx, histSeries.title, bins[hoveredIdx], n, "", canvasW);
   }
 }
 
 function drawSpiralHistogram2D(ctx, w, h, metrics) {
+  const topMargin = 58;
+  const bottomMargin = 28;
+  const usableH = Math.max(200, h - topMargin - bottomMargin);
   const cx = w * 0.5;
-  const cy = h * 0.55;
-  const maxR = Math.min(w, h) * 0.36;
-  const minR = 30;
+  const cy = topMargin + usableH * 0.51;
+  const outerLimit = Math.min(w * 0.41, usableH * 0.45);
+  const minR = 36;
   const histSeries = buildHistogramBins(simState);
   const bins = histSeries.bins;
   const n = bins.length;
-  const turns = n <= 12 ? 1.45 : 1.75;
+  const turns = n <= 12 ? 1.45 : 1.72;
   const totalAngle = turns * Math.PI * 2;
   const rotOffset = -Math.PI * 0.5;
+  const maxR = Math.max(minR + 54, outerLimit * 0.74);
   const pitch = (maxR - minR) / turns;
-  const maxBarOut = Math.min(52, pitch * 0.60);
-  const maxBarIn = Math.min(25, pitch * 0.28);
+  const maxBarOut = Math.max(24, Math.min(outerLimit * 0.26, pitch * 0.58));
+  const maxBarIn = Math.max(10, Math.min(18, pitch * 0.25));
 
-  // Subtle concentric turn guide rings
   ctx.save();
   ctx.strokeStyle = "#d9e4e0";
   ctx.lineWidth = 1;
@@ -1385,16 +1510,14 @@ function drawSpiralHistogram2D(ctx, w, h, metrics) {
     const a = (sp * Math.PI) / 2;
     ctx.beginPath();
     ctx.moveTo(cx + minR * Math.cos(a), cy + minR * Math.sin(a));
-    ctx.lineTo(cx + (maxR + 18) * Math.cos(a), cy + (maxR + 18) * Math.sin(a));
+    ctx.lineTo(cx + (outerLimit + 6) * Math.cos(a), cy + (outerLimit + 6) * Math.sin(a));
     ctx.stroke();
   }
   ctx.restore();
 
-  // Archimedean outward spiral backbone r(t) = minR + (maxR - minR)*t
   const rAt = (t) => minR + (maxR - minR) * t;
   const thAt = (t) => rotOffset + t * totalAngle;
 
-  // Counter-winding inward containment spiral from outer boundary toward Root 1
   const inStartR = maxR + maxBarOut * 0.35;
   const inTurns = 1.65;
   const inPts2D = [];
@@ -1413,7 +1536,6 @@ function drawSpiralHistogram2D(ctx, w, h, metrics) {
   inPts2D.forEach((p, idx) => (idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
   ctx.stroke();
 
-  // Animated inward containment flow beads
   ctx.setLineDash([]);
   ctx.fillStyle = "#16776f";
   for (let k = 0; k < 5; k += 1) {
@@ -1425,7 +1547,6 @@ function drawSpiralHistogram2D(ctx, w, h, metrics) {
   }
   ctx.restore();
 
-  // Detect 2D crossings between outward spiral backbone and inward spiral
   const outPts2D = [];
   for (let s = 0; s <= 180; s += 1) {
     const u = s / 180;
@@ -1453,7 +1574,6 @@ function drawSpiralHistogram2D(ctx, w, h, metrics) {
     }
   }
 
-  // Pre-compute closest hovered bin across all spiral histogram sectors
   const hp = simState.hoverPos;
   let hoveredIdx = -1;
   let bestHoverDist = Infinity;
@@ -1504,10 +1624,8 @@ function drawSpiralHistogram2D(ctx, w, h, metrics) {
       }
     };
 
-    // Inward verification counter-bar
-    drawSector(Math.max(10, rSpine - hIn), rSpine, "rgba(22, 119, 111, 0.36)", "#16776f");
+    drawSector(Math.max(16, rSpine - hIn), rSpine, "rgba(22, 119, 111, 0.36)", "#16776f");
 
-    // Outward demand/workload bar (split excess cap)
     if (shedRatio > 0.05) {
       const splitR = rSpine + hOut * (1 - shedRatio);
       drawSector(rSpine, splitR, isHovered ? "#215569" : "#153b4a", "#ffffff");
@@ -1527,16 +1645,18 @@ function drawSpiralHistogram2D(ctx, w, h, metrics) {
     }
 
     if (bin.short) {
-      const labelR = rSpine + hOut + 12;
+      const labelR = rSpine + hOut + 11;
       const lx = cx + labelR * Math.cos(thMid);
       const ly = cy + labelR * Math.sin(thMid);
-      ctx.save();
-      ctx.fillStyle = isHovered ? "#153b4a" : "#526872";
-      ctx.font = isHovered ? "700 10px ui-monospace, SFMono-Regular, monospace" : "600 9.5px ui-monospace, SFMono-Regular, monospace";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(bin.short, lx, ly);
-      ctx.restore();
+      if (ly > topMargin - 4 && ly < h - bottomMargin + 6) {
+        ctx.save();
+        ctx.fillStyle = isHovered ? "#153b4a" : "#526872";
+        ctx.font = isHovered ? "700 10px ui-monospace, SFMono-Regular, monospace" : "600 9.5px ui-monospace, SFMono-Regular, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(bin.short, lx, ly);
+        ctx.restore();
+      }
     }
 
     if (bin.presetKey) {
@@ -1544,7 +1664,6 @@ function drawSpiralHistogram2D(ctx, w, h, metrics) {
     }
   });
 
-  // Unbroken Archimedean spine on top
   ctx.save();
   ctx.strokeStyle = "#153b4a";
   ctx.lineWidth = 1.6;
@@ -1553,14 +1672,14 @@ function drawSpiralHistogram2D(ctx, w, h, metrics) {
   ctx.stroke();
   ctx.restore();
 
-  // Origin · Root 1 (t₀) at the spine start
+  // Origin · Root 1 (t₀) anchored at center core without colliding with bars
   const originP = outPts2D[0];
   ctx.save();
   ctx.strokeStyle = "#a76b1b";
-  ctx.lineWidth = 1.5;
+  ctx.lineWidth = 1.4;
   ctx.setLineDash([2, 3]);
   ctx.beginPath();
-  ctx.moveTo(cx, cy);
+  ctx.moveTo(cx, cy - 8);
   ctx.lineTo(originP.x, originP.y);
   ctx.stroke();
   ctx.setLineDash([]);
@@ -1569,16 +1688,16 @@ function drawSpiralHistogram2D(ctx, w, h, metrics) {
   ctx.strokeStyle = "#a76b1b";
   ctx.lineWidth = 2.2;
   ctx.beginPath();
-  ctx.arc(originP.x, originP.y, 5, 0, Math.PI * 2);
+  ctx.arc(originP.x, originP.y, 4.6, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = "#153b4a";
-  ctx.font = "700 10.5px ui-sans-serif, system-ui, sans-serif";
-  ctx.fillText("Origin · Root 1 (t₀)", cx - 44, cy + 4);
+  ctx.font = "700 9.5px ui-sans-serif, system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("Root 1 (t₀)", cx, cy + 4);
   ctx.restore();
 
-  // Mark 2D crossings between outward spiral spine and inward containment curve
   const stressColor =
     metrics.triageShare >= 20 || metrics.redundancyTrap > 0.18
       ? "#994e48"
@@ -1610,15 +1729,20 @@ function drawSpiralHistogram2D(ctx, w, h, metrics) {
     histSeries.title,
     hoveredIdx >= 0 ? bins[hoveredIdx] : fallbackBin,
     n,
-    "Hover any spiral bar to inspect values"
+    "Hover any spiral bar to inspect values",
+    w
   );
 
   ctx.fillStyle = "#47606a";
   ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
   ctx.fillText(
-    `2D Archimedean Spiral Histogram · Root 1 (t₀) -> ${n} radial bins · ${crossings2D.length} spiral intersections (∩)`,
+    fitCanvasLine(
+      ctx,
+      `2D Archimedean Spiral Histogram · Root 1 (t₀) -> ${n} radial bins · ${crossings2D.length} spiral intersections (∩)`,
+      w - 32
+    ),
     16,
-    h - 14
+    h - 12
   );
 }
 
@@ -1640,11 +1764,11 @@ function drawSpiralStage() {
   }
 
   const cx = w * 0.5;
-  const cy = h * 0.50;
-  const scale = Math.min(w, h) * 0.285;
+  const cy = h * 0.51;
+  const scale = Math.min(w, h) * 0.265;
   const isAll = simState.presetKey === "all";
-  const maxOuter = isAll ? 1.48 : Math.min(1.52, Math.max(0.84, 0.56 + simState.lambda * 0.34));
-  const startInward = isAll ? 1.42 : Math.min(1.48, Math.max(0.80, 1.42 - (simState.window - 1) * 0.14));
+  const maxOuter = isAll ? 1.44 : Math.min(1.48, Math.max(0.84, 0.56 + simState.lambda * 0.32));
+  const startInward = isAll ? 1.38 : Math.min(1.44, Math.max(0.80, 1.40 - (simState.window - 1) * 0.14));
   const wobble = Math.min(0.11, simState.burst * 0.018);
 
   drawReferenceGlobe(ctx, cx, cy, Math.max(maxOuter, startInward), scale);
@@ -1753,13 +1877,14 @@ function drawSpiralStage() {
 
   if (simState.stageView === "combined") {
     const histSeries = buildHistogramBins(simState);
-    draw3DHistogramBars(ctx, cx, cy, scale, outOpts, histSeries, isAll);
+    draw3DHistogramBars(ctx, cx, cy, scale, outOpts, histSeries, isAll, w);
   }
 
   drawHistoryOrigin(ctx, cx, cy, scale, outPts[0]);
   drawIntersectionMarkers(ctx, cx, cy, scale, crossings, stressColor);
 
   if (isAll) {
+    const placedLabels = [];
     overlayNodes.forEach((node) => {
       const pt = node.arm === "outward" ? evalSpiralPoint(node.pos, outOpts) : evalSpiralPoint(node.pos, inOpts);
       const p = project3D(pt.x, pt.y, pt.z, cx, cy, scale);
@@ -1773,9 +1898,23 @@ function drawSpiralStage() {
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = "#182b36";
       ctx.font = "600 10.5px ui-sans-serif, system-ui, sans-serif";
-      ctx.fillText(node.short, p.x + 8, p.y + 3.5);
+      const labelW = ctx.measureText(node.short).width;
+      const preferLeft = p.x > w * 0.72;
+      const lx = preferLeft ? p.x - labelW - 8 : p.x + 8;
+      let ly = p.y + 3.5;
+
+      const overlaps = (yTry) =>
+        placedLabels.some((b) => !(lx + labelW + 4 < b.x || lx > b.x + b.w || yTry - 11 > b.y || yTry + 2 < b.y - 11));
+      if (overlaps(ly)) {
+        if (!overlaps(ly - 13)) ly -= 13;
+        else if (!overlaps(ly + 13)) ly += 13;
+      }
+      if (!overlaps(ly) && ly > 16 && ly < h - 28) {
+        ctx.fillStyle = "#182b36";
+        ctx.fillText(node.short, lx, ly);
+        placedLabels.push({ x: lx, y: ly, w: labelW });
+      }
       ctx.restore();
 
       simState.hitTargets.push({ key: node.key, x: p.x, y: p.y, r: 18 });
@@ -1784,7 +1923,11 @@ function drawSpiralStage() {
     ctx.fillStyle = "#47606a";
     ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
     ctx.fillText(
-      `Root 1 (t₀) -> Outward expansion & Inward containment · ${crossings.length} intersections (∩)${simState.stageView === "combined" ? " · 12-domain spiral histogram" : ""}`,
+      fitCanvasLine(
+        ctx,
+        `Root 1 (t₀) -> Outward expansion & Inward containment · ${crossings.length} intersections (∩)${simState.stageView === "combined" ? " · 12-domain spiral histogram" : ""}`,
+        w - 32
+      ),
       16,
       h - 14
     );
@@ -1794,16 +1937,38 @@ function drawSpiralStage() {
   ctx.fillStyle = "#47606a";
   ctx.font = "600 11px ui-sans-serif, system-ui, sans-serif";
   ctx.fillText(
-    `Origin Root 1 -> Outward λ = ${simState.lambda.toFixed(2)}× vs. Inward μ = ${simState.mu.toFixed(2)}× · ${crossings.length} intersections (∩)`,
+    fitCanvasLine(
+      ctx,
+      `Origin Root 1 -> Outward λ = ${simState.lambda.toFixed(2)}× vs. Inward μ = ${simState.mu.toFixed(2)}× · ${crossings.length} intersections (∩)`,
+      w - 32
+    ),
     16,
     h - 14
   );
 }
 
+function drawChartLegend(ctx, startX, startY, maxX, items) {
+  ctx.save();
+  ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+  let x = startX;
+  let y = startY;
+  items.forEach((item) => {
+    const itemW = ctx.measureText(item.text).width + 14;
+    if (x + itemW > maxX && x > startX) {
+      x = startX;
+      y += 12;
+    }
+    ctx.fillStyle = item.color;
+    ctx.fillText(item.text, x, y);
+    x += itemW;
+  });
+  ctx.restore();
+}
+
 function drawEmpiricalTrajectory(ctx, w, h, key, snap) {
   const padL = 52;
   const padR = 18;
-  const padT = 22;
+  const padT = w < 540 ? 30 : 22;
   const padB = 26;
   const plotW = w - padL - padR;
   const plotH = h - padT - padB;
@@ -1850,15 +2015,18 @@ function drawEmpiricalTrajectory(ctx, w, h, key, snap) {
     ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
     ctx.fillText("0", 14, padT + plotH + 3);
     ctx.fillText(`${Math.round(maxY / 1000)}k`, 12, padT + 6);
+    ctx.save();
+    ctx.textAlign = "center";
     rows.forEach((r, i) => {
-      ctx.fillText(String(r.year), xOf(i) - 12, h - 7);
+      ctx.fillText(String(r.year), xOf(i), h - 7);
     });
-    ctx.fillStyle = "#153b4a";
-    ctx.fillText("-- Arrivals (108.1k in 2026)", padL + 6, padT - 6);
-    ctx.fillStyle = "#16776f";
-    ctx.fillText("— Verified (42.6k)", padL + 190, padT - 6);
-    ctx.fillStyle = "#994e48";
-    ctx.fillText("■ Backlog 51.8% (KEV unanalyzed 1.44%)", padL + 318, padT - 6);
+    ctx.restore();
+
+    drawChartLegend(ctx, padL, 12, w - padR, [
+      { color: "#153b4a", text: "-- Arrivals (108.1k)" },
+      { color: "#16776f", text: "— Verified (42.6k)" },
+      { color: "#994e48", text: "■ Unanalyzed 60.6% (KEV 1.92%)" }
+    ]);
     return;
   }
 
@@ -1907,15 +2075,18 @@ function drawEmpiricalTrajectory(ctx, w, h, key, snap) {
     ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
     ctx.fillText("0", 14, padT + plotH + 3);
     ctx.fillText(`${Math.round(maxY / 1000)}k/mo`, 6, padT + 6);
+    ctx.save();
+    ctx.textAlign = "center";
     [0, 6, 12, 18, 23].forEach((idx) => {
-      if (rows[idx]) ctx.fillText(rows[idx].month, xOf(idx) - 18, h - 7);
+      if (rows[idx]) ctx.fillText(rows[idx].month, xOf(idx), h - 7);
     });
-    ctx.fillStyle = "#153b4a";
-    ctx.fillText("— Observed (Oct 2026: 42.2k)", padL + 6, padT - 6);
-    ctx.fillStyle = "#16776f";
-    ctx.fillText("-- M0 pre-LLM (+9.1%/yr)", padL + 196, padT - 6);
-    ctx.fillStyle = "#a76b1b";
-    ctx.fillText("| Oct 1 cap (FT-04 null)", padL + 368, padT - 6);
+    ctx.restore();
+
+    drawChartLegend(ctx, padL, 12, w - padR, [
+      { color: "#153b4a", text: "— Observed (Oct: 42.2k)" },
+      { color: "#16776f", text: "-- M0 (+9.1%/yr)" },
+      { color: "#a76b1b", text: "| Oct 1 cap (FT-04 null)" }
+    ]);
     return;
   }
 
@@ -1948,13 +2119,17 @@ function drawEmpiricalTrajectory(ctx, w, h, key, snap) {
     ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
     ctx.fillText("0", 14, padT + plotH + 3);
     ctx.fillText(`${maxY.toFixed(1)}/10k`, 4, padT + 6);
+    ctx.save();
+    ctx.textAlign = "center";
     [0, 5, 10, 14].forEach((idx) => {
-      if (rows[idx]) ctx.fillText(String(rows[idx].year), xOf(idx) - 12, h - 7);
+      if (rows[idx]) ctx.fillText(String(rows[idx].year), xOf(idx), h - 7);
     });
-    ctx.fillStyle = "#8c572a";
-    ctx.fillText("— Retracted per 10k works (2022 peak: 14.82)", padL + 6, padT - 6);
-    ctx.fillStyle = "#a76b1b";
-    ctx.fillText("■ 2024–26 detection-lag window (FT-05)", padL + 292, padT - 6);
+    ctx.restore();
+
+    drawChartLegend(ctx, padL, 12, w - padR, [
+      { color: "#8c572a", text: "— Retracted/10k (2022: 14.83)" },
+      { color: "#a76b1b", text: "■ 2024–26 lag window (FT-05)" }
+    ]);
     return;
   }
 
@@ -1988,13 +2163,143 @@ function drawEmpiricalTrajectory(ctx, w, h, key, snap) {
     ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
     ctx.fillText("10⁻⁴%", 8, padT + plotH + 3);
     ctx.fillText("10%", 14, padT + 6);
+    ctx.save();
     pts.forEach((p, i) => {
-      ctx.fillText(`N=${p.proofreading_steps_N} (${p.latency_multiplier}×τ)`, xOf(i) - 24, h - 7);
+      ctx.textAlign = i === 0 ? "left" : i === pts.length - 1 ? "right" : "center";
+      ctx.fillText(`N=${p.proofreading_steps_N} (${p.latency_multiplier}×τ)`, xOf(i), h - 7);
     });
-    ctx.fillStyle = "#994e48";
-    ctx.fillText("— Log error bound (8.2% -> 0.0004%)", padL + 6, padT - 6);
-    ctx.fillStyle = "#16776f";
-    ctx.fillText("-- Max arrival rate (1.00 -> 0.235)", padL + 258, padT - 6);
+    ctx.restore();
+
+    drawChartLegend(ctx, padL, 12, w - padR, [
+      { color: "#994e48", text: "— Log error (8.2% -> 0.0004%)" },
+      { color: "#16776f", text: "-- Max arrival (1.00 -> 0.235)" }
+    ]);
+    return;
+  }
+
+  if (key === "earth" && snap.planetary?.panovTransitions) {
+    const rows = snap.planetary.panovTransitions;
+    const vals = rows.map((r) => Math.log10(33 + r.yearsAgo));
+    const maxLog = Math.max(...vals, 9.7);
+    const minLog = 0;
+    const xOf = (i) => padL + (i / (rows.length - 1)) * plotW;
+    const yOf = (v) => padT + plotH * (1 - (v - minLog) / (maxLog - minLog));
+
+    // Fitted log-linear Panov line from first to last transition
+    ctx.strokeStyle = "rgba(22, 119, 111, 0.72)";
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(xOf(0), yOf(vals[0]));
+    ctx.lineTo(xOf(rows.length - 1), yOf(vals[rows.length - 1]));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.strokeStyle = "#153b4a";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    vals.forEach((v, i) => (i === 0 ? ctx.moveTo(xOf(i), yOf(v)) : ctx.lineTo(xOf(i), yOf(v))));
+    ctx.stroke();
+
+    rows.forEach((r, i) => {
+      ctx.fillStyle = i >= 16 ? "#a76b1b" : "#153b4a";
+      ctx.beginPath();
+      ctx.arc(xOf(i), yOf(vals[i]), 3, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.fillStyle = "#60737d";
+    ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText("10¹ yr", 8, padT + plotH + 3);
+    ctx.fillText("4 Ga", 14, padT + 6);
+    ctx.save();
+    ctx.textAlign = "center";
+    [0, 4, 12, 16, 19].forEach((idx) => {
+      if (rows[idx]) ctx.fillText(rows[idx].calendarLabel.replace("~", ""), xOf(idx), h - 7);
+    });
+    ctx.restore();
+
+    drawChartLegend(ctx, padL, 12, w - padR, [
+      { color: "#153b4a", text: "— Time to 2033 log10(yr) (R²=0.995)" },
+      { color: "#16776f", text: "-- Compression α≈2.67×/step" },
+      { color: "#a76b1b", text: "● Print->Global +31.5× energy" }
+    ]);
+    return;
+  }
+
+  if (key === "post2033" && snap.planetary?.trajectory1950_2060) {
+    const rows = snap.planetary.trajectory1950_2060;
+    const maxB = 14;
+    const xOf = (i) => padL + (i / (rows.length - 1)) * plotW;
+    const yPop = (b) => padT + plotH * (1 - Math.min(1, b / maxB));
+    const idx2033 = rows.findIndex((r) => r.year === 2033);
+    const idx2026 = rows.findIndex((r) => r.year === 2026);
+
+    if (idx2026 >= 0 && idx2033 >= 0) {
+      ctx.fillStyle = "rgba(167, 107, 27, 0.12)";
+      ctx.fillRect(xOf(idx2026), padT, xOf(idx2033) - xOf(idx2026), plotH);
+      ctx.strokeStyle = "#a76b1b";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(xOf(idx2033), padT);
+      ctx.lineTo(xOf(idx2033), padT + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Falsified Von Foerster 1960 hyperbolic asymptote (clipped at 14B ceiling)
+    ctx.strokeStyle = "#994e48";
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    let startedVf = false;
+    rows.forEach((r, i) => {
+      if (r.vfB != null) {
+        const yy = yPop(r.vfB);
+        if (!startedVf) {
+          ctx.moveTo(xOf(i), yy);
+          startedVf = true;
+        } else {
+          ctx.lineTo(xOf(i), yy);
+        }
+      }
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Observed (1950-2023) solid teal + UN WPP (2024-2060) deep teal crossing 2033 cleanly
+    ctx.strokeStyle = "#153b4a";
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    rows.forEach((r, i) => (i === 0 ? ctx.moveTo(xOf(i), yPop(r.popB)) : ctx.lineTo(xOf(i), yPop(r.popB))));
+    ctx.stroke();
+
+    if (idx2033 >= 0) {
+      ctx.fillStyle = "#16776f";
+      ctx.beginPath();
+      ctx.arc(xOf(idx2033), yPop(rows[idx2033].popB), 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = "#60737d";
+    ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText("0B", 14, padT + plotH + 3);
+    ctx.fillText("14B", 10, padT + 6);
+    ctx.save();
+    ctx.textAlign = "center";
+    rows.forEach((r, i) => {
+      if (r.year === 1950 || r.year === 1975 || r.year === 2000 || r.year === 2033 || r.year === 2060) {
+        ctx.fillText(String(r.year), xOf(i), h - 7);
+      }
+    });
+    ctx.restore();
+
+    drawChartLegend(ctx, padL, 12, w - padR, [
+      { color: "#153b4a", text: "— Real + UN Pop (2033: 8.76B)" },
+      { color: "#994e48", text: "-- Von Foerster blowup (FT-07)" },
+      { color: "#a76b1b", text: "| 2026–33 Zone (continues)" }
+    ]);
   }
 }
 
@@ -2070,12 +2375,11 @@ function drawTrajectoryChart() {
   ctx.fillText("t=1", padL, h - 6);
   ctx.fillText("t=24 cycles", w - 78, h - 6);
 
-  ctx.fillStyle = "#153b4a";
-  ctx.fillText("-- Arrivals", padL + 8, padT + 10);
-  ctx.fillStyle = "#16776f";
-  ctx.fillText("— Verified", padL + 84, padT + 10);
-  ctx.fillStyle = "#994e48";
-  ctx.fillText("■ Unverified triage shed", padL + 158, padT + 10);
+  drawChartLegend(ctx, padL + 8, padT + 10, w - padR, [
+    { color: "#153b4a", text: "-- Arrivals" },
+    { color: "#16776f", text: "— Verified" },
+    { color: "#994e48", text: "■ Unverified triage shed" }
+  ]);
 }
 
 function updateTrajHeader() {
@@ -2088,15 +2392,21 @@ function updateTrajHeader() {
     }
   }
   if (canObserved && simState.trajMode === "observed") {
-    if (simState.presetKey === "nvd") {
+    if (simState.presetKey === "earth") {
+      trajTitleEl.textContent = "Earth Planetary Continuum: Panov 20 transitions (4.0 Ga -> 1991 CE)";
+      trajNoteEl.textContent = "Log-interval compression R²=0.995 (α≈2.67×) paired with +31.5× primary energy & +14.8× GDP/cap";
+    } else if (simState.presetKey === "post2033") {
+      trajTitleEl.textContent = "Post-2033 Test (FT-07): UN WPP 2024 (1950–2060) vs. 1960 Hyperbolic Singularity";
+      trajNoteEl.textContent = "Real growth peaked in 1964 (+2.25%/yr) & crosses 2033 smoothly at 8.76B (+0.73%/yr)";
+    } else if (simState.presetKey === "nvd") {
       trajTitleEl.textContent = "Observed NIST NVD 2.0 + CISA KEV census (2019–2026)";
-      trajNoteEl.textContent = "Exact public-domain annual CVE arrivals, verified count & 51.8% backlog";
+      trajNoteEl.textContent = "Exact public-domain annual CVE arrivals, verified count & 60.6% unanalyzed backlog";
     } else if (simState.presetKey === "arxiv") {
       trajTitleEl.textContent = "Observed arXiv submissions vs. pre-LLM M0 baseline (2024–2026)";
       trajNoteEl.textContent = "Includes Oct 1, 2026 policy break showing zero immediate drop (FT-04)";
     } else if (simState.presetKey === "openalex") {
       trajTitleEl.textContent = "Observed OpenAlex retractions per 10k works (2012–2026)";
-      trajNoteEl.textContent = "Shaded 2024–26 zone marks 1–4 yr detection lag & denominator jump (FT-05)";
+      trajNoteEl.textContent = "Shaded 2024–26 zone marks 1–4 yr detection lag & +90.7% denominator jump (FT-05)";
     } else if (simState.presetKey === "proofreading") {
       trajTitleEl.textContent = "Pilot 4 · Hopfield kinetic proofreading Pareto frontier (Δμ = 2 kBT)";
       trajNoteEl.textContent = "Error bound falls 8.2% -> 0.0004% while sustainable arrival rate drops to 0.235×";
@@ -2291,3 +2601,1450 @@ window.addEventListener("resize", () => {
 
 applyPreset("all");
 window.requestAnimationFrame(animateSpiral);
+
+/* ==========================================================================
+   07 / THEORY JUXTAPOSITION LAB, LIVE API CHECK & COMMUNITY CHALLENGE LEDGER
+   ========================================================================== */
+
+(function initArenaSection() {
+  const substrateBarsEl = document.querySelector("#substrate-bars");
+  const substrateRatioBadgeEl = document.querySelector("#substrate-ratio-badge");
+  const juxTheoryASelect = document.querySelector("#jux-theory-a");
+  const juxTheoryBSelect = document.querySelector("#jux-theory-b");
+  const juxDomainSelect = document.querySelector("#jux-domain");
+  const juxCardA = document.querySelector("#jux-card-a");
+  const juxCardB = document.querySelector("#jux-card-b");
+  const stressBtns = Array.from(document.querySelectorAll(".stress-btn"));
+
+  const sbLambdaEl = document.querySelector("#sb-lambda");
+  const sbStepsEl = document.querySelector("#sb-steps");
+  const sbParallelEl = document.querySelector("#sb-parallel");
+  const sbCapacityEl = document.querySelector("#sb-capacity");
+  const sbValLambdaEl = document.querySelector("#sb-val-lambda");
+  const sbValStepsEl = document.querySelector("#sb-val-steps");
+  const sbValParallelEl = document.querySelector("#sb-val-parallel");
+  const sbValCapacityEl = document.querySelector("#sb-val-capacity");
+  const sbRatioEl = document.querySelector("#sandbox-ratio");
+  const sbRegimeEl = document.querySelector("#sandbox-regime");
+  const sbDetailEl = document.querySelector("#sandbox-detail");
+
+  const verifyLiveBtn = document.querySelector("#verify-live-btn");
+  const verifyLiveStatusEl = document.querySelector("#verify-live-status");
+  const verifyLiveResultsEl = document.querySelector("#verify-live-results");
+
+  const ledgerTabs = Array.from(document.querySelectorAll("[data-ledger-kind]"));
+  const ledgerSearchEl = document.querySelector("#ledger-search");
+  const ledgerCountEl = document.querySelector("#ledger-count");
+  const ledgerListEl = document.querySelector("#ledger-list");
+  const exportMdBtn = document.querySelector("#export-ledger-md-btn");
+  const exportJsonBtn = document.querySelector("#export-ledger-json-btn");
+
+  const challengeForm = document.querySelector("#challenge-form");
+  const cfAuthorEl = document.querySelector("#cf-author");
+  const cfKindEl = document.querySelector("#cf-kind");
+  const cfTargetEl = document.querySelector("#cf-target");
+  const cfClaimEl = document.querySelector("#cf-claim");
+  const cfTestEl = document.querySelector("#cf-test");
+  const cfUrlEl = document.querySelector("#cf-url");
+  const cfSubmitBtn = document.querySelector("#cf-submit-btn");
+  const cfStatusEl = document.querySelector("#challenge-form-status");
+
+  if (!substrateBarsEl || !juxTheoryASelect || !ledgerListEl) {
+    return;
+  }
+
+  const ARENA_THEORIES = [
+    {
+      id: "surviving",
+      name: "Surviving Verification-Triage Synthesis (Theories A–C)",
+      law: "lambda_raw * tau_verify(N) <= C_verified * M_parallel  |  20.2x Substrate Migration",
+      summary: "Combines Hopfield kinetic proofreading, upstream modular parallelism, dual-track triage, and substrate migration across computational artifacts.",
+      predictions: {
+        nvd_2026: {
+          verdict: "confirmed",
+          verdictLabel: "Confirmed (OR = 46.0×)",
+          prediction: "Surge above verification ceiling triggers priority express-lane sorting: critical KEV items stay <2% unanalyzed while non-KEV backlog exceeds 45%."
+        },
+        arxiv_2026: {
+          verdict: "confirmed",
+          verdictLabel: "Confirmed (FT-04 Null)",
+          prediction: "Per-author caps without semantic verification cause Goodhart co-author routing; total arrivals keep climbing past Sept baseline (42,152 Oct / 41,912 Nov)."
+        },
+        openalex_2026: {
+          verdict: "confirmed",
+          verdictLabel: "Confirmed (Scissors)",
+          prediction: "1–4 yr epistemic audit lag + 90.7% corpus expansion produces an illusory dip in apparent retraction rate (14.8 -> 0.59/10k) during hidden quality dilution."
+        },
+        dtcc_t1: {
+          verdict: "confirmed",
+          verdictLabel: "Confirmed (FT-06)",
+          prediction: "Raising M_parallel upstream (94.55% pre-affirmation) lets settlement time halve from T+2 to T+1 while fails stay 1.90% and clearing funds drop 29%."
+        },
+        tokugawa: {
+          verdict: "confirmed",
+          verdictLabel: "Confirmed",
+          prediction: "Guild censorship & decentralized publishing hubs kept M_parallel proportional to woodblock print growth, avoiding institutional overload for >250 years."
+        },
+        singularity_2033: {
+          verdict: "confirmed",
+          verdictLabel: "Confirmed (No blowup)",
+          prediction: "Demographic growth slows smoothly past 8.76B in 2033 while acceleration migrates 20.2× into software/epistemic substrates, forcing triage & bifurcation—not human extinction."
+        }
+      }
+    },
+    {
+      id: "naive_f",
+      name: "Naive Dual-Spiral Scalar (F > 1, Retired)",
+      law: "F = v_tech / H_inst  (monotonic scalar threshold)",
+      summary: "Early draft heuristic claiming any single ratio F > 1 predicts uniform systemic breakdown across all domains and eras.",
+      predictions: {
+        nvd_2026: {
+          verdict: "partial",
+          verdictLabel: "Partial / Oversimplified",
+          prediction: "Predicts uniform NVD failure above threshold; misses that CISA KEV vulnerabilities remained 98.08% analyzed via triage routing (FT-02/FT-03)."
+        },
+        arxiv_2026: {
+          verdict: "partial",
+          verdictLabel: "Untested / Ambiguous",
+          prediction: "Treats preprint volume directly as strain without distinguishing genuine discovery bursts from low-cost LLM synthesis."
+        },
+        openalex_2026: {
+          verdict: "falsified",
+          verdictLabel: "Misread Trap",
+          prediction: "Mistakes the 2026 low retraction rate (0.59/10k) for improving research verification instead of right-censored detection lag."
+        },
+        dtcc_t1: {
+          verdict: "falsified",
+          verdictLabel: "Falsified (FT-06)",
+          prediction: "Predicts halving settlement window (2x deadline velocity) must elevate CNS fails and strain; real fails dipped and risk funds dropped $3.7B."
+        },
+        tokugawa: {
+          verdict: "falsified",
+          verdictLabel: "Falsified Counter-case",
+          prediction: "Predicts commercial print acceleration deterministically triggers institutional turmoil; refuted by 250+ years of Tokugawa peace."
+        },
+        singularity_2033: {
+          verdict: "falsified",
+          verdictLabel: "Falsified (FT-01)",
+          prediction: "Collapses planetary energy, GDP, and institutional coordination into one uncalibrated scalar without physical or epistemic conservation laws."
+        }
+      }
+    },
+    {
+      id: "panov",
+      name: "Panov–Von Foerster Hyperbolic Singularity",
+      law: "dt_n / dt_(n+1) = alpha ~ 2.67   =>   N(t) = C / (t* - t)",
+      summary: "Fits 20 planetary biosphere-civilization transitions across 4.0 Ga (R² = 0.9957) toward a finite-time asymptote at ~2027–2033.",
+      predictions: {
+        nvd_2026: {
+          verdict: "confirmed",
+          verdictLabel: "Matches Pace",
+          prediction: "Software artifact cadence (+31.25%/yr, +146.9% jump in 2026) exhibits genuine super-exponential late-cycle compression right before 2027–2033."
+        },
+        arxiv_2026: {
+          verdict: "partial",
+          verdictLabel: "Corroborates Tempo",
+          prediction: "Explains macro acceleration of knowledge production (+22.64%/yr post-LLM) as late-stage transition compression."
+        },
+        openalex_2026: {
+          verdict: "partial",
+          verdictLabel: "Unmodeled",
+          prediction: "Captures total publication surge (+90.7% in 2024–26) but contains no variable for audit latency or signal pollution."
+        },
+        dtcc_t1: {
+          verdict: "partial",
+          verdictLabel: "Blind Spot",
+          prediction: "Has no engineering mechanism explaining why pre-verification prevented collapse at compressed financial settlement deadlines."
+        },
+        tokugawa: {
+          verdict: "partial",
+          verdictLabel: "Scale Mismatch",
+          prediction: "Macro planetary binning (~1500 -> ~1830 CE) skips regional institutional equilibria like Edo Japan."
+        },
+        singularity_2033: {
+          verdict: "falsified",
+          verdictLabel: "Literally Falsified (FT-07)",
+          prediction: "Predicts vertical population/rate blowup at t* = 2026.87–2033 (46.88B by 2023); real human population inflected in 1964 and crosses 2033 at 8.76B (+0.73%/yr)."
+        }
+      }
+    },
+    {
+      id: "korotayev",
+      name: "Korotayev–Kapitza Logistic Phase Transition",
+      law: "Bounded demographic deceleration through ~2033",
+      summary: "Refines hyperbolic models with quadratic/logistic saturation: human population inflects around 1964–1970 and stabilizes toward ~10.3B.",
+      predictions: {
+        nvd_2026: {
+          verdict: "partial",
+          verdictLabel: "Under-specified",
+          prediction: "Focuses on human population and macro GDP; overlooks hyper-accelerating non-biological vulnerability queues (+31.25%/yr)."
+        },
+        arxiv_2026: {
+          verdict: "partial",
+          verdictLabel: "Under-specified",
+          prediction: "Expects deceleration alongside slower growth of human researchers; misses synthetic per-researcher amplification."
+        },
+        openalex_2026: {
+          verdict: "partial",
+          verdictLabel: "Under-specified",
+          prediction: "No mechanism for epistemic Goodhart routing or model-collapse error propagation."
+        },
+        dtcc_t1: {
+          verdict: "open",
+          verdictLabel: "Out of Scope",
+          prediction: "Macro-historical scope does not parameterize microsecond/T+1 financial clearing protocols."
+        },
+        tokugawa: {
+          verdict: "confirmed",
+          verdictLabel: "Consistent",
+          prediction: "Treats Tokugawa demographic stability as an early local attractor prior to global industrial transition."
+        },
+        singularity_2033: {
+          verdict: "confirmed",
+          verdictLabel: "Confirmed (8.76B in 2033)",
+          prediction: "Predicts history crosses 2033 smoothly as a demographic phase transition (+0.73%/yr growth, peaking ~10.29B in 2084)—validated by UN WPP 2024."
+        }
+      }
+    },
+    {
+      id: "tainter",
+      name: "Tainter / World3 Simplification Limits",
+      law: "Diminishing marginal returns on complexity + biophysical overshoot",
+      summary: "Holds that rising coordination/maintenance costs force late-stage complex systems into structural simplification or limits-to-growth stress around the 2030s.",
+      predictions: {
+        nvd_2026: {
+          verdict: "confirmed",
+          verdictLabel: "Consistent",
+          prediction: "Verification cost per software dependency rises faster than analyst staffing, forcing backlog shedding (60.63% unanalyzed) and triage simplification."
+        },
+        arxiv_2026: {
+          verdict: "partial",
+          verdictLabel: "Confirmed Marginal Decay",
+          prediction: "Peer review suffers falling marginal return per reading hour; however total output keeps surging rather than halting."
+        },
+        openalex_2026: {
+          verdict: "confirmed",
+          verdictLabel: "Consistent",
+          prediction: "Monitoring infrastructure cannot keep pace with expanded knowledge production, degrading self-correction."
+        },
+        dtcc_t1: {
+          verdict: "falsified",
+          verdictLabel: "Falsified Counter-example",
+          prediction: "Expects higher complexity + tighter deadlines to inflate maintenance drag; DTCC automated affirmation *cut* risk margin by $3.7B (-29%)."
+        },
+        tokugawa: {
+          verdict: "confirmed",
+          verdictLabel: "Consistent",
+          prediction: "Tokugawa managed complexity ceilings through deliberate isolation and strict decentralized guild regulation."
+        },
+        singularity_2033: {
+          verdict: "open",
+          verdictLabel: "Testable 2030s Scenario",
+          prediction: "Predicts resource/maintenance drag bends 2030s trajectories into institutional simplification rather than unbounded growth."
+        }
+      }
+    },
+    {
+      id: "turchin",
+      name: "Turchin SDT + Johns Print Guilds",
+      law: "Elite overproduction & social verification norms govern stability",
+      summary: "Structural-demographic theory paired with Johns (1998): stability depends on elite competition and institutionalized trust protocols, not raw volume alone.",
+      predictions: {
+        nvd_2026: {
+          verdict: "partial",
+          verdictLabel: "Institutional View",
+          prediction: "Highlights governance bottlenecks in CVE CNA credentialling, though omits automated exploitation physics."
+        },
+        arxiv_2026: {
+          verdict: "confirmed",
+          verdictLabel: "Fits Incentive Drift",
+          prediction: "Academic credential competition (elite overproduction) amplifies publication gaming and co-author routing under rate limits."
+        },
+        openalex_2026: {
+          verdict: "confirmed",
+          verdictLabel: "Fits Guild Strain",
+          prediction: "Traditional journal trust guilds cannot audit volume doubling (+90.7% in 2 yrs), extending scandal latency to 1–4 years."
+        },
+        dtcc_t1: {
+          verdict: "partial",
+          verdictLabel: "Partial",
+          prediction: "Captures regulatory consensus before May 2024 launch, though misses quantitative queueing math."
+        },
+        tokugawa: {
+          verdict: "confirmed",
+          verdictLabel: "Strongly Confirmed",
+          prediction: "Strict samurai/merchant guild stratification & book guild censorship (kabunakama) contained destabilizing elite & print competition."
+        },
+        singularity_2033: {
+          verdict: "open",
+          verdictLabel: "Cyclical Lens",
+          prediction: "Predicts 2020s–2030s institutional turbulence cycles tied to inequality/elite ratios, independent of Panov demographic singularities."
+        }
+      }
+    }
+  ];
+
+  const ARENA_DOMAINS = [
+    {
+      id: "nvd_2026",
+      label: "NIST NVD 2026 + CISA KEV (Pilot 1)",
+      observed: "Observed (Dec 2026): 108,094 non-rejected CVEs (+146.9% YoY), 42,553 analyzed, 65,541 unanalyzed (60.63%). Yet CISA KEV stayed 98.08% analyzed (1.92% unanalyzed, OR = 46.0×)."
+    },
+    {
+      id: "arxiv_2026",
+      label: "arXiv Oct 2026 Policy Check (Pilot 2 · FT-04)",
+      observed: "Observed: Single-author caps began Oct 1, 2026, yet Oct (42,152) & Nov (41,912) exceeded Sept (40,363), accumulating +131,854 excess papers vs. pre-LLM M0 trend."
+    },
+    {
+      id: "openalex_2026",
+      label: "OpenAlex 2012–26 Audit Lag (Pilot 3 · FT-05)",
+      observed: "Observed: Retractions peaked at 14.83/10k (2022) then visually dropped to 0.59/10k (2026) solely due to 1–4 yr detection lag + a +90.7% corpus denominator jump (20.94M works/yr)."
+    },
+    {
+      id: "dtcc_t1",
+      label: "DTCC T+1 Clearing Compression (FT-06)",
+      observed: "Observed (May 2024): Cutting U.S. settlement window in half yielded 1.90% CNS fail rates (below 2.01% T+2 baseline) and -29% clearing funds (-$3.7B) via 94.55% pre-affirmation."
+    },
+    {
+      id: "tokugawa",
+      label: "Tokugawa Print Stability (1603–1867)",
+      observed: "Observed: Rapid urbanization, high literacy, and commercial woodblock print expansion coexisted with >250 years without systemic state collapse."
+    },
+    {
+      id: "singularity_2033",
+      label: "2033 Singularity & Earth Continuum (Pilot 5 · FT-07)",
+      observed: "Observed (OWID/UN WPP 2024): Pop growth peaked in 1964 (+2.25%/yr), fell to +0.88%/yr (2023), and crosses 2033 smoothly at 8.761B (+0.73%/yr)—while CVE arrivals run 20.2× faster."
+    }
+  ];
+
+  const ARENA_STRESS_SCENARIOS = {
+    nvd_shock: {
+      theoryA: "surviving",
+      theoryB: "naive_f",
+      domain: "nvd_2026",
+      preset: "nvd",
+      sandbox: { lambda: 4.8, steps: 3, parallel: 1.3, capacity: 1.1 }
+    },
+    dtcc_preverify: {
+      theoryA: "surviving",
+      theoryB: "naive_f",
+      domain: "dtcc_t1",
+      preset: "t1",
+      sandbox: { lambda: 2.8, steps: 4, parallel: 4.2, capacity: 2.1 }
+    },
+    openalex_lag: {
+      theoryA: "surviving",
+      theoryB: "tainter",
+      domain: "openalex_2026",
+      preset: "openalex",
+      sandbox: { lambda: 3.6, steps: 1, parallel: 1.0, capacity: 1.2 }
+    },
+    post2033_cliff: {
+      theoryA: "surviving",
+      theoryB: "panov",
+      domain: "singularity_2033",
+      preset: "post2033",
+      sandbox: { lambda: 3.2, steps: 3, parallel: 2.2, capacity: 1.4 }
+    }
+  };
+
+  const KIND_META = {
+    disprove: { label: "Disprove", cls: "verdict-falsified" },
+    counter: { label: "Counter-case", cls: "verdict-partial" },
+    theory: { label: "New theory", cls: "verdict-open" },
+    confirm: { label: "Confirm / Replicate", cls: "verdict-confirmed" }
+  };
+
+  const arenaState = {
+    ledger: [],
+    ledgerKind: "all",
+    ledgerQuery: ""
+  };
+
+  function renderSubstrateBars() {
+    const sub = window.EMPIRICAL_SNAPSHOT && window.EMPIRICAL_SNAPSHOT.substrate;
+    if (!sub || !Array.isArray(sub.substrateComparison)) {
+      substrateBarsEl.replaceChildren(createTextElement("p", "empty-state", "Substrate data snapshot unavailable."));
+      return;
+    }
+    if (substrateRatioBadgeEl && sub.cve_vs_pop_cagr_ratio) {
+      substrateRatioBadgeEl.textContent = `${sub.cve_vs_pop_cagr_ratio}×`;
+    }
+    const rows = sub.substrateComparison;
+    const maxCagr = Math.max(...rows.map((r) => Number(r.cagr_pct_yr) || 0), 1);
+
+    const nodes = rows.map((row) => {
+      const wrap = document.createElement("div");
+      wrap.className = "substrate-row";
+
+      const nameCol = document.createElement("div");
+      nameCol.className = "substrate-name";
+      nameCol.append(
+        createTextElement("strong", "", row.substrate),
+        createTextElement("span", "", `${row.start_val} -> ${row.end_val} (${row.multiplier_x}×) · ${row.trend_direction}`)
+      );
+
+      const track = document.createElement("div");
+      track.className = "substrate-bar-track";
+      const fill = document.createElement("div");
+      const pct = Math.max(4, Math.min(100, (Number(row.cagr_pct_yr) / maxCagr) * 100));
+      fill.className = Number(row.cagr_pct_yr) >= 10 ? "substrate-bar-fill is-hyper" : "substrate-bar-fill";
+      fill.style.width = `${pct.toFixed(1)}%`;
+      track.append(fill);
+
+      const metricCol = document.createElement("div");
+      metricCol.className = "substrate-metrics";
+      metricCol.append(
+        createTextElement("strong", "tabular-num", `+${Number(row.cagr_pct_yr).toFixed(2)}%/yr`),
+        createTextElement("span", "", row.window)
+      );
+
+      wrap.append(nameCol, track, metricCol);
+      return wrap;
+    });
+
+    substrateBarsEl.replaceChildren(...nodes);
+  }
+
+  function populateJuxtaposeSelectors() {
+    ARENA_THEORIES.forEach((th) => {
+      const optA = document.createElement("option");
+      optA.value = th.id;
+      optA.textContent = th.name;
+      const optB = optA.cloneNode(true);
+      juxTheoryASelect.append(optA);
+      juxTheoryBSelect.append(optB);
+    });
+    ARENA_DOMAINS.forEach((dom) => {
+      const opt = document.createElement("option");
+      opt.value = dom.id;
+      opt.textContent = dom.label;
+      juxDomainSelect.append(opt);
+    });
+
+    juxTheoryASelect.value = "surviving";
+    juxTheoryBSelect.value = "panov";
+    juxDomainSelect.value = "singularity_2033";
+  }
+
+  function renderJuxCard(cardEl, theory, domain) {
+    const entry = theory.predictions[domain.id] || {
+      verdict: "open",
+      verdictLabel: "Open / Untested",
+      prediction: "No formal prediction scored yet for this domain."
+    };
+
+    const head = document.createElement("div");
+    head.className = "jux-card-head";
+    head.append(
+      createTextElement("h4", "", theory.name),
+      createTextElement("span", `verdict-badge verdict-${entry.verdict}`, entry.verdictLabel)
+    );
+
+    const law = createTextElement("div", "jux-law", theory.law);
+
+    const predBlock = document.createElement("div");
+    predBlock.append(
+      createTextElement("span", "jux-block-label", "Framework prediction"),
+      createTextElement("p", "", entry.prediction)
+    );
+
+    const obsBlock = document.createElement("div");
+    obsBlock.append(
+      createTextElement("span", "jux-block-label", `Empirical record (${domain.label})`),
+      createTextElement("p", "", domain.observed)
+    );
+
+    cardEl.replaceChildren(head, law, predBlock, obsBlock);
+  }
+
+  function renderJuxtaposition() {
+    const thA = ARENA_THEORIES.find((t) => t.id === juxTheoryASelect.value) || ARENA_THEORIES[0];
+    const thB = ARENA_THEORIES.find((t) => t.id === juxTheoryBSelect.value) || ARENA_THEORIES[2];
+    const dom = ARENA_DOMAINS.find((d) => d.id === juxDomainSelect.value) || ARENA_DOMAINS[0];
+    renderJuxCard(juxCardA, thA, dom);
+    renderJuxCard(juxCardB, thB, dom);
+  }
+
+  function updateConservationSandbox() {
+    if (!sbLambdaEl || !sbStepsEl || !sbParallelEl || !sbCapacityEl) return;
+    const lambda = Number.parseFloat(sbLambdaEl.value);
+    const steps = Number.parseInt(sbStepsEl.value, 10);
+    const parallel = Number.parseFloat(sbParallelEl.value);
+    const capacity = Number.parseFloat(sbCapacityEl.value);
+
+    sbValLambdaEl.textContent = `${lambda.toFixed(2)}×`;
+    sbValStepsEl.textContent = `${steps} stage${steps > 1 ? "s" : ""}`;
+    sbValParallelEl.textContent = `${parallel.toFixed(2)}×`;
+    sbValCapacityEl.textContent = `${capacity.toFixed(2)}×`;
+
+    const tauN = 1 + 0.65 * (steps - 1);
+    const demandWork = lambda * tauN;
+    const capacityBudget = capacity * parallel;
+    const ratio = demandWork / capacityBudget;
+    const minErrorPct = Math.exp(-2.5) * Math.exp(-1.3 * (steps - 1)) * 100;
+
+    sbRatioEl.textContent = `${ratio.toFixed(2)}×`;
+
+    let regime = "Pre-Verified Equilibrium";
+    let cls = "regime-bounded";
+    let msg = `Inequality holds (demand ${demandWork.toFixed(2)} <= supply ${capacityBudget.toFixed(2)}). ${steps}-stage proofreading caps theoretical error around ${minErrorPct < 0.01 ? minErrorPct.toFixed(4) : minErrorPct.toFixed(2)}% without queue blowup (DTCC T+1 / Starlink regime).`;
+
+    if (steps === 1 && ratio > 1.05) {
+      regime = "Error Collapse Risk";
+      cls = "regime-overload";
+      msg = `With N=1 single-pass checking under high demand (${ratio.toFixed(2)}×), verification skips proofreading and approaches the 8.21% Boltzmann equilibrium error ceiling.`;
+    } else if (ratio > 2.2) {
+      regime = "Queue Explosion / Attrition";
+      cls = "regime-overload";
+      msg = `Conservation violated (${ratio.toFixed(2)}× over sustainable supply). Unless M_parallel expands upstream, unanalyzed queue backlog climbs past 50% (LBNL / NVD regime).`;
+    } else if (ratio > 1.0) {
+      regime = "Dual-Track Epistemic Bifurcation";
+      cls = "regime-saturated";
+      msg = `Moderate conservation overrun (${ratio.toFixed(2)}×). Expect express-lane triage keeping critical priorities ~98% checked while long-tail arrivals shed unanalyzed.`;
+    } else if (steps === 1) {
+      regime = "Shallow Equilibrium (Low Fidelity)";
+      cls = "regime-saturated";
+      msg = `Queues clear smoothly (${ratio.toFixed(2)}×), yet single-step checking leaves minimum error floor at 8.21%. Raise N alongside M_parallel to verify accurately.`;
+    }
+
+    sbRegimeEl.textContent = regime;
+    sbRegimeEl.className = `regime-label ${cls}`;
+    sbDetailEl.textContent = msg;
+  }
+
+  function renderInitialLiveFeedCards() {
+    const snap = window.EMPIRICAL_SNAPSHOT;
+    const arxivLast = snap && snap.arxiv && snap.arxiv.monthly24 ? snap.arxiv.monthly24[snap.arxiv.monthly24.length - 1] : null;
+    const placeholders = [
+      {
+        name: "arXiv Monthly Submissions CSV",
+        snapshotVal: arxivLast ? `${arxivLast.month}: ${arxivLast.observed.toLocaleString()} papers` : "426 monthly records",
+        endpoint: "arxiv.org/stats/get_monthly_submissions"
+      },
+      {
+        name: "OpenAlex Retracted Works API",
+        snapshotVal: snap && snap.openalex ? `${snap.openalex.totalRetracted.toLocaleString()} retracted works` : "91,939 retracted works",
+        endpoint: "api.openalex.org/works?filter=is_retracted:true"
+      },
+      {
+        name: "CISA KEV Live Catalog",
+        snapshotVal: "1,850 exploited vulnerabilities (2026.12.16)",
+        endpoint: "cisa.gov/.../known_exploited_vulnerabilities.json"
+      }
+    ];
+
+    const nodes = placeholders.map((item) => {
+      const card = document.createElement("div");
+      card.className = "live-feed-card";
+      const top = document.createElement("div");
+      top.className = "live-feed-top";
+      top.append(
+        createTextElement("strong", "", item.name),
+        createTextElement("span", "verdict-badge verdict-open", "Stored snapshot")
+      );
+      card.append(
+        top,
+        createTextElement("div", "live-feed-val tabular-num", item.snapshotVal),
+        createTextElement("p", "", `Endpoint: ${item.endpoint}`),
+        createTextElement("p", "", "Click “Run live feed check” to query live upstream values.")
+      );
+      return card;
+    });
+
+    verifyLiveResultsEl.replaceChildren(...nodes);
+  }
+
+  async function runLiveVerification() {
+    if (!verifyLiveBtn) return;
+    verifyLiveBtn.disabled = true;
+    verifyLiveStatusEl.textContent = "Querying arXiv, OpenAlex & CISA KEV via local backend...";
+
+    try {
+      const resp = await fetch("/api/verify-live");
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      const checkedAt = data.checkedAt ? new Date(data.checkedAt).toLocaleTimeString() : "now";
+      verifyLiveStatusEl.textContent = `Last checked at ${checkedAt} (${data.checkedAt})`;
+
+      const snap = window.EMPIRICAL_SNAPSHOT || {};
+      const cards = (data.feeds || []).map((feed) => {
+        const card = document.createElement("div");
+        card.className = "live-feed-card";
+
+        const top = document.createElement("div");
+        top.className = "live-feed-top";
+        top.append(
+          createTextElement("strong", "", feed.label || "External Feed"),
+          createTextElement(
+            "span",
+            `verdict-badge ${feed.ok ? "verdict-confirmed" : "verdict-falsified"}`,
+            feed.ok ? `Live OK · ${feed.ms}ms` : `Unavailable (${feed.status || "err"})`
+          )
+        );
+        card.append(top);
+
+        if (!feed.ok) {
+          card.append(
+            createTextElement("div", "live-feed-val", "Upstream timeout / offline"),
+            createTextElement("p", "", feed.error || `HTTP status ${feed.status}`)
+          );
+          return card;
+        }
+
+        if (typeof feed.totalMonths === "number") {
+          const latest = Array.isArray(feed.latestRows) && feed.latestRows.length
+            ? feed.latestRows[feed.latestRows.length - 1]
+            : null;
+          card.append(
+            createTextElement("div", "live-feed-val tabular-num", `${feed.totalMonths} total months live`),
+            createTextElement("p", "", latest ? `Latest upstream row: ${latest.join(" · ")}` : "Monthly CSV verified"),
+            createTextElement("p", "", `Stored atlas snapshot: 426 months (Oct 2026: 42,152)`)
+          );
+        } else if (typeof feed.totalRetractedWorks === "number") {
+          const localCount = snap.openalex ? snap.openalex.totalRetracted : 91939;
+          const delta = feed.totalRetractedWorks - localCount;
+          card.append(
+            createTextElement("div", "live-feed-val tabular-num", `${feed.totalRetractedWorks.toLocaleString()} live retracted`),
+            createTextElement("p", "", `Stored snapshot: ${localCount.toLocaleString()} (${delta >= 0 ? `+${delta}` : delta} delta)`),
+            createTextElement("p", "", "Supports tracking new retraction discoveries over time.")
+          );
+        } else if (typeof feed.totalKevCount === "number") {
+          const delta = feed.totalKevCount - 1850;
+          card.append(
+            createTextElement("div", "live-feed-val tabular-num", `${feed.totalKevCount.toLocaleString()} KEV entries`),
+            createTextElement("p", "", `Catalog version: ${feed.catalogVersion || "live"}`),
+            createTextElement("p", "", `Stored baseline: 1,850 (${delta >= 0 ? `+${delta}` : delta} since 2026.12.16)`)
+          );
+        }
+        return card;
+      });
+
+      verifyLiveResultsEl.replaceChildren(...cards);
+    } catch (err) {
+      verifyLiveStatusEl.textContent = `Live check failed: ${err.message}`;
+    } finally {
+      verifyLiveBtn.disabled = false;
+    }
+  }
+
+  function formatEntryMarkdown(entry) {
+    const kindMeta = KIND_META[entry.kind] || KIND_META.disprove;
+    const lines = [
+      `### [${kindMeta.label}] ${entry.target}`,
+      `- **ID:** \`${entry.id}\``,
+      `- **Author:** ${entry.author} · **Date:** ${entry.createdAt}`,
+      `- **Corroborate:** ${entry.corroborate || 0} · **Dispute:** ${entry.dispute || 0}`,
+      `- **Claim / Evidence:** ${entry.claim}`,
+      `- **Falsification / Replication Test:** ${entry.falsificationTest}`
+    ];
+    if (entry.evidenceUrl) {
+      lines.push(`- **Source / Reference:** ${entry.evidenceUrl}`);
+    }
+    return lines.join("\n");
+  }
+
+  async function voteChallenge(id, stance, btn) {
+    btn.disabled = true;
+    try {
+      const resp = await fetch(`/api/challenges/${encodeURIComponent(id)}/vote`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ stance })
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      if (data.entry) {
+        const idx = arenaState.ledger.findIndex((item) => item.id === id);
+        if (idx !== -1) arenaState.ledger[idx] = data.entry;
+        renderLedger();
+      }
+    } catch {
+      btn.disabled = false;
+    }
+  }
+
+  function createLedgerCard(entry) {
+    const card = document.createElement("article");
+    card.className = "ledger-card";
+
+    const kindMeta = KIND_META[entry.kind] || KIND_META.disprove;
+    const top = document.createElement("div");
+    top.className = "ledger-card-top";
+    const dateLabel = entry.createdAt ? String(entry.createdAt).slice(0, 10) : "";
+    top.append(
+      createTextElement("span", `verdict-badge ${kindMeta.cls}`, kindMeta.label),
+      createTextElement("span", "ledger-meta", `${entry.author} · ${dateLabel}`)
+    );
+
+    const target = createTextElement("h4", "ledger-target", entry.target);
+    const claim = createTextElement("p", "ledger-claim", entry.claim);
+    const test = createTextElement("p", "ledger-test", `Test / Falsifier: ${entry.falsificationTest || "Open for replication"}`);
+
+    const actions = document.createElement("div");
+    actions.className = "ledger-card-actions";
+
+    const votes = document.createElement("div");
+    votes.className = "ledger-votes";
+
+    const corrBtn = createTextElement("button", "vote-btn tabular-num", `Corroborate (${entry.corroborate || 0})`);
+    corrBtn.type = "button";
+    corrBtn.addEventListener("click", () => voteChallenge(entry.id, "corroborate", corrBtn));
+
+    const dispBtn = createTextElement("button", "vote-btn vote-btn-dispute tabular-num", `Dispute (${entry.dispute || 0})`);
+    dispBtn.type = "button";
+    dispBtn.addEventListener("click", () => voteChallenge(entry.id, "dispute", dispBtn));
+
+    const copyBtn = createTextElement("button", "vote-btn", "Copy PR Markdown");
+    copyBtn.type = "button";
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(formatEntryMarkdown(entry));
+        copyBtn.textContent = "Copied Markdown";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy PR Markdown";
+        }, 1800);
+      } catch {
+        copyBtn.textContent = "Clipboard blocked";
+      }
+    });
+
+    votes.append(corrBtn, dispBtn, copyBtn);
+    actions.append(votes);
+
+    if (
+      entry.evidenceUrl &&
+      (entry.evidenceUrl.startsWith("https://") ||
+        entry.evidenceUrl.startsWith("http://") ||
+        entry.evidenceUrl.startsWith("../"))
+    ) {
+      const link = document.createElement("a");
+      link.className = "source-link";
+      link.href = entry.evidenceUrl;
+      link.textContent = "Inspect source ↗";
+      if (entry.evidenceUrl.startsWith("http")) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      actions.append(link);
+    }
+
+    card.append(top, target, claim, test, actions);
+    return card;
+  }
+
+  function renderLedger() {
+    const query = arenaState.ledgerQuery.trim().toLowerCase();
+    const kind = arenaState.ledgerKind;
+    const filtered = arenaState.ledger.filter((entry) => {
+      const matchesKind = kind === "all" || entry.kind === kind;
+      const text = `${entry.author} ${entry.target} ${entry.claim} ${entry.falsificationTest || ""}`.toLowerCase();
+      return matchesKind && (!query || text.includes(query));
+    });
+
+    ledgerListEl.replaceChildren(
+      ...(filtered.length
+        ? filtered.map(createLedgerCard)
+        : [createTextElement("p", "empty-state", "No community challenges or theories match those filters.")])
+    );
+
+    if (ledgerCountEl) {
+      ledgerCountEl.textContent = `${filtered.length} of ${arenaState.ledger.length} persisted community challenges, counter-cases & new theories`;
+    }
+  }
+
+  async function loadLedger() {
+    try {
+      const resp = await fetch("/api/challenges");
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      arenaState.ledger = Array.isArray(data.items) ? data.items : [];
+      renderLedger();
+    } catch {
+      ledgerListEl.replaceChildren(
+        createTextElement("p", "empty-state", "Community challenge ledger could not be loaded from /api/challenges.")
+      );
+    }
+  }
+
+  if (challengeForm) {
+    challengeForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      cfStatusEl.className = "form-status";
+      cfStatusEl.textContent = "Publishing to ledger...";
+      cfSubmitBtn.disabled = true;
+
+      try {
+        const payload = {
+          author: cfAuthorEl.value.trim(),
+          kind: cfKindEl.value,
+          target: cfTargetEl.value.trim(),
+          claim: cfClaimEl.value.trim(),
+          falsificationTest: cfTestEl.value.trim(),
+          evidenceUrl: cfUrlEl.value.trim()
+        };
+        const resp = await fetch("/api/challenges", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error(data.error || `HTTP ${resp.status}`);
+        }
+        if (data.entry) {
+          arenaState.ledger.unshift(data.entry);
+          arenaState.ledgerKind = "all";
+          ledgerTabs.forEach((t) => {
+            const active = t.dataset.ledgerKind === "all";
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          renderLedger();
+          challengeForm.reset();
+          cfStatusEl.textContent = "Published! Added to data/community_challenges.json.";
+        }
+      } catch (err) {
+        cfStatusEl.className = "form-status is-error";
+        cfStatusEl.textContent = err.message || "Submission failed.";
+      } finally {
+        cfSubmitBtn.disabled = false;
+      }
+    });
+  }
+
+  stressBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cfg = ARENA_STRESS_SCENARIOS[btn.dataset.stress];
+      if (!cfg) return;
+      juxTheoryASelect.value = cfg.theoryA;
+      juxTheoryBSelect.value = cfg.theoryB;
+      juxDomainSelect.value = cfg.domain;
+      renderJuxtaposition();
+
+      if (cfg.sandbox) {
+        sbLambdaEl.value = String(cfg.sandbox.lambda);
+        sbStepsEl.value = String(cfg.sandbox.steps);
+        sbParallelEl.value = String(cfg.sandbox.parallel);
+        sbCapacityEl.value = String(cfg.sandbox.capacity);
+        updateConservationSandbox();
+      }
+      if (cfg.preset) {
+        applyPreset(cfg.preset);
+      }
+    });
+  });
+
+  [juxTheoryASelect, juxTheoryBSelect, juxDomainSelect].forEach((sel) => {
+    sel.addEventListener("change", renderJuxtaposition);
+  });
+
+  [sbLambdaEl, sbStepsEl, sbParallelEl, sbCapacityEl].forEach((inp) => {
+    inp.addEventListener("input", updateConservationSandbox);
+  });
+
+  if (verifyLiveBtn) {
+    verifyLiveBtn.addEventListener("click", runLiveVerification);
+  }
+
+  ledgerTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      arenaState.ledgerKind = tab.dataset.ledgerKind || "all";
+      ledgerTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      renderLedger();
+    });
+  });
+
+  if (ledgerSearchEl) {
+    ledgerSearchEl.addEventListener("input", () => {
+      arenaState.ledgerQuery = ledgerSearchEl.value;
+      renderLedger();
+    });
+  }
+
+  if (exportMdBtn) {
+    exportMdBtn.addEventListener("click", async () => {
+      const md = [
+        "# Dual-Spiral Community Proof & Disproof Ledger Export",
+        `Exported: ${new Date().toISOString()} · Total entries: ${arenaState.ledger.length}`,
+        "",
+        ...arenaState.ledger.map((e) => formatEntryMarkdown(e) + "\n")
+      ].join("\n");
+      try {
+        await navigator.clipboard.writeText(md);
+        exportMdBtn.textContent = "Copied full Markdown";
+        setTimeout(() => {
+          exportMdBtn.textContent = "Copy full ledger (Markdown)";
+        }, 1800);
+      } catch {
+        exportMdBtn.textContent = "Clipboard blocked";
+      }
+    });
+  }
+
+  if (exportJsonBtn) {
+    exportJsonBtn.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(arenaState.ledger, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dual_spiral_community_ledger.json";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  renderSubstrateBars();
+  populateJuxtaposeSelectors();
+  renderJuxtaposition();
+  updateConservationSandbox();
+  renderInitialLiveFeedCards();
+  loadLedger();
+})();
+
+/* ==========================================================================
+   08 / PROGRAMMABLE DUAL-SPIRAL VERIFICATION ENGINE WORKBENCH
+   ========================================================================== */
+
+(function initEngineWorkbench() {
+  const profileSelect = document.querySelector("#engine-profile-select");
+  const domainQuestionEl = document.querySelector("#engine-domain-question");
+  const statusLabelEl = document.querySelector("#engine-status-label");
+  const horizonSummaryEl = document.querySelector("#engine-horizon-summary");
+  const applySaveBtn = document.querySelector("#engine-apply-save-btn");
+  const exportCsvBtn = document.querySelector("#engine-export-csv-btn");
+  const exportJsonBtn = document.querySelector("#engine-export-json-btn");
+
+  const arrivalInput = document.querySelector("#eng-arrival-growth");
+  const capacityInput = document.querySelector("#eng-capacity-growth");
+  const preverifyInput = document.querySelector("#eng-preverify");
+  const stepsInput = document.querySelector("#eng-steps");
+  const modularityInput = document.querySelector("#eng-modularity");
+  const lagInput = document.querySelector("#eng-audit-lag");
+  const triageToggle = document.querySelector("#eng-triage-toggle");
+
+  const valArrivalEl = document.querySelector("#eng-val-arrival");
+  const valCapacityEl = document.querySelector("#eng-val-capacity");
+  const valPreverifyEl = document.querySelector("#eng-val-preverify");
+  const valStepsEl = document.querySelector("#eng-val-steps");
+  const valModularityEl = document.querySelector("#eng-val-modularity");
+  const valLagEl = document.querySelector("#eng-val-lag");
+
+  const kpiBacklogEl = document.querySelector("#eng-kpi-backlog");
+  const kpiTippingEl = document.querySelector("#eng-kpi-tipping");
+  const kpiBlindspotEl = document.querySelector("#eng-kpi-blindspot");
+  const kpiCascadeEl = document.querySelector("#eng-kpi-cascade");
+  const interventionNoteEl = document.querySelector("#engine-intervention-note");
+
+  const rolloutCanvas = document.querySelector("#engine-rollout-canvas");
+  const phaseCanvas = document.querySelector("#engine-phase-canvas");
+  const phaseHoverEl = document.querySelector("#engine-phase-hover");
+  const capGridEl = document.querySelector("#engine-capabilities-grid");
+
+  if (!profileSelect || !rolloutCanvas || !phaseCanvas) {
+    return;
+  }
+
+  const engineState = {
+    profiles: [],
+    selectedProfileId: "nvd_cyber",
+    currentParams: null,
+    lastSim: null,
+    lastSweep: null,
+    debounceTimer: null,
+    hoveredCell: null
+  };
+
+  function syncSlidersFromParams(p) {
+    arrivalInput.value = String(p.arrivalGrowthPct);
+    capacityInput.value = String(p.capacityGrowthPct);
+    preverifyInput.value = String(p.preverifyShare);
+    stepsInput.value = String(p.proofreadSteps);
+    modularityInput.value = String(p.modularity);
+    lagInput.value = String(p.auditLagYears);
+    triageToggle.checked = Boolean(p.triageEnabled);
+    updateSliderLabels();
+  }
+
+  function updateSliderLabels() {
+    valArrivalEl.textContent = `+${Number.parseFloat(arrivalInput.value).toFixed(1)}%/yr`;
+    valCapacityEl.textContent = `+${Number.parseFloat(capacityInput.value).toFixed(1)}%/yr`;
+    valPreverifyEl.textContent = `${Math.round(Number.parseFloat(preverifyInput.value) * 100)}%`;
+    const st = Number.parseInt(stepsInput.value, 10);
+    valStepsEl.textContent = `${st} stage${st > 1 ? "s" : ""}`;
+    valModularityEl.textContent = Number.parseFloat(modularityInput.value).toFixed(2);
+    valLagEl.textContent = `${Number.parseFloat(lagInput.value).toFixed(1)} yr`;
+  }
+
+  function readParamsFromUI() {
+    const prof = engineState.profiles.find((pr) => pr.id === engineState.selectedProfileId);
+    const base = prof ? { ...prof.params } : {};
+    return {
+      ...base,
+      arrivalGrowthPct: Number.parseFloat(arrivalInput.value),
+      capacityGrowthPct: Number.parseFloat(capacityInput.value),
+      preverifyShare: Number.parseFloat(preverifyInput.value),
+      proofreadSteps: Number.parseInt(stepsInput.value, 10),
+      modularity: Number.parseFloat(modularityInput.value),
+      auditLagYears: Number.parseFloat(lagInput.value),
+      triageEnabled: Boolean(triageToggle.checked)
+    };
+  }
+
+  function drawRolloutChart() {
+    const sim = engineState.lastSim;
+    if (!sim || !Array.isArray(sim.timeline)) return;
+    const rows = sim.timeline;
+    const ctx = rolloutCanvas.getContext("2d");
+    const w = rolloutCanvas.width;
+    const h = rolloutCanvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 48;
+    const padR = 46;
+    const padT = 26;
+    const padB = 28;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+
+    // Log-compressed volume index so +24%/yr surges remain readable alongside capacity
+    const logVals = rows.map((r) => Math.log10(Math.max(10, r.arrivalsIndex)));
+    const minLog = Math.min(1.8, ...logVals);
+    const maxLog = Math.max(2.6, ...logVals) * 1.04;
+
+    const xOf = (i) => padL + (i / Math.max(1, rows.length - 1)) * plotW;
+    const yLog = (val) => {
+      const lv = Math.log10(Math.max(10, val));
+      return padT + plotH - ((lv - minLog) / Math.max(0.2, maxLog - minLog)) * plotH;
+    };
+    const yPct = (pct) => padT + plotH - (Math.max(0, Math.min(100, pct)) / 100) * plotH;
+
+    // Hairline horizontal grid (0%, 50%, 100% backlog reference)
+    ctx.strokeStyle = "rgba(21, 59, 74, 0.10)";
+    ctx.lineWidth = 1;
+    [0, 50, 100].forEach((pct) => {
+      const yy = yPct(pct);
+      ctx.beginPath();
+      ctx.moveTo(padL, yy);
+      ctx.lineTo(w - padR, yy);
+      ctx.stroke();
+      ctx.fillStyle = "#60737d";
+      ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+      ctx.fillText(`${pct}%`, w - padR + 6, yy + 3);
+    });
+
+    // Shaded unverified backlog % area
+    ctx.fillStyle = "rgba(153, 78, 72, 0.14)";
+    ctx.beginPath();
+    ctx.moveTo(xOf(0), yPct(0));
+    rows.forEach((r, i) => ctx.lineTo(xOf(i), yPct(r.backlogSharePct)));
+    ctx.lineTo(xOf(rows.length - 1), yPct(0));
+    ctx.closePath();
+    ctx.fill();
+
+    // Backlog % dashed line
+    ctx.strokeStyle = "#994e48";
+    ctx.lineWidth = 1.8;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    rows.forEach((r, i) => {
+      if (i === 0) ctx.moveTo(xOf(i), yPct(r.backlogSharePct));
+      else ctx.lineTo(xOf(i), yPct(r.backlogSharePct));
+    });
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Arrivals curve (solid navy, log scale)
+    ctx.strokeStyle = "#153b4a";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    rows.forEach((r, i) => {
+      if (i === 0) ctx.moveTo(xOf(i), yLog(r.arrivalsIndex));
+      else ctx.lineTo(xOf(i), yLog(r.arrivalsIndex));
+    });
+    ctx.stroke();
+
+    // Verified throughput curve (solid teal, log scale)
+    ctx.strokeStyle = "#16776f";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    rows.forEach((r, i) => {
+      if (i === 0) ctx.moveTo(xOf(i), yLog(r.verifiedIndex));
+      else ctx.lineTo(xOf(i), yLog(r.verifiedIndex));
+    });
+    ctx.stroke();
+
+    // First overload marker if triggered
+    const tipYear = sim.summary && (sim.summary.firstOverloadYear || sim.summary.firstSaturationYear);
+    if (tipYear) {
+      const idx = rows.findIndex((r) => r.year === tipYear);
+      if (idx !== -1) {
+        const xx = xOf(idx);
+        ctx.strokeStyle = "rgba(167, 107, 27, 0.7)";
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.moveTo(xx, padT);
+        ctx.lineTo(xx, padT + plotH);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#82510f";
+        ctx.font = "700 10px ui-monospace, SFMono-Regular, monospace";
+        ctx.fillText(`Shift ${tipYear}`, Math.min(w - padR - 64, xx + 4), padT + 11);
+      }
+    }
+
+    // X-axis year labels
+    ctx.fillStyle = "#60737d";
+    ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+    ctx.fillText(String(rows[0].year), padL, h - 8);
+    const midIdx = Math.floor(rows.length / 2);
+    ctx.fillText(String(rows[midIdx].year), xOf(midIdx) - 14, h - 8);
+    ctx.fillText(String(rows[rows.length - 1].year), w - padR - 28, h - 8);
+    ctx.fillText("log10", 6, padT + 8);
+
+    // Compact legend
+    drawChartLegend(ctx, padL, 12, w - padR, [
+      { color: "#153b4a", text: "— Arrivals (log)" },
+      { color: "#16776f", text: "— Verified (log)" },
+      { color: "#994e48", text: "-- Backlog %" }
+    ]);
+  }
+
+  function cellColor(cell) {
+    if (cell.statusTone === "nominal" && cell.backlogSharePct < 10) {
+      return "rgba(22, 119, 111, 0.78)";
+    }
+    if (cell.statusTone === "warning" || cell.backlogSharePct < 45) {
+      return "rgba(167, 107, 27, 0.72)";
+    }
+    return "rgba(153, 78, 72, 0.80)";
+  }
+
+  function drawPhaseHeatmap() {
+    const sweep = engineState.lastSweep;
+    if (!sweep || !Array.isArray(sweep.cells)) return;
+    const ctx = phaseCanvas.getContext("2d");
+    const w = phaseCanvas.width;
+    const h = phaseCanvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 44;
+    const padR = 14;
+    const padT = 18;
+    const padB = 34;
+    const cols = sweep.growthSteps.length;
+    const rows = sweep.preverifySteps.length;
+    const cellW = (w - padL - padR) / cols;
+    const cellH = (h - padT - padB) / rows;
+
+    sweep.cells.forEach((cell) => {
+      const ci = sweep.growthSteps.indexOf(cell.arrivalGrowthPct);
+      const ri = rows - 1 - sweep.preverifySteps.indexOf(cell.preverifyShare);
+      const x = padL + ci * cellW;
+      const y = padT + ri * cellH;
+      ctx.fillStyle = cellColor(cell);
+      ctx.fillRect(x + 1, y + 1, cellW - 2, cellH - 2);
+
+      if (engineState.hoveredCell === cell) {
+        ctx.strokeStyle = "#102f3b";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x + 1, y + 1, cellW - 2, cellH - 2);
+      }
+    });
+
+    // Plot current parameter marker crosshair
+    const p = engineState.currentParams;
+    if (p) {
+      const maxG = sweep.growthSteps[sweep.growthSteps.length - 1];
+      const gx = padL + (Math.max(0, Math.min(maxG, p.arrivalGrowthPct)) / maxG) * (w - padL - padR);
+      const py = padT + (1 - Math.max(0, Math.min(0.96, p.preverifyShare)) / 0.96) * (h - padT - padB);
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(gx, py, 5.5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#102f3b";
+      ctx.beginPath();
+      ctx.arc(gx, py, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = "#60737d";
+    ctx.font = "600 10px ui-monospace, SFMono-Regular, monospace";
+    sweep.growthSteps.forEach((g, ci) => {
+      if (ci % 2 === 0 || ci === cols - 1) {
+        ctx.fillText(`+${g}%`, padL + ci * cellW + 4, h - 14);
+      }
+    });
+    sweep.preverifySteps.forEach((pv, idx) => {
+      if (idx % 2 === 0 || idx === rows - 1) {
+        const ri = rows - 1 - idx;
+        ctx.fillText(`${Math.round(pv * 100)}%`, 6, padT + ri * cellH + cellH * 0.65);
+      }
+    });
+    ctx.fillText("Arrival CAGR ->", padL + 52, h - 2);
+  }
+
+  function renderSimulationReadout(sim) {
+    if (!sim || !sim.summary) return;
+    const end = sim.summary.endState;
+    const glyph = end.statusTone === "nominal" ? "●" : end.statusTone === "warning" ? "▲" : "✖";
+    statusLabelEl.textContent = `${glyph} ${end.regime}`;
+    statusLabelEl.className = `engine-state-tag tone-${end.statusTone}`;
+    horizonSummaryEl.textContent = sim.summary.verdictHeadline;
+
+    kpiBacklogEl.textContent = `${end.backlogSharePct.toFixed(1)}%`;
+    const tip = sim.summary.firstOverloadYear || sim.summary.firstCascadeYear || sim.summary.firstSaturationYear;
+    kpiTippingEl.textContent = tip ? String(tip) : "Bounded";
+    kpiBlindspotEl.textContent = `${end.blindspotRatio.toFixed(2)}×`;
+    kpiCascadeEl.textContent = end.cascadeRisk.toFixed(2);
+    interventionNoteEl.textContent = sim.intervention ? sim.intervention.note : "";
+
+    drawRolloutChart();
+  }
+
+  async function runEngineUpdate(includeSweep) {
+    const p = readParamsFromUI();
+    engineState.currentParams = p;
+
+    try {
+      const simProm = fetch("/api/engine/simulate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(p)
+      }).then((r) => r.json());
+
+      const sweepProm = includeSweep
+        ? fetch("/api/engine/sweep", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(p)
+          }).then((r) => r.json())
+        : Promise.resolve(engineState.lastSweep);
+
+      const [sim, sweep] = await Promise.all([simProm, sweepProm]);
+      engineState.lastSim = sim;
+      engineState.lastSweep = sweep;
+      renderSimulationReadout(sim);
+      drawPhaseHeatmap();
+    } catch (err) {
+      horizonSummaryEl.textContent = `Engine computation failed: ${err.message}`;
+    }
+  }
+
+  function scheduleEngineUpdate(includeSweep) {
+    if (engineState.debounceTimer) clearTimeout(engineState.debounceTimer);
+    engineState.debounceTimer = setTimeout(() => runEngineUpdate(includeSweep), 90);
+  }
+
+  function renderSectorCards(results) {
+    const cards = results.map(({ profile, sim }) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `engine-cap-card${profile.id === engineState.selectedProfileId ? " is-selected" : ""}`;
+      btn.addEventListener("click", () => {
+        selectProfile(profile.id);
+      });
+      const end = sim.summary.endState;
+      const glyph = end.statusTone === "nominal" ? "●" : end.statusTone === "warning" ? "▲" : "✖";
+      btn.append(
+        createTextElement("span", "engine-cap-meta", profile.sector),
+        createTextElement("strong", "", profile.name),
+        createTextElement("p", "", profile.question),
+        createTextElement("span", "engine-cap-outcome tabular-num", `${glyph} Baseline ${end.year}: ${end.backlogSharePct}% backlog · Blindspot ${end.blindspotRatio.toFixed(1)}×`)
+      );
+      return btn;
+    });
+    capGridEl.replaceChildren(...cards);
+  }
+
+  async function selectProfile(profileId) {
+    const prof = engineState.profiles.find((p) => p.id === profileId) || engineState.profiles[0];
+    if (!prof) return;
+    engineState.selectedProfileId = prof.id;
+    profileSelect.value = prof.id;
+    domainQuestionEl.textContent = prof.question;
+    syncSlidersFromParams(prof.params);
+
+    Array.from(capGridEl.children).forEach((el, idx) => {
+      const item = engineState.profiles[idx];
+      if (item) el.classList.toggle("is-selected", item.id === prof.id);
+    });
+
+    await runEngineUpdate(true);
+  }
+
+  async function bootstrapEngine() {
+    try {
+      const resp = await fetch("/api/engine/profiles");
+      const data = await resp.json();
+      engineState.profiles = Array.isArray(data.profiles) ? data.profiles : [];
+      if (!engineState.profiles.length) return;
+
+      engineState.profiles.forEach((prof) => {
+        const opt = document.createElement("option");
+        opt.value = prof.id;
+        opt.textContent = prof.name;
+        profileSelect.append(opt);
+      });
+
+      // Run batch baseline simulations across all 6 profiles concurrently to populate sector matrix
+      const batch = await Promise.all(
+        engineState.profiles.map(async (profile) => {
+          const r = await fetch("/api/engine/simulate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(profile.params)
+          });
+          return { profile, sim: await r.json() };
+        })
+      );
+      renderSectorCards(batch);
+      await selectProfile(engineState.profiles[0].id);
+    } catch (err) {
+      horizonSummaryEl.textContent = `Could not load engine profiles: ${err.message}`;
+    }
+  }
+
+  profileSelect.addEventListener("change", () => selectProfile(profileSelect.value));
+
+  [arrivalInput, capacityInput, preverifyInput, stepsInput, modularityInput, lagInput].forEach((inp) => {
+    inp.addEventListener("input", () => {
+      updateSliderLabels();
+      const shouldResweep = inp === capacityInput || inp === stepsInput || inp === modularityInput;
+      scheduleEngineUpdate(shouldResweep);
+    });
+  });
+
+  triageToggle.addEventListener("change", () => scheduleEngineUpdate(true));
+
+  if (applySaveBtn) {
+    applySaveBtn.addEventListener("click", () => {
+      const inv = engineState.lastSim && engineState.lastSim.intervention;
+      if (!inv) return;
+      preverifyInput.value = String(inv.recommendedPreverifyShare);
+      modularityInput.value = String(inv.recommendedModularity);
+      stepsInput.value = String(inv.recommendedProofreadSteps);
+      if (inv.recommendedCapacityBoostPct > 0) {
+        const curCap = Number.parseFloat(capacityInput.value);
+        capacityInput.value = String(Math.min(35, (curCap + inv.recommendedCapacityBoostPct).toFixed(1)));
+      }
+      updateSliderLabels();
+      runEngineUpdate(true);
+    });
+  }
+
+  if (exportCsvBtn) {
+    exportCsvBtn.addEventListener("click", () => {
+      const sim = engineState.lastSim;
+      if (!sim || !Array.isArray(sim.timeline)) return;
+      const headers = [
+        "year",
+        "arrivals_index",
+        "verified_index",
+        "backlog_share_pct",
+        "critical_clearance_pct",
+        "effective_error_pct",
+        "apparent_error_pct",
+        "blindspot_ratio",
+        "cascade_risk",
+        "regime"
+      ];
+      const lines = [
+        headers.join(","),
+        ...sim.timeline.map((r) =>
+          [
+            r.year,
+            r.arrivalsIndex,
+            r.verifiedIndex,
+            r.backlogSharePct,
+            r.criticalClearancePct,
+            r.effectiveErrorPct,
+            r.apparentErrorPct,
+            r.blindspotRatio,
+            r.cascadeRisk,
+            `"${String(r.regime).replace(/"/g, '""')}"`
+          ].join(",")
+        )
+      ];
+      const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `dual_spiral_engine_${engineState.selectedProfileId}.csv`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  if (exportJsonBtn) {
+    exportJsonBtn.addEventListener("click", () => {
+      if (!engineState.lastSim) return;
+      const blob = new Blob([JSON.stringify(engineState.lastSim, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `dual_spiral_engine_${engineState.selectedProfileId}.json`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  phaseCanvas.addEventListener("pointermove", (e) => {
+    const sweep = engineState.lastSweep;
+    if (!sweep || !Array.isArray(sweep.cells)) return;
+    const rect = phaseCanvas.getBoundingClientRect();
+    const scaleX = phaseCanvas.width / rect.width;
+    const scaleY = phaseCanvas.height / rect.height;
+    const px = (e.clientX - rect.left) * scaleX;
+    const py = (e.clientY - rect.top) * scaleY;
+
+    const padL = 44;
+    const padR = 14;
+    const padT = 18;
+    const padB = 34;
+    const cols = sweep.growthSteps.length;
+    const rows = sweep.preverifySteps.length;
+    const cellW = (phaseCanvas.width - padL - padR) / cols;
+    const cellH = (phaseCanvas.height - padT - padB) / rows;
+    const ci = Math.floor((px - padL) / cellW);
+    const ri = Math.floor((py - padT) / cellH);
+
+    if (ci >= 0 && ci < cols && ri >= 0 && ri < rows) {
+      const growth = sweep.growthSteps[ci];
+      const preverify = sweep.preverifySteps[rows - 1 - ri];
+      const cell = sweep.cells.find((c) => c.arrivalGrowthPct === growth && c.preverifyShare === preverify);
+      if (cell) {
+        engineState.hoveredCell = cell;
+        phaseHoverEl.textContent = `+${growth}%/yr · ${Math.round(preverify * 100)}% pre-verify -> ${cell.backlogSharePct}% backlog`;
+        drawPhaseHeatmap();
+      }
+    }
+  });
+
+  phaseCanvas.addEventListener("pointerleave", () => {
+    engineState.hoveredCell = null;
+    phaseHoverEl.textContent = "Growth %/yr vs. upstream pre-verify";
+    drawPhaseHeatmap();
+  });
+
+  window.addEventListener("resize", () => {
+    drawRolloutChart();
+    drawPhaseHeatmap();
+  });
+
+  bootstrapEngine();
+})();
+
+

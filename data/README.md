@@ -54,7 +54,7 @@ Reproducible ingestion script: `data/fetch_empirical_pilots.mjs`.
    - **Derived census:** `data/nvd_backlog_timeseries.json`
    - **Source URL:** `https://nvd.nist.gov/feeds/json/cve/2.0/nvdcve-2.0-{2019..2026}.json.gz`
    - **Licence:** US Federal Government Public Domain (17 U.S.C. § 105)
-   - **Units & coverage:** Exact CVE publication counts, `vulnStatus` tallies (`Analyzed`, `Modified`, `Awaiting Analysis`, `Undergoing Analysis`, `Deferred`, `Rejected`), monthly rollups, and CISA KEV cross-checks from 2019-01 through 2026-12-10 feed snapshots.
+   - **Units & coverage:** Exact CVE publication counts, `vulnStatus` tallies (`Analyzed`, `Modified`, `Received`, `Awaiting Analysis`, `Undergoing Analysis`, `Deferred`, `Rejected`), monthly rollups, and CISA KEV cross-checks from 2019-01 through 2026-12-10 feed snapshots.
    - **Limitations:** Cross-sectional status snapshot as of Dec 2026; `lastModified - published` includes subsequent re-modifications; Feb 2024+ reflects NIST's documented shift toward selective prioritization rather than uniform queueing.
 
 2. **CISA Known Exploited Vulnerabilities (KEV) Catalog**
@@ -76,3 +76,8 @@ Reproducible ingestion script: `data/fetch_empirical_pilots.mjs`.
    - **Licence:** CC0 1.0 Universal Public Domain Dedication
    - **Limitations:** Grouped by `publication_year` rather than `retraction_year`, creating 1–4 year right-censoring in 2024–2026; indexed `total_works` jumped sharply in 2025–2026 (14.6M and 20.9M vs 11.0M in 2024), creating a corpus-expansion denominator shift.
 
+5. **Planetary Earth Continuum & Post-2033 Demographic/Macro-Historical Series (4.0 Ga – 2100 CE)**
+   - **Derived JSON:** `data/planetary_earth_history.json`
+   - **Source URLs:** OWID / HYDE 3.3 / UN WPP 2024 Population (`population.csv`, `population-with-un-projections.csv`), Maddison Project Database 2023 (`gdp-per-capita-maddison.csv`), Energy Institute / Vaclav Smil Global Primary Energy (`global-primary-energy.csv`), plus published Panov (2005) / Snooks (1996) / Korotayev (2018) 20-transition biosphere chronology (`arxiv:physics/0412096`).
+   - **Licence:** CC BY 4.0 (OWID/MPD/UN) + cited academic chronology.
+   - **Limitations:** Deep evolutionary transition dates carry paleontological uncertainty; pre-1950 demographic and Maddison series are historical reconstructions; 2024–2100 values are explicitly flagged `is_projection: true` (UN WPP 2024 Medium Variant).

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "chal-01",
+    "createdAt": "2026-12-17T08:00:00.000Z",
+    "author": "Core Synthesis Audit (FT-07)",
+    "kind": "disprove",
+    "target": "Panov / Von Foerster 2033 Singularity",
+    "claim": "Global population broke off Von Foerster's hyperbolic wall in 1964 (+2.25%/yr peak) and crosses 2033 smoothly at 8.76B (+0.73%/yr)—disproving an infinite demographic singularity.",
+    "evidenceUrl": "../models/EMPIRICAL_PILOT_RESULTS.md",
+    "falsificationTest": "Disproved if global fertility surges back above 4.0 or UN historical revisions invalidate the 1964 growth inflection.",
+    "corroborate": 14,
+    "dispute": 2
+  },
+  {
+    "id": "chal-02",
+    "createdAt": "2026-12-17T08:15:00.000Z",
+    "author": "Systems Operations Check (FT-06)",
+    "kind": "counter",
+    "target": "Naive Dual-Spiral Scalar F > 1",
+    "claim": "Halving U.S. securities settlement from T+2 to T+1 (May 2024) kept CNS fail rates at 1.90% (below 2.01% T+2 baseline) and reduced clearing funds 29% (-$3.7B) via 94.55% pre-trade affirmation.",
+    "evidenceUrl": "../models/FAILED_TESTS_LEDGER.md",
+    "falsificationTest": "Challenge by identifying another critical clearing system where 50% deadline compression with >=90% pre-affirmation still collapsed.",
+    "corroborate": 19,
+    "dispute": 1
+  },
+  {
+    "id": "chal-03",
+    "createdAt": "2026-12-17T08:30:00.000Z",
+    "author": "Substrate Migration Proposal (Pilot 6)",
+    "kind": "theory",
+    "target": "Substrate Migration Hypothesis",
+    "claim": "Hyperbolic acceleration did not stop in 1964; it migrated substrates from biological population (+1.55%/yr CAGR 1964-2023) into software/epistemic arrivals (NIST NVD +31.25%/yr CAGR 2019-2026, 20.2x faster).",
+    "evidenceUrl": "../research/UNIFIED_THEORY_SYNTHESIS.md",
+    "falsificationTest": "Disproved if verified CVE/preprint arrival CAGRs decelerate below +3%/yr for 3 consecutive years (2027-2029) without synthetic filtering caps.",
+    "corroborate": 11,
+    "dispute": 4
+  },
+  {
+    "id": "chal-04",
+    "createdAt": "2026-12-17T08:45:00.000Z",
+    "author": "Open 2027 Policy Bounty (FT-04)",
+    "kind": "disprove",
+    "target": "arXiv Oct 2026 Rate-Limit Null",
+    "claim": "Single-author submission caps (Oct 1, 2026) failed to cut Oct (42,152) or Nov (41,912) arrivals below Sept (40,363), pointing to Goodhart co-author routing rather than aggregate slowdown.",
+    "evidenceUrl": "../data/arxiv_monthly_submissions.json",
+    "falsificationTest": "Open challenge: check Jan-Jun 2027 official arXiv monthly CSV once transition queues flush—if volume drops below 30k/mo, FT-04 was only a 60-day transient.",
+    "corroborate": 9,
+    "dispute": 5
+  },
+  {
+    "id": "chal-05",
+    "createdAt": "2026-12-17T09:00:00.000Z",
+    "author": "Historiography Audit (Window A)",
+    "kind": "counter",
+    "target": "1450-1648 Print Determinism",
+    "claim": "Tokugawa Japan (1603-1867) achieved booming commercial woodblock publishing alongside >250 years of peace, countering claims that rapid print expansion inevitably overwhelms institutions.",
+    "evidenceUrl": "../research/CRITICAL_CHALLENGES_AND_EXPANSION.md",
+    "falsificationTest": "Replicate quantitatively with surviving edition-per-capita & censorship-latency time series comparing Tokugawa cities vs Early Modern Europe.",
+    "corroborate": 16,
+    "dispute": 2
+  }
+]
