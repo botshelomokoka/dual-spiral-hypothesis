@@ -16,8 +16,8 @@ information or abstract was checked; it does not mean the full work was read.
 
 ### The original friction expression has a sign and interpretation problem
 
-If \(I\) is institutional latency, a larger \(I\) means a slower response.
-Placing \(I\) in the denominator makes the proposed \(F\) decrease as response
+If `I` is institutional latency, a larger `I` means a slower response.
+Placing `I` in the denominator makes the proposed `F` decrease as response
 slows. Replacing latency with its reciprocal could repair that sign in a
 formula, but it would not resolve the measurement, construct-validity,
 normalization, causal or threshold questions. Do not silently make this
@@ -33,32 +33,29 @@ relationships is not yet established.
 ### A timescale ratio can express an ordering, not a universal tipping point
 
 If two case-defined times are measured in the same units,
-\[
-R_{\\mathrm{time}} = \\frac{\\tau_{\\mathrm{adapt}}}{\\tau_{\\mathrm{prop}}}
-\]
-is dimensionless. \(R_{\\mathrm{time}}>1\) then says only that the specified
-adaptation cycle takes longer than the specified propagation interval. It
-does not by itself show that an outcome occurred, that the two processes are
-causally linked, or that a system is unstable. Definitions of the event,
-propagation path, adaptation endpoint, and relevant observation window are
-part of the hypothesis, not implementation details.
+`R_time = tau_adapt / tau_prop` is dimensionless. `R_time > 1` then says only
+that the specified adaptation cycle takes longer than the specified
+propagation interval. It does not by itself show that an outcome occurred,
+that the two processes are causally linked, or that a system is unstable.
+Definitions of the event, propagation path, adaptation endpoint, and relevant
+observation window are part of the hypothesis, not implementation details.
 
 ### A queue-utilization ratio has useful but narrow mathematical meaning
 
 For a queue with a stable long-run regime, the arrival rate and service rate
 must be defined in compatible units and for eligible work of comparable
 case mix. In the illustrative single-server M/M/1 model, with arrival rate
-\(\\lambda\), service rate \(\\mu\), and \\(\\rho=\\lambda/\\mu<1\\), expected
-time in the system is \\(1/(\\mu-\\lambda)\\). It grows without bound as
-\\(\\rho\\) approaches one from below. This is a result of that queueing
-model, not a general critical threshold for a polity, institution, or network.
+`lambda`, service rate `mu`, and `rho = lambda / mu < 1`, expected time in
+the system is `1 / (mu - lambda)`. It grows without bound as `rho` approaches
+one from below. This is a result of that queueing model, not a general
+critical threshold for a polity, institution, or network.
 
 If average demand persistently exceeds service capacity, an infinite-buffer
 queue has no stable stationary backlog. Real systems may instead accumulate
 backlog, reject work, abandon tasks, ration service, change capacity, or have
 finite buffers. Burstiness and service-time variation can produce substantial
-delays below \\(\\rho=1\\); no universal `0.7–0.85` safe/unsafe cutoff follows.
-The proposed \\(\\rho_v\\) is worth testing only in a measurable verification
+delays below `rho = 1`; no universal `0.7–0.85` safe/unsafe cutoff follows.
+The proposed `rho_v` is worth testing only in a measurable verification
 workflow with defined arrivals, quality-controlled completions, and observed
 backlog or delay.
 
@@ -91,7 +88,7 @@ trust, or institutional adaptation can be modeled as one queue.
   Inventing distributions does not create empirical uncertainty estimates.
 - A reliability coefficient does not establish that a historical codebook
   measures the intended construct. Coding rules, unit selection, prevalence,
-  adjudication and uncertainty all matter; a fixed `κ ≥ 0.60` is not a
+  adjudication and uncertainty all matter; a fixed `kappa >= 0.60` is not a
   universal validation standard.
 
 ## Source checks from the first audit pass
@@ -187,8 +184,8 @@ The proposed numeric rules should not be adopted as written:
 - A rule requiring temporal ordering in two of three eras is arbitrary and
   cannot overcome uncertain event dates, small effective case counts or
   non-comparable measures.
-- `ΔAIC < 2` is a model-comparison heuristic under particular likelihood and
-  dataset conditions; it is not proof of no meaningful incremental
+- `delta AIC < 2` is a model-comparison heuristic under particular likelihood
+  and dataset conditions; it is not proof of no meaningful incremental
   prediction or a universal retirement rule.
 - A non-significant interaction does not establish absence of an interaction.
   Specify a meaningful effect range and evaluate precision and uncertainty.
@@ -202,8 +199,8 @@ The proposed numeric rules should not be adopted as written:
   process and uncertainty and justify any reliability criterion for the
   intended use.
 - Boundary, lag and normalization checks are useful when specified from
-  substantive reasons. Testing arbitrary ±10–20% shifts is not a substitute
-  for uncertainty in chronology or measurement.
+  substantive reasons. Testing arbitrary plus/minus 10–20% shifts is not a
+  substitute for uncertainty in chronology or measurement.
 
 ### Proposed analysis ladder
 
