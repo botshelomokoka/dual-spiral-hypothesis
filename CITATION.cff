@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this research repository, please cite the specific version you used."
+title: "The Dual-Spiral Hypothesis"
+type: software
+authors:
+  - family-names: Mokoka
+    given-names: Botshelo
+repository-code: "https://github.com/botshelomokoka/dual-spiral-hypothesis"
+license: CC-BY-4.0
+abstract: "An independent research project investigating whether expanding system scale and reach can outpace coordination, verification and institutional adaptation capacity."
+keywords:
+  - complex systems
+  - institutional adaptation
+  - coordination
+  - systems research
+  - historical analysis
