@@ -105,4 +105,36 @@ measurement limits, uncertainty, alternatives, sensitivity checks and
 contradictory evidence. Classify results as supportive, mixed, inconclusive
 or disconfirming relative to the pre-stated test; do not use these labels as
 claims of universal proof. Publish negative and inconclusive results where
-possible.
+possible in `research/FAILED_TESTS.md` and `models/FAILED_TESTS_LEDGER.md`.
+
+---
+
+## Gate 6: Benchmark Model Suite ($M_0$–$M_5$ vs. $M_{DS}$)
+
+Every bounded quantitative test evaluates the active **Dual-Spiral Non-Compensating Stress Vector** ($M_{DS}: \mathbf{\Sigma}(t) = (R_{\text{time}}, \rho_v, \phi_E)$ conditioned on $T$, with $N$-step proofreading latency $\tau_N$ and Perrow modularity $\mathcal{M}$) against six domain-specific null and rival baselines:
+
+| Model | Theoretical Family | Operational Predictors | Key Falsifying Contrast Against $M_{DS}$ |
+| --- | --- | --- | --- |
+| **$M_0$** | Secular Trend / Random-Walk Null | ARIMA / log-linear extrapolation trained strictly on pre-shock window (`2012-01..2022-11` for arXiv; `2019–2023` for NVD). | If $M_0$ matches out-of-sample backlog or submission error within cross-validated prediction uncertainty, velocity decoupling adds no value (`FT-04` 60-day arXiv policy lag check). |
+| **$M_1$** | Thermodynamic / Energy Exhaustion (Tainter, Smil, Hall) | EROI, primary energy headroom, maintenance cost fraction $\phi_E$ alone. | Predicts uniform slowing when energy tightens; fails where high-energy/high-throughput systems (`NVD 2026` `+63.2%` output) still build `60.63%` triage backlogs (`Pilot 1`, `Pilot 4`). |
+| **$M_2$** | Structural-Demographic & Fiscal (Turchin SDT, Goldstone) | Real wages, youth cohort pressure, elite-overproduction proxy, fiscal ratio. | Explains slow multi-decade biological/political transitions; misses computational/informational substrate divergence (`Pilot 6`: `20.2×` CVE-to-population gap). |
+| **$M_3$** | Technological-Financial Cycles (Perez, Minsky, Haldane–May) | Credit leverage, settlement compression, network contagion density. | Predicts synchronized crashes on speed compression; disconfirmed when pre-trade affirmation (`94.55%`, `DTCC T+1`, `FT-06`) stabilizes settlement despite halving deadlines. |
+| **$M_4$** | Geopolitical & Exogenous Shock (COW, Parker Climate) | Conflict contagion, exogenous supply/climate disruptions, `2024` staff freeze (`M0b`). | Cannot account for ongoing surge saturation when capacity actually grew (`FT-03`: NVD `+63.2%` verified increase). |
+| **$M_5$** | Hierarchical Queue / Requisite Variety Only (Ashby, Garicano 2000, Simple Kingman) | Homogeneous linear arrival-service mismatch without dual-track triage, $\mathcal{M}$-cascade, or Hopfield $N$-latency. | Predicts symmetric FIFO delays across all items; falsified by `OR = 46.0×` priority split (`KEV 1.92%` vs. `non-KEV 48.42%`, `FT-02`). |
+
+---
+
+## Pre-Registered Kill Conditions (`F1–F7`)
+
+Per `research/PROPOSAL_AUDIT.md`, no mechanical threshold (such as raw $p < 0.05$, fixed $\Delta\text{AIC} < 2$, or standalone $\kappa < 0.60$) overrides statistical precision, power, or construct validity. The criteria below operationalize how negative outcomes force model retirement or scope narrowing:
+
+| Rule | Kill Condition | Quantitative Decision & Precision Guardrail | Ledger Disposition |
+| --- | --- | --- | --- |
+| **F1** | **Construct Incoherence / Sign Error** | Predictor direction reverses substantive mechanism or forces illegal algebraic compensability between energy ($E$) and verification time ($I$/$N$). | Retire equation (`FT-01`: Legacy $F$ retired; replaced with Candidate A/B/C stress vector). |
+| **F2** | **Reversed Temporal Ordering** | Strain outcome consistently precedes $\rho_v > 1$ or $R_{\text{time}} > 1$ shifts across credible longitudinal units beyond pre-specified lag windows (with uncertainty ruling out forward lag). | Reject causal velocity claim for that domain; inspect common shocks / reporting bias. |
+| **F3** | **Null Additive Interaction** | Adding the non-compensating verification interaction ($\rho_v \times (1-\mathcal{M})$ or $\tau_N$) adds no substantively meaningful out-of-sample reduction in weighted MAE/RMSE over simpler additive terms when design power is sufficient to exclude the pre-stated minimum effect. | Collapse interaction to additive baseline model for that workflow. |
+| **F4** | **Unified Counter-Case Contradiction** | High-velocity expansion paired with pre-verified institutional buffers (`DTCC T+1`, `Tokugawa`) fails to exhibit strain under comparable independent outcome measures. | Disconfirm universal speed determinism (`FT-06`); restrict hypothesis strictly to *unverified* arrival overload. |
+| **F5** | **Rival Dominance (`M0–M5` Beat `M_DS`)** | Any baseline/rival model (`M0–M5`) achieves equal or superior out-of-sample AICc / pinball loss across held-out splits with confidence bounds excluding a meaningful $M_{DS}$ advantage (`Trigger D-2029-D`). | Publish loss in `FAILED_TESTS_LEDGER.md`; demote $M_{DS}$ mechanism in that domain. |
+| **F6** | **Measurement Artifact Collapse** | Correlation vanishes upon switching from right-censored levels (`publication_year` retractions, partial months) to lagged/first-differenced series (`\Delta y_t` vs. `\Delta x_t`) or denominator-adjusted cohorts (`FT-05`). | Classify original correlation as spurious trend or censoring artifact. |
+| **F7** | **Low Reliability or Era Failure (`LOEO`)** | Dual-coded `[T5-INT]` historical categories fail pre-specified reliability tolerances (e.g., Krippendorff's $\alpha < 0.67$ with persistent adjudication conflict) *or* parameter sign/direction flips across Leave-One-Era-Out folds (`1450–1648`, `1840–1945`, `1970–2026`). | Halts cross-era pooling (`TESTING_ROADMAP.md` Stage 7); confines claims strictly to within-era workflows. |
+

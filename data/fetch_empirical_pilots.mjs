@@ -594,6 +594,21 @@ async function fetchPlanetaryEarthHistory() {
 }
 
 async function main() {
+  const allowOverwrite = process.argv.includes('--overwrite-frozen-baseline');
+  const sentinelPath = path.join(DATA_DIR, 'nvd_backlog_timeseries.json');
+  try {
+    await fs.access(sentinelPath);
+    if (!allowOverwrite) {
+      console.error(
+        'Refusing to overwrite frozen 2026-12-17 pre-registration baselines in data/ (research independence lock). ' +
+        'Use GET /api/verify-live or pass --overwrite-frozen-baseline intentionally.'
+      );
+      process.exit(1);
+    }
+  } catch {
+    // Fresh directory without frozen baseline files: proceed normally.
+  }
+
   await fs.mkdir(DATA_DIR, { recursive: true });
   await fetchArxiv();
   const kevInfo = await fetchCisaKev();

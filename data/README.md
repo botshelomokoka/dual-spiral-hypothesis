@@ -81,3 +81,8 @@ Reproducible ingestion script: `data/fetch_empirical_pilots.mjs`.
    - **Source URLs:** OWID / HYDE 3.3 / UN WPP 2024 Population (`population.csv`, `population-with-un-projections.csv`), Maddison Project Database 2023 (`gdp-per-capita-maddison.csv`), Energy Institute / Vaclav Smil Global Primary Energy (`global-primary-energy.csv`), plus published Panov (2005) / Snooks (1996) / Korotayev (2018) 20-transition biosphere chronology (`arxiv:physics/0412096`).
    - **Licence:** CC BY 4.0 (OWID/MPD/UN) + cited academic chronology.
    - **Limitations:** Deep evolutionary transition dates carry paleontological uncertainty; pre-1950 demographic and Maddison series are historical reconstructions; 2024–2100 values are explicitly flagged `is_projection: true` (UN WPP 2024 Medium Variant).
+
+6. **Quarantined Prospective Reconciliation Log (`2026-12-18+`)**
+   - **File:** `data/prospective_reconciliation_log.json`
+   - **Rule:** Live upstream queries after the `2026-12-17` pre-registration freeze (`GET /api/verify-live`, `GET /api/reconcile-live`) record deltas here and **never** overwrite frozen baseline datasets (`1`–`5`) used in pre-registered calibration.
+

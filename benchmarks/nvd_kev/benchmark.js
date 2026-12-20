@@ -13,10 +13,25 @@ function createCell(text, cls = "") {
   return td;
 }
 
-function renderBenchmark(report) {
+async function renderBenchmark(report) {
   latestReport = report;
   const w = report.window2024_2026;
-  noteEl.textContent = `Census UTC: ${report.sourceCensusTimestamp} · CISA KEV catalog: ${report.kevCatalogVersion} (${report.kevCatalogCount} total entries) · Peak month: ${report.peakFullMonth.month} (${(report.peakFullMonth.backlog_share * 100).toFixed(2)}% unanalyzed)`;
+  const feedDay = report.nvd2026FeedTimestamp ? report.nvd2026FeedTimestamp.slice(0, 10) : "2026-12-10";
+  let liveSuffix = "";
+  try {
+    const recRes = await fetch("/api/reconcile-live");
+    if (recRes.ok) {
+      const rec = await recRes.json();
+      const nvdLive = rec?.feeds?.nist_nvd_2026?.live;
+      const kevLive = rec?.feeds?.cisa_kev?.live;
+      if (nvdLive && kevLive) {
+        liveSuffix = ` | Live ${nvdLive.feed_timestamp.slice(0, 10)} delta: ${nvdLive.non_rejected.toLocaleString()} CVEs (${nvdLive.backlog_share_pct}% backlog, KEV 2026 unanalyzed ${nvdLive.kev_2026_unanalyzed}/${nvdLive.kev_2026_matched} = ${nvdLive.kev_2026_unanalyzed_pct}%, KEV v${kevLive.catalog_version}: ${kevLive.catalog_count}) — frozen Dec 17 baseline preserved read-only.`;
+      }
+    }
+  } catch {
+    // Offline/static fallback cleanly ignored
+  }
+  noteEl.textContent = `Frozen Baseline: 2026-12-17 (NVD feed ts ${feedDay}) · CISA KEV: ${report.kevCatalogVersion} (${report.kevCatalogCount} entries) · Peak month: ${report.peakFullMonth.month} (${(report.peakFullMonth.backlog_share * 100).toFixed(2)}% unanalyzed)${liveSuffix}`;
 
   const kpis = [
     {
@@ -89,7 +104,7 @@ async function init() {
     const res = await fetch("/api/benchmarks/nvd-kev");
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    renderBenchmark(data);
+    await renderBenchmark(data);
   } catch (err) {
     noteEl.textContent = `Could not load benchmark report: ${err.message}`;
   }

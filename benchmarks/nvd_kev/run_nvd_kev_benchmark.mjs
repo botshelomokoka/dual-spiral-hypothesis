@@ -72,10 +72,14 @@ export async function runNvdKevBenchmark({ writeReport = false } = {}) {
     fullMonthly[0] || {}
   );
 
+  const y2026Row = annual.find((r) => r.year === 2026) || {};
   const report = {
     benchmarkId: 'dual-spiral-cisa-first-nvd-kev-v1',
     generatedUtc: new Date().toISOString(),
+    baselineFreezeUtc: '2026-12-17T00:00:00Z',
     sourceCensusTimestamp: census.retrieval_timestamp_utc,
+    nvd2026FeedTimestamp: y2026Row.feed_timestamp || null,
+    frozenBaselinePreserved: true,
     kevCatalogVersion: census.kev_summary?.catalog_version || null,
     kevCatalogCount: census.kev_summary?.catalog_count || null,
     window2024_2026: {

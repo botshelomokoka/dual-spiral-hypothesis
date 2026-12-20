@@ -1,0 +1,225 @@
+Only the archive manifest for `dual-spiral-hypothesis-foundation.zip` (13 entries, 13,967 bytes compressed, 23,674 bytes uncompressed) is visible here alongside your shared alignment baseline for [botshelomokoka/dual-spiral-hypothesis](https://github.com/botshelomokoka/dual-spiral-hypothesis?utm_source=chatgpt.com), so the internal text of those 13 files cannot be read directly. Judging by the file sizes—for example, `LITERATURE_REVIEW.md` at 2,099 bytes, `MEASUREMENT_REGISTER.md` at 2,833 bytes, and `models/README.md` at 670 bytes—the package establishes the scaffolding and policies rather than the populated empirical programme.
+
+The expansion below builds out **Gates 2 through 9** rigorously against your approved baseline: independent, open-science (CC BY 4.0 research / MIT code), empirically falsifiable, and structured to keep established literature, candidate proxies, formal critiques, competing explanations, and uncollected primary data strictly separated.
+
+## Gate 2: Theoretical Synthesis & Literature Review (`research/LITERATURE_REVIEW.md`)
+
+A central risk for any broad civilizational hypothesis is inadvertently re-naming established theory. Before operationalizing the Dual-Spiral Hypothesis, the literature review must map six overlapping scholarly traditions, state clearly where the hypothesis is already anticipated, and isolate the *only* claim that could genuinely add explanatory value.
+
+| Tradition & Foundational Works | Core Mechanism | Direct Overlap with Dual-Spiral | Key Difference / Gap | Redundancy Risk |
+| --- | --- | --- | --- | --- |
+| **Information, Media & Epistemic Systems** — Harold Innis (*Empire and Communications*, 1950; *The Bias of Communication*, 1951); Elizabeth Eisenstein (*The Printing Press as an Agent of Change*, 1979); Friedrich Hayek (1945); Claude Shannon (1948); Herbert Simon (1955, 1962); Jürgen Habermas (1962/1989) | Medium biases (space- vs. time-binding), bounded rationality, channel noise, and dispersed knowledge coordination | Directly anticipates propagation velocity ($V$), verification capacity, and epistemic trust ($T$) | Rarely couples media/epistemic bottlenecks explicitly with physical energy headroom or institutional latency | **Very high** — Innis and Eisenstein already model destabilizing shifts in spatial reach vs. institutional continuity |
+| **Institutional Change & State Capacity** — Douglass North (1990); Mancur Olson (1982); Elinor Ostrom (1990); Charles Tilly (1990); Alfred Chandler (1977); James C. Scott (1998); Daron Acemoglu & James Robinson (2012) | Transaction costs, adaptive efficiency, collective-action sclerosis, legibility limits, and organizational scale | Directly underpins institutional latency ($I$), governance overhead, and verification rules | Mostly qualitative or polity-level; rarely formalizes continuous rate mismatches against real-time signal velocity | **High** — North's institutional lag and Olson's sclerosis explain slow adaptation without a friction ratio |
+| **Complexity, Cybernetics & Energy** — W. Ross Ashby (*An Introduction to Cybernetics*, 1956); Joseph Tainter (*The Collapse of Complex Societies*, 1988); Vaclav Smil (*Energy and Civilization*, 2017); Charles Hall (EROI framework); Geoffrey West (2017); Thomas Homer-Dixon (2006); Donella Meadows (1972, 2008) | Law of Requisite Variety ($V_{\text{regulator}} \ge V_{\text{system}}$), diminishing marginal returns to complexity, EROI compression, superlinear scaling | Provides the formal basis for verification bandwidth, energy buffer ($E_{\text{buffer}}$), and scale ($S_{\text{norm}}$) | Tainter focuses primarily on overhead cost vs. energy surplus, underweighting pure epistemic/information speed | **High** — Ashby and Tainter already explain why complex systems fail under rising maintenance overhead |
+| **Secular Cycles & Geopolitical Strain** — Peter Turchin (2003, 2016, 2023) & Jack Goldstone (1991); Immanuel Wallerstein (1974); Paul Kennedy (1987); Geoffrey Parker (*Global Crisis*, 2013) | Demographic-fiscal strain, elite overproduction, imperial overstretch, and exogenous climate shocks | Explains the same major crisis windows (16th–17th c., early 20th c., early 21st c.) | Needs no informational velocity or epistemic verification bottleneck to generate severe instability | **High (Primary Rival)** — Cliodynamics predicts crises using population, wages, debt, and elite ratios alone |
+| **Technological-Financial Cycles** — Joseph Schumpeter (1942); Karl Polanyi (1944); Charles Kindleberger (1978); Hyman Minsky (1986); Carlota Perez (*Technological Revolutions and Financial Capital*, 2002); Robert Gordon (2016) | "Installation vs. deployment" decoupling, double movement (market expansion vs. social protection), endogenous credit fragility | Perez's *turning point* mirrors institutional catch-up following rapid infrastructure expansion | Anchored to capitalist credit/capital cycles; does not generalize cleanly to pre-industrial print shocks (1450–1648) | **High** — Strongest rival for 1840–1945 and 1970–2026 |
+| **Modern Algorithmic & Epistemic Governance** — Yochai Benkler, Robert Faris & Hal Roberts (*Network Propaganda*, 2018); Shoshana Zuboff (2019); Cathy O'Neil (2016) | Asymmetric polarization, algorithmic amplification, institutional capture, opaque automated scoring | Directly motivates 1970–2026 epistemic-trust and verification proxies | Narrowly contemporary; tends toward normative critique rather than falsifiable cross-era measurement | **Medium** — Must be paired with non-advocacy quantitative network/trust research |
+
+### The Novelty Criterion (Why Keep Dual-Spiral Alive?)
+
+For the Dual-Spiral Hypothesis to justify existing as a distinct research programme—rather than a synthesis essay repackaging Tainter, Perez, Ashby, and Turchin—it must yield at least one **unique, falsifiable empirical prediction** that none of those frameworks make individually:
+
+1. **Cross-domain interaction over additive risk:** Instability does not simply grow additively with scale, energy stress, or fiscal debt. Specifically, **verification throughput and epistemic trust act as non-linear buffers**: a polity experiencing rapid scale and velocity expansion *remains stable* while verification and trust absorb the flow, whereas an energy-abundant polity *destabilizes* when verification latency falls behind propagation velocity.
+2. **Symmetric applicability across energy regimes:** The same dimensionless rate-mismatch mechanism operates across fundamentally different substrates (print-and-courier, rail-and-telegraph, digital-and-algorithmic) without relying on capitalist industrial finance (separating it from Perez/Minsky) or strictly declining marginal EROI (separating it from Tainter).
+
+## Gate 3: Construct Separation & Mathematical Audit of the Proposed Equation
+
+Your baseline retains the initial draft equation as a proposal pending dimensional analysis:
+
+$$F = \frac{V \cdot S_{\text{norm}}}{I \cdot E_{\text{buffer}} \cdot T}$$
+
+### Four Critical Flaws in the Draft Equation
+
+1. **Sign-inversion error on institutional latency ($I$).** Your baseline defines $I$ as *"the time required for institutions to adapt rules, structures and practices"* (a latency, $\tau_{\text{inst}}$). Placed in the **denominator**, higher latency (slower institutions) mathematically *lowers* friction $F$—the exact opposite of the hypothesis. Either $\tau_{\text{inst}}$ belongs in the **numerator**, or the denominator must represent **institutional adaptive capacity / adaptation rate** ($A_{\text{inst}} = 1 / \tau_{\text{inst}}$).
+2. **Dimensional heterogeneity.** Unless every variable is strictly dimensionless, dividing velocity ($[L \cdot T^{-1}]$ or $[\text{events} \cdot T^{-1}]$) by latency ($[T]$), energy buffer ($[E]$ or dimensionless ratio), and trust produces arbitrary composite units that depend on whether time is measured in seconds, months, or years. Any numerical value—especially $F > 1$—is physically meaningless under arbitrary unit choice.
+3. **Conflated construct (#3 omitted).** The six separated constructs include **verification capacity** ($C_v$), yet $C_v$ does not appear as a distinct term in the 5-variable draft equation—forcing analysts to bury it ambiguously inside $I$ or $T$.
+4. **Extreme substitutability & singularity behavior.** A pure multiplicative denominator enforces perfect hyperbolic trade-offs: doubling $E_{\text{buffer}}$ mathematically cancels halving $T$ (as if surplus coal or electricity offsets a total collapse in shared facts). It also blows up ($F \to \infty$) as any denominator variable approaches zero, exaggerating noise in low-resolution historical proxies.
+
+### Dimensionally Clean Candidate Reformulations (For Gate 7 Comparison—Not Yet Adopted)
+
+Rather than collapsing six constructs immediately into one scalar $F$, keep candidate forms separate until empirical covariance justifies aggregation:
+
+* **Candidate A — Timescale Ratio (Deborah / Damköhler Analog):** Compares characteristic **institutional adaptation time** ($\tau_{\text{adapt}}$) against **effective disturbance/propagation time** ($\tau_{\text{prop}}$):
+
+$$R_{\text{time}} = \frac{\tau_{\text{adapt}}}{\tau_{\text{prop}}}$$
+
+
+
+This is strictly dimensionless. When $R_{\text{time}} > 1$, systemic shocks propagate across the polity faster than rule-making and feedback cycles can complete one iteration.
+* **Candidate B — Verification Queueing Ratio (Ashby / Queueing Analog):** Models validation as a service queue where claims, transactions, and institutional cases arrive at effective rate $\lambda(S, V)$ and are verified at effective capacity $\mu(C_v, T)$:
+
+$$\rho_v = \frac{\lambda_{\text{claims}}(S, V)}{\mu_{\text{verify}}(C_v, T)}$$
+
+
+
+Unlike an arbitrary index threshold, $\rho_v \to 1^-$ defines a **mathematically genuine critical boundary** in queueing theory: backlog and delay diverge non-linearly as arrival rate approaches effective verification throughput. (Note that slack/buffering lets systems temporarily absorb $\rho_v > 1$, while variance in bursts can cause failure well below $\rho_v = 1$, e.g., $\rho_v \approx 0.7$–$0.85$.)
+* **Candidate C — Non-Compensating Stress Vector (Preferred Exploratory Form):** Tracks the domains independently as a 3-axis coordinate plus a conditioning parameter, refusing to let surplus energy mathematically hide epistemic collapse:
+
+$$\mathbf{\Sigma}(t) = \left( R_{\text{time}}(t),\ \rho_v(t),\ \phi_E(t) \right), \quad \text{conditioned on } T(t) \in [0, 1]$$
+
+
+
+where $\phi_E(t) = E_{\text{maintenance}} / E_{\text{total}}$ captures the share of energy consumed purely by sustaining overhead (a dimensionless thermodynamic constraint linked directly to Tainter and EROI), and $T(t)$ measures shared epistemic confidence rather than assuming energy can replace it.
+
+### Operational Definitions Across All Six Constructs
+
+| # | Construct | Direction on Strain | Target Natural Units | Candidate Observable Proxies (Pre-Collection) | Era Comparability & Primary Measurement Bias |
+| --- | --- | --- | --- | --- | --- |
+| 1 | **Scale expansion** ($S$) | Increases (when outpacing capacity) | Population, real output, spatial extent ($N$, real GDP, km²), active nodes | Urbanization/population; trade volume; monetary stock & cleared transaction count; network endpoints | Maddison/Clio series carry wide error bands pre-1800; risk of confusing nominal price inflation with real scale |
+| 2 | **Coordination / propagation velocity** ($V$) | Increases (when unbuffered) | km/day, messages/person/year, turnover $\text{time}^{-1}$ | Message/postal/press transit speeds; rail/telegraph throughput; capital turnover & network packet/API traffic | Massive scale discontinuity (~10+ orders of magnitude from 1500 to 2026); must measure *relative* to human/institutional baseline cycles |
+| 3 | **Verification capacity** ($C_v$) | Decreases strain | Verified claims/time, audit latency, error-detection rate | Guild/censorship/printing authorization throughput; double-entry/clearinghouse reconciliation; peer-review, cryptographic & regulatory audit capacity | Hard to observe *failed* or unverified transactions directly (dark figure / survivorship bias) |
+| 4 | **Institutional latency** ($\tau_{\text{inst}}$) | Increases strain | Time ($\text{months}$, $\text{years}$) | Time from novel shock/technology appearance to enforceable legal/treaty framework (e.g., copyright, telegraph/rail regulation, clearinghouses, AI/platform governance) | Coding "onset of shock" and "sufficient institutional adaptation" invites severe hindsight bias without blinded rubrics |
+| 5 | **Energy constraints / buffer** ($E_{\text{buffer}}$ or $\phi_E$) | Buffer decreases strain ($\phi_E$ increases) | Dimensionless ratio ($E_{\text{net}} / E_{\text{maint}}$ or EROI) | Grain/biomass yield per worker & fuel wood/water/wind estimates (Era 1); coal/oil/grid output & EROI (Era 2); primary energy + grid headroom & compute/AI energy share (Era 3) | Pre-industrial metabolic/biomass figures are coarse reconstructions; regional access matters more than global totals |
+| 6 | **Trust & epistemic capacity** ($T$) | Decreases strain | Bounded index ($[0, 1]$), dispersion metrics, compliance ratios | Tax compliance, sovereign bond spreads, commercial credit interest rates, civic/schismatic splits (Era 1–2); public-trust surveys, institutional confidence, replication/retraction rates, information fragmentation (Era 3) | **Confounding trap:** Credit spreads and compliance *are also outcomes of instability*; must lag strictly before crisis onset |
+
+## Gate 4: Measurement Register, Provenance & Uncertainty Protocol (`research/MEASUREMENT_REGISTER.md`)
+
+To honor your rule against invented scores and silent assumptions, every data point entering the repository must carry an **epistemic provenance tier** and obey strict transformation rules.
+
+### Epistemic Tier Taxonomy
+
+| Tag | Category | Definition | Uncertainty Requirement | Example |
+| --- | --- | --- | --- | --- |
+| `[T1-OBS]` | Direct observation | Primary archival logs, instrumented time series, physical counts | Instrument / archival completeness notes | Treaty ratification dates, physical telegraph lengths, BIS settlement values |
+| `[T2-REC]` | Reconstructed series | Peer-reviewed historical estimates combining archival inputs and demographic/economic models | Preserve published upper/lower bounds or SEs; do not report false decimal precision | Maddison Project historical GDP, historical urbanization estimates |
+| `[T3-PROX]` | Indirect proxy | Observable series standing in for an unobservable latent construct | Explicitly document construct-validity gap & alternative interpretations | Printing-press counts as a proxy for information velocity |
+| `[T4-DER]` | Derived quantity | Ratios, growth rates, lags, or indices computed strictly via versioned code | Propagate T1–T3 error bounds via Monte Carlo or interval arithmetic | $\Delta \ln(S) / \Delta t$, $R_{\text{time}}$ |
+| `[T5-INT]` | Structured qualitative code | Rubric-based historical scoring where no continuous series exists | Blinded double-coding ($\ge 2$ coders), pre-written codebook, Cohen's $\kappa$ or Krippendorff's $\alpha$ | Rating institutional adaptation completeness or epistemic fragmentation |
+
+### Normalization, Transformation & Data-Leakage Rules
+
+* **No future leakage:** Never standardize historical series (e.g., 1450–1648 or 1840–1945) using min/max values or means calculated across the full 1450–2026 span. Normalization baselines must use strictly *past or contemporaneous* windows (rolling or era-initial baselines, e.g., $t_0$ to $t_0 + 20\text{ years}$).
+* **Stock–flow consistency:** Never divide a cumulative stock (e.g., total books printed since 1450, total installed rail km) by an instantaneous flow (e.g., annual statutes passed) unless both are expressed as matching rates (flow/flow, e.g., new editions/year vs. new institutional rulings/year) or matching characteristic timescales.
+* **Cross-era comparability:** Because raw speeds jump across eras by orders of magnitude, transform trends to **dimensionless relative fold-changes per human generation (25–30 years)** or dimensionless rate ratios ($R_{\text{time}}$, $\rho_v$). Report raw original units alongside normalized values in every dataset.
+* **No silent imputation:** Gaps caused by war, lost archives, or census interruptions must stay flagged as `NA` with explicit gap codes (distinguishing `unobserved` from `true zero`). Sensitivity runs must compare complete-case analysis, worst/best-case bounds, and explicit Bayesian/multiple imputation.
+* **Required variable metadata schema** (for `data/register_schema.csv`): `var_id`, `construct`, `conceptual_def`, `unit_original`, `spatial_scope`, `time_span`, `resolution`, `epistemic_tier`, `source_citation`, `license_type`, `transform_formula`, `uncertainty_model`, `known_biases`, `status`.
+
+### Candidate Source Families (Pending Gate 4 Verification & Licensing Audit)
+
+*None of the datasets below are treated as downloaded, verified, or licensed for redistribution yet—each must be audited individually under your third-party licensing rule before citing or ingesting into `data/`:*
+
+* **1450–1648:** *Incunabula Short Title Catalogue (ISTC)* and *Universal Short Title Catalogue (USTC)* (book production, editions, print centers); *Clio Infra* and *Maddison Project Database* (urbanization, wages, estimated GDP); historical postal route studies & sovereign debt/interest series; archival records of Augsburg (1555) and Westphalia (1648).
+* **1840–1945:** *Maddison Project Database* & *Clio Infra*; *Correlates of War (COW)* (conflict onset/severity, diplomatic networks); national railway/telegraph statistical abstracts; historical central-bank & clearinghouse series; Vaclav Smil / Energy Institute historical energy series; *V-Dem* / *Polity* (late-period institutional indices).
+* **1970–2026:** *Our World in Data* / *IEA* / *Energy Institute* (primary energy, electricity, grid metrics); *ITU* (telecom, internet penetration); *BIS* & *FRED* (cross-border settlement volume, velocity, financial stress); *Uppsala Conflict Data Program (UCDP)*; *V-Dem* / *World Values Survey* / *Edelman*-type series (with careful commercial-bias caveats); scientific retraction/verification databases (e.g., *Retraction Watch*) and open-web provenance/cryptographic standards metrics.
+
+## Gate 5: Comparative Historical Case Matrix & Counter-Cases
+
+To prevent **selection on the dependent variable** (cherry-picking only collapses that "look like" the hypothesis), every era must pair **crisis/rupture cases** with **high-stress adaptation counter-cases** ("dogs that didn't bark").
+
+| Analytical Dimension | Era 1: 1450–1648 (Print & Early Modern) | Era 2: 1840–1945 (Industrial & Electric) | Era 3: 1970–2026 (Digital & Algorithmic) |
+| --- | --- | --- | --- |
+| **Core Scale & Velocity Shock** | Movable type (~1450), transatlantic expansion, price/silver inflows, rapid pamphlet circulation | Steam rail, telegraph, rotary press, mass electrification, global trade & capital integration | Mainframes/internet/mobile, 24/7 algorithmic trading, global supply chains, generative AI (2022–2026) |
+| **Verification Bottleneck** | Collapse of Church/guild monopoly on textual authority; forgery, competing scripture translations, witchcraft/rumor panics | High-speed telegraphic orders & complex securities outpacing manual accounting, inspection, and cross-border clearing | Synthetic media, deepfakes, automated content volume exceeding human moderation, peer review, and identity verification |
+| **Institutional Adaptation / Latency** | Multi-decade lag between Luther's theses/print surge (1517–1521), Peace of Augsburg (1555), and Westphalia (1648) sovereign-state framework | Factory acts, central banks/clearinghouses, antitrust, patent/telegraph treaties; international league failure (1919–1939) vs. Bretton Woods (1944) | Collapse of fixed FX (1971–1973), Basel accords, cyber/internet standards (TCP/IP, TLS), platform/AI governance lag |
+| **Energy / Physical Constraint** | Agrarian/biomass ceiling, firewood scarcity, Little Ice Age harvest failures across early 17th c. | Shift to dense coal & oil expanding headroom massively, yet creating chokepoint logistics & resource-imperial rivalry | Oil shocks (1973, 1979), slowing EROI on marginal fossil fuels, rapid grid/compute demand & mineral supply bottlenecks |
+| **Epistemic / Trust Mechanics** | Religious schism destroying shared Latinate/papal arbitration; emergence of print-based scientific correspondence later in era | Nationalist mass media & partisan yellow press vs. rise of professionalized statistics, bureaus, and audited financial reporting | Fragmented algorithmic information feeds, institutional trust decline, polarized factual baselines, cryptographic provenance experiments |
+| **Observed Ruptures vs. Reforms** | Rupture: Wars of Religion, Thirty Years' War (1618–1648). Reform: Westphalian sovereignty, early joint-stock/corporate charters | Rupture: 1873/1929 depressions, WWI & WWII. Reform: modern central banking, regulatory states, 1944–1945 multilateralism | Rupture/strain: stagflation, 2008 GFC, post-2016 polarization. Reform: internet protocols, clearing reforms, Y2K remediation |
+| **Adaptation Counter-Cases ("Dogs That Didn't Bark")** | **Dutch Republic & early scientific academies:** high print density + trade scale absorbed via tolerance/civic verification. **Tokugawa Japan (1603–1868):** deliberate velocity throttling (maritime/info controls) preserving stability (trade-off: insulation) | **1870–1913 Britain / Swiss federalism / Nordic labor compacts:** absorbed industrial/rail shocks via incremental statutory, corporate, and welfare adaptation without total state collapse | **Y2K remediation (1995–2000)** and **early TCP/IP / SSL-TLS adoption:** high technical scale risks neutralized proactively before systemic failure; **Singapore/Nordic digital-ID/high-trust polities** |
+| **Dominant Competing Explanations** | Little Ice Age climatic shocks (Parker 2013), demographic rebound post-Black Death, fiscal-military state formation (Tilly 1990), silver Price Revolution | Multipolar arms races & nationalism, declining real-wage inequality spikes, Minsky/Kindleberger financial instability, demographic youth bulges | Aging demographics, slowing productivity (Gordon 2016), post-1980 financialization & inequality, US–China geopolitical transition, pandemic shock (2020) |
+| **Primary Anachronism / Measurement Trap** | Treating "Europe" as a single integrated information system; conflating literacy rates with book print runs | Measuring "institutional failure" solely by wars while ignoring massive gains in life expectancy, literacy, and regulatory capacity | Recency bias (2020–2026 feels uniquely acute because observers live inside it); conflating online volume/engagement with actual economic/institutional impact |
+
+## Gate 6: Competing Models & Falsifiability Framework (`research/FALSIFIABILITY.md`)
+
+A hypothesis that can explain *both* rapid breakdown and peaceful reform after the fact is unfalsifiable. To prevent post-hoc storytelling, the Dual-Spiral Model ($M_{DS}$) must compete head-to-head against a null model and five explicit rival models.
+
+### Benchmark Model Suite
+
+* **$M_0$ (Null / Stochastic Hazard):** Crisis onset follows a constant or random baseline hazard across eras, independent of coordination or verification covariates.
+* **$M_1$ (Energy & Climate Limit — Tainter / Parker):** Instability is fully explained by declining marginal energy return, EROI compression, or exogenous climatic/harvest anomalies.
+* **$M_2$ (Structural-Demographic / Fiscal — Turchin / Goldstone):** Population pressure, declining real wages, elite overproduction, and state debt ratios explain instability without velocity or verification metrics.
+* **$M_3$ (Technological-Financial Cycle — Perez / Minsky):** Credit bubbles, debt-to-GDP surges, and fixed-capital mismatch explain instability solely within capitalist market cycles.
+* **$M_4$ (Geopolitical / Power Transition — Tilly / Kennedy):** Multipolarity, hegemonic decline, and military arms races explain major ruptures independently of epistemic trust or information velocity.
+* **$M_5$ (Discrete Exogenous Shock):** Pandemics, major volcanic eruptions, or stochastic leadership failures drive timing.
+
+### Pre-Registered Falsification Criteria ("Kill Conditions")
+
+| Test ID | Diagnostic Test | Outcome That Falsifies or Rejects $M_{DS}$ | Consequence for Programme |
+| --- | --- | --- | --- |
+| **F1 — Temporal Precedence** | Lead–lag Granger/event-study ordering before major ruptures | Velocity/verification strain rises *simultaneously with or after* crisis onset in $\ge 2$ of 3 eras | **Reject causal claim** — treat strain as a *symptom* of instability, not its driver |
+| **F2 — Incremental Value (Parsimony)** | Out-of-sample predictive gain (AIC/BIC, log-loss, or LOO-CV) adding Dual-Spiral variables to $M_1$–$M_4$ | Zero meaningful improvement over the best single rival model (e.g., $\Delta\text{AIC} < 2$ or worse out-of-sample Brier score) | **Retire $M_{DS}$** as redundant; defer to superior existing theory |
+| **F3 — Interaction Structure** | Test multiplicative/ratio term ($R_{\text{time}}, \rho_v$) vs. simple additive linear sum of components | Interaction coefficient statistically indistinguishable from zero or wrong sign | **Discard ratio/spiral formulation** — keep only individual linear predictors |
+| **F4 — Persistent High-Stress Non-Crisis** | Search for polity-decades with high $R_{\text{time}}$ or $\rho_v$ lasting $\ge 20$ years without major external windfall | Repeated cases show *stable or declining* conflict/institutional stress | **Refute universal threshold** (such as $F > 1$); identify missing damping mechanism |
+| **F5 — Low-Stress Major Rupture** | Inspect major systemic crises during flat/low velocity and strong verification/trust | Multiple Tier-1 ruptures occur with no prior coordination/verification bottleneck | **Demote $M_{DS}$** from general framework to narrow conditional mechanism |
+| **F6 — Construct Collapse** | Principal-component / factor analysis & inter-coder reliability on proxies | Constructs collapse onto a single "GDP/modernity/time" factor, or qualitative coding achieves $\kappa < 0.60$ | **Halt modeling** — operationalization is invalid; return to Gate 3 |
+| **F7 — Forking-Paths Robustness** | Re-run across reasonable boundary shifts ($\pm 10\%$–$20\%$ era windows), alternative normalizations, and lagged windows | Sign or significance flips under minor methodological choices | **Flag finding as fragile artifact**; do not publish as empirical support |
+
+Every failed test, reversed sign, or null regression must be logged openly (recommended dedicated file: `research/FAILED_TESTS.md`) rather than pruned before publication.
+
+## Gate 7–8: Modeling Roadmap, Validation Suite & 2026–2031 Scenario Horizon
+
+### Three-Stage Modeling Ladder (Gate 7)
+
+Do not jump straight to building a Python friction simulator. Advance up this ladder *only* when the lower rung passes Gate 6 checks:
+
+1. **Rung 1 — Small-$N$ Comparative Configurational Analysis (QCA):** Best suited for the limited number of coherent historical polities/eras. Tests whether *combinations* of conditions (e.g., high velocity + low verification + fiscal strain) are *necessary* or *sufficient* for rupture vs. reform (Charles Ragin, 1987).
+2. **Rung 2 — Competing-Risks Event-History (Hazard) Regression:** Separates two distinct outcomes—**institutional reform** vs. **systemic breakdown**—so "change" isn't mistakenly lumped with "collapse." Uses lagged covariates, polity fixed effects, and explicit regularization (Ridge/LASSO/Bayesian hierarchical priors) to avoid overfitting sparse historical series.
+3. **Rung 3 — Dynamical / Queueing System Simulation:** Built *only* if Rungs 1–2 establish stable empirical elasticities and lag structures. Parameterized with full prior intervals (never point-calibrated "magic constants").
+
+### Mandatory Validation Suite (Gate 8)
+
+* **Leave-One-Era-Out (LOEO) validation:** Standard random $k$-fold cross-validation leaks temporal autocorrelation and overstates accuracy on historical series. Instead, calibrate relationships on two eras (e.g., 1450–1648 and 1840–1945) and test *blind directional predictions* on the held-out era (1970–2026)—repeating across all three rotations.
+* **Non-stationarity & spurious-regression audit:** Run unit-root tests (e.g., ADF/KPSS) and model first differences or cointegrated residuals rather than correlating two variables that merely rise over time (like global population and telegraph wire length).
+* **Global sensitivity analysis:** Use Sobol variance decomposition or Morris screening across weighting choices, proxy substitutions, and lag durations ($\tau \in \{5, 10, 20, 30\}$ years).
+* **Causal identification & unobserved confounding:** Draw explicit Directed Acyclic Graphs (DAGs) separating confounders (e.g., *urbanization* driving both print velocity and fiscal capacity) from mediators (*verification*), and report sensitivity bounds (e.g., E-values) showing how strong an omitted confounder would need to be to overturn any result.
+
+### 2026–2031 Prospective Scenario Horizon (Scenarios, Not Predictions)
+
+Because we are standing at the exact opening edge of your **2026–2031** observation window (December 2026), pre-registering observable scenario signatures *now* allows genuine out-of-sample monitoring free from hindsight bias. Cross **Verification & Epistemic Adaptation** against **Institutional & Energetic Headroom** without designating any cell as "most likely":
+
+| Scenario Archetype | Verification & Epistemic Axis | Institutional & Energetic Headroom | Leading Observable Indicators (2026–2031) | Disconfirmation Trigger (by end of 2029) |
+| --- | --- | --- | --- | --- |
+| **S1: Adaptive Re-Coupling** | Outpaces velocity (cryptographic provenance, audit pipelines, resilient epistemic norms) | Elastic / expanding (grid buildout, permitting speed, fiscal room) | Rising verifiable content/transaction provenance share; declining dispute/fraud loss ratios; shorter regulatory approval-to-deployment cycles | Synthetic fraud/dispute losses accelerate sharply *or* power/permitting bottlenecks persistently stall core infrastructure |
+| **S2: Physical-Institutional Bottleneck** | Effective / stabilizing verification | Constrained / rigid (grid queues, rising energy cost share, high debt service) | High verification/trust integrity paired with prolonged grid interconnection delays, rising $\phi_E$, stagflationary capital costs, slow policy throughput | Rapid decline in real energy/grid bottlenecks alongside flat or falling real debt-service pressure |
+| **S3: High-Velocity Epistemic Fragmentation** | Lags synthetic/automated scale sharply | Elastic / abundant physical energy & compute | Cheap abundant energy/compute + widening fraud, deepfake/synthetic noise, declining cross-institutional trust, rising replication backlogs | Sustained stabilization or recovery of verified epistemic consensus and declining identity/attribution incidents |
+| **S4: Compounding Multi-Axis Strain** | Lags velocity sharply | Constrained / rigid simultaneously | Concurrent deterioration across $R_{\text{time}}$, $\rho_v$, $\phi_E$, and sovereign/fiscal stress metrics across multiple major jurisdictions | Divergence of epistemic vs. energetic axes (e.g., one stabilizes strongly while the other drifts) |
+
+## Gate 9 & Repository Execution Blueprint
+
+Mapping this full expansion directly onto the 13 existing files in `dual-spiral-hypothesis-foundation.zip` shows where each piece lives and which additions come next:
+
+* `dual-spiral-hypothesis/README.md` (3,746 bytes) — Keep executive scope, non-advocacy charter, dual-license badges, and current Gate status table (marking Gates 2–9 open/draft until populated).
+
+
+* `dual-spiral-hypothesis/CITATION.cff` (614 bytes) — Add ORCID (if desired), release version tags tied to Gate milestones, and dual-license metadata.
+
+
+* `dual-spiral-hypothesis/.gitignore` (178 bytes) — Ensure raw restricted third-party datasets and local environment artifacts cannot be committed accidentally.
+
+
+* `dual-spiral-hypothesis/LICENSE-CODE` (1,092 bytes) — Keep MIT license covering scripts/models.
+
+
+* `dual-spiral-hypothesis/LICENSE-RESEARCH.md` (1,115 bytes) — Keep CC BY 4.0 license covering text/notes, preserving third-party terms separately.
+
+
+* `dual-spiral-hypothesis/research/RESEARCH_CHARTER.md` (3,169 bytes) — Incorporate explicit anti-teleology, novelty criterion, and separation from commercial products.
+
+
+* `dual-spiral-hypothesis/research/LITERATURE_REVIEW.md` (2,099 bytes) — Populate with the 6-cluster synthesis table, novelty criterion, and verified primary-source citations from Gate 2.
+
+
+* `dual-spiral-hypothesis/research/METHODOLOGY.md` (3,488 bytes) — Add the 3-rung modeling ladder (QCA → competing-risks hazard → simulation), LOEO validation, DAG identification, and era counter-cases.
+
+
+* `dual-spiral-hypothesis/research/FALSIFIABILITY.md` (3,184 bytes) — Populate with $M_0$–$M_5$ competing models and kill conditions F1–F7.
+
+
+* `dual-spiral-hypothesis/research/MEASUREMENT_REGISTER.md` (2,833 bytes) — Populate with the T1–T5 epistemic tiers, construct-audit table (including the $I$-inversion fix), normalization rules, and the 14-column metadata schema.
+
+
+* `dual-spiral-hypothesis/references/README.md` (593 bytes) — Define BibTeX/CSL citation conventions and primary-vs-secondary source tagging.
+
+
+* `dual-spiral-hypothesis/data/README.md` (893 bytes) — Separate `data/raw/` (read-only, checksummed, license-tagged), `data/processed/` (reproducible output), and `data/codebooks/`; document missing-data flags.
+
+
+* `dual-spiral-hypothesis/models/README.md` (670 bytes) — Explicitly record the hold on predictive simulator code until Gates 2–6 pass; store analytical derivations for Candidates A–C first.
+
+
+
+### Recommended Additional Files & Milestones (Post-Commit)
+
+* **New files to add after Gate 1:** `research/PRE_REGISTRATION.md` (time-stamped 2026–2031 indicator thresholds and F1–F7 locks), `research/FAILED_TESTS.md` (running ledger of null/refuted runs), `research/CODEBOOK_RUBRIC.md` (blinded T5 qualitative coding instructions), and `data/register_schema.csv`.
+* **GitHub unblock path:** Since your shared session shows the API integration still returning HTTP `403` on writes to [botshelomokoka/dual-spiral-hypothesis](https://github.com/botshelomokoka/dual-spiral-hypothesis?utm_source=chatgpt.com), the cleanest immediate move is pushing the unzipped 13-file foundation from a local shell via SSH/PAT (`git init`, `git checkout -b main`, commit, `git remote add origin`, `git push -u origin main`), then opening one GitHub Milestone per Gate (Gates 2–9) with one Issue per falsification test and dataset audit.
+
+Would you like me to draft the complete, drop-in Markdown text for the four core expanded files (`LITERATURE_REVIEW.md`, `MEASUREMENT_REGISTER.md`, `FALSIFIABILITY.md`, and `METHODOLOGY.md`) next so you can paste or commit them straight into the repository?

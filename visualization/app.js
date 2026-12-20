@@ -1925,7 +1925,7 @@ function drawSpiralStage() {
     ctx.fillText(
       fitCanvasLine(
         ctx,
-        `Root 1 (t₀) -> Outward expansion & Inward containment · ${crossings.length} intersections (∩)${simState.stageView === "combined" ? " · 12-domain spiral histogram" : ""}`,
+        `Root 1 (t₀) -> Outward expansion & Inward containment · ${crossings.length} intersections (∩)${simState.stageView === "combined" ? " · 14-domain spiral histogram" : ""}`,
         w - 32
       ),
       16,
@@ -3113,111 +3113,188 @@ window.requestAnimationFrame(animateSpiral);
     sbDetailEl.textContent = msg;
   }
 
-  function renderInitialLiveFeedCards() {
+  function buildFeedCard(name, badgeCls, badgeText, primaryVal, line1, line2) {
+    const card = document.createElement("div");
+    card.className = "live-feed-card";
+    const top = document.createElement("div");
+    top.className = "live-feed-top";
+    top.append(
+      createTextElement("strong", "", name),
+      createTextElement("span", `verdict-badge ${badgeCls}`, badgeText)
+    );
+    card.append(
+      top,
+      createTextElement("div", "live-feed-val tabular-num", primaryVal),
+      createTextElement("p", "", line1),
+      createTextElement("p", "", line2)
+    );
+    return card;
+  }
+
+  async function renderInitialLiveFeedCards() {
     const snap = window.EMPIRICAL_SNAPSHOT;
-    const arxivLast = snap && snap.arxiv && snap.arxiv.monthly24 ? snap.arxiv.monthly24[snap.arxiv.monthly24.length - 1] : null;
-    const placeholders = [
-      {
-        name: "arXiv Monthly Submissions CSV",
-        snapshotVal: arxivLast ? `${arxivLast.month}: ${arxivLast.observed.toLocaleString()} papers` : "426 monthly records",
-        endpoint: "arxiv.org/stats/get_monthly_submissions"
-      },
-      {
-        name: "OpenAlex Retracted Works API",
-        snapshotVal: snap && snap.openalex ? `${snap.openalex.totalRetracted.toLocaleString()} retracted works` : "91,939 retracted works",
-        endpoint: "api.openalex.org/works?filter=is_retracted:true"
-      },
-      {
-        name: "CISA KEV Live Catalog",
-        snapshotVal: "1,850 exploited vulnerabilities (2026.12.16)",
-        endpoint: "cisa.gov/.../known_exploited_vulnerabilities.json"
-      }
+    const arxivComplete = snap && snap.arxiv && snap.arxiv.monthly24
+      ? snap.arxiv.monthly24.find((m) => m.month === "2026-11") || snap.arxiv.monthly24[snap.arxiv.monthly24.length - 1]
+      : null;
+    const nvd2026 = snap && snap.nvd && snap.nvd.series ? snap.nvd.series.find((r) => r.year === 2026) : null;
+
+    const fallbackCards = [
+      buildFeedCard(
+        "arXiv Monthly Submissions CSV",
+        "verdict-open",
+        "Frozen 2026-12-17",
+        arxivComplete ? `${arxivComplete.month}: ${arxivComplete.observed.toLocaleString()}` : "426 monthly records",
+        "Completed Nov 2026 pre-reg baseline locked; partial Dec 2026 tracked separately.",
+        "Click “Run live feed check” to reconcile live upstream CSV."
+      ),
+      buildFeedCard(
+        "OpenAlex Retracted Works API",
+        "verdict-open",
+        "Frozen 2026-12-17",
+        snap && snap.openalex ? `${snap.openalex.totalRetracted.toLocaleString()} retracted works` : "Indexed corpus",
+        "Right-censored 2024–2026 cohorts tracked for retroactive catch-up.",
+        "Click “Run live feed check” to reconcile live OpenAlex totals."
+      ),
+      buildFeedCard(
+        "CISA KEV Live Catalog",
+        "verdict-open",
+        "Frozen 2026.12.16",
+        "1,850 exploited CVEs",
+        "Cross-agency priority tag independent of NIST NVD enrichment.",
+        "Click “Run live feed check” to check live KEV catalog drift."
+      ),
+      buildFeedCard(
+        "NIST NVD 2.0 2026 Feed",
+        "verdict-open",
+        "Feed ts 2026-12-10",
+        nvd2026 ? `${nvd2026.arrivals.toLocaleString()} non-rejected · ${nvd2026.backlogPct}% backlog` : "2026 NVD census",
+        "Pre-reg frozen snapshot retrieved 2026-12-17 (read-only).",
+        "Click “Run live feed check” to compare live NVD feed timestamp."
+      )
     ];
+    verifyLiveResultsEl.replaceChildren(...fallbackCards);
 
-    const nodes = placeholders.map((item) => {
-      const card = document.createElement("div");
-      card.className = "live-feed-card";
-      const top = document.createElement("div");
-      top.className = "live-feed-top";
-      top.append(
-        createTextElement("strong", "", item.name),
-        createTextElement("span", "verdict-badge verdict-open", "Stored snapshot")
-      );
-      card.append(
-        top,
-        createTextElement("div", "live-feed-val tabular-num", item.snapshotVal),
-        createTextElement("p", "", `Endpoint: ${item.endpoint}`),
-        createTextElement("p", "", "Click “Run live feed check” to query live upstream values.")
-      );
-      return card;
-    });
+    try {
+      const recResp = await fetch("/api/reconcile-live");
+      if (!recResp.ok) return;
+      const rec = await recResp.json();
+      const f = rec && rec.feeds;
+      if (!f) return;
 
-    verifyLiveResultsEl.replaceChildren(...nodes);
+      const reconciledCards = [
+        buildFeedCard(
+          "arXiv Monthly Submissions CSV",
+          "verdict-confirmed",
+          "2026-11 Exact Match",
+          `${f.arxiv_submissions.live.last_complete_month}: ${f.arxiv_submissions.live.last_complete_submissions.toLocaleString()} (Δ 0)`,
+          `Frozen Dec 17 partial Dec 2026: ${f.arxiv_submissions.frozen.partial_submissions.toLocaleString()} · Live MTD: ${f.arxiv_submissions.live.partial_submissions.toLocaleString()} (+${f.arxiv_submissions.delta.partial_2026_12_mtd.toLocaleString()})`,
+          "Frozen 2026-11 pre-reg baseline matches live upstream; Dec is mid-month only."
+        ),
+        buildFeedCard(
+          "OpenAlex Retracted Works API",
+          "verdict-partial",
+          `+${f.openalex_retractions.delta.total_retracted_all_years} Prospective`,
+          `${f.openalex_retractions.live.total_retracted_all_years.toLocaleString()} live vs. ${f.openalex_retractions.frozen.total_retracted_all_years.toLocaleString()} frozen`,
+          `Cohort catch-up: 2024 +${f.openalex_retractions.delta.cohort_2024_retracted} (${f.openalex_retractions.live.cohort_2024_per_10k}/10k) · 2025 +${f.openalex_retractions.delta.cohort_2025_retracted} (${f.openalex_retractions.live.cohort_2025_per_10k}/10k)`,
+          "72h retroactive audit catch-up confirms H3/FT-05 while Dec 17 baseline stays locked."
+        ),
+        buildFeedCard(
+          "CISA KEV Live Catalog",
+          "verdict-open",
+          `v${f.cisa_kev.live.catalog_version} (+${f.cisa_kev.delta.catalog_count})`,
+          `${f.cisa_kev.live.catalog_count.toLocaleString()} live vs. ${f.cisa_kev.frozen.catalog_count.toLocaleString()} frozen`,
+          `Frozen baseline: v${f.cisa_kev.frozen.catalog_version} (${f.cisa_kev.frozen.catalog_count.toLocaleString()} KEVs) preserved read-only.`,
+          "External exploitation tag updated cleanly; frozen OR = 46.0× unaffected."
+        ),
+        buildFeedCard(
+          "NIST NVD 2.0 2026 Feed",
+          "verdict-partial",
+          `+${f.nist_nvd_2026.delta.non_rejected.toLocaleString()} CVEs (${f.nist_nvd_2026.live.backlog_share_pct}%)`,
+          `${f.nist_nvd_2026.live.non_rejected.toLocaleString()} live (${f.nist_nvd_2026.live.feed_timestamp.slice(0, 10)})`,
+          `Frozen Dec 17 (feed ${f.nist_nvd_2026.frozen.feed_timestamp.slice(0, 10)}): ${f.nist_nvd_2026.frozen.non_rejected.toLocaleString()} (${f.nist_nvd_2026.frozen.backlog_share_pct}%).`,
+          `Backlog widened +${f.nist_nvd_2026.delta.backlog_share_pct_pts} pts while 2026 KEV unanalyzed fell 11 -> ${f.nist_nvd_2026.live.kev_2026_unanalyzed} (3.68%).`
+        )
+      ];
+      verifyLiveResultsEl.replaceChildren(...reconciledCards);
+      if (verifyLiveStatusEl) {
+        verifyLiveStatusEl.textContent = `Last reconciled audit: ${rec.reconciliation_timestamp_utc} · Frozen ${rec.baseline_freeze_utc.slice(0, 10)} baseline preserved read-only.`;
+      }
+    } catch {
+      // Keep fallback cards cleanly
+    }
   }
 
   async function runLiveVerification() {
     if (!verifyLiveBtn) return;
     verifyLiveBtn.disabled = true;
-    verifyLiveStatusEl.textContent = "Querying arXiv, OpenAlex & CISA KEV via local backend...";
+    verifyLiveStatusEl.textContent = "Querying live arXiv, OpenAlex, CISA KEV & NIST NVD (read-only reconciliation)...";
 
     try {
       const resp = await fetch("/api/verify-live");
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
       const checkedAt = data.checkedAt ? new Date(data.checkedAt).toLocaleTimeString() : "now";
-      verifyLiveStatusEl.textContent = `Last checked at ${checkedAt} (${data.checkedAt})`;
+      const indNote = data.researchIndependence && data.researchIndependence.frozenBaselineMutated === false
+        ? " · Frozen 2026-12-17 baseline preserved read-only"
+        : "";
+      verifyLiveStatusEl.textContent = `Live check at ${checkedAt} (${data.checkedAt})${indNote}`;
 
-      const snap = window.EMPIRICAL_SNAPSHOT || {};
       const cards = (data.feeds || []).map((feed) => {
-        const card = document.createElement("div");
-        card.className = "live-feed-card";
-
-        const top = document.createElement("div");
-        top.className = "live-feed-top";
-        top.append(
-          createTextElement("strong", "", feed.label || "External Feed"),
-          createTextElement(
-            "span",
-            `verdict-badge ${feed.ok ? "verdict-confirmed" : "verdict-falsified"}`,
-            feed.ok ? `Live OK · ${feed.ms}ms` : `Unavailable (${feed.status || "err"})`
-          )
-        );
-        card.append(top);
-
+        const rec = feed.reconciliation || {};
         if (!feed.ok) {
-          card.append(
-            createTextElement("div", "live-feed-val", "Upstream timeout / offline"),
-            createTextElement("p", "", feed.error || `HTTP status ${feed.status}`)
+          return buildFeedCard(
+            feed.label || "External Feed",
+            "verdict-falsified",
+            `Unavailable (${feed.status || "err"})`,
+            "Upstream timeout / offline",
+            feed.error || `HTTP status ${feed.status}`,
+            "Frozen Dec 17 baseline remains unaffected."
           );
-          return card;
         }
 
-        if (typeof feed.totalMonths === "number") {
-          const latest = Array.isArray(feed.latestRows) && feed.latestRows.length
-            ? feed.latestRows[feed.latestRows.length - 1]
-            : null;
-          card.append(
-            createTextElement("div", "live-feed-val tabular-num", `${feed.totalMonths} total months live`),
-            createTextElement("p", "", latest ? `Latest upstream row: ${latest.join(" · ")}` : "Monthly CSV verified"),
-            createTextElement("p", "", `Stored atlas snapshot: 426 months (Oct 2026: 42,152)`)
-          );
-        } else if (typeof feed.totalRetractedWorks === "number") {
-          const localCount = snap.openalex ? snap.openalex.totalRetracted : 91939;
-          const delta = feed.totalRetractedWorks - localCount;
-          card.append(
-            createTextElement("div", "live-feed-val tabular-num", `${feed.totalRetractedWorks.toLocaleString()} live retracted`),
-            createTextElement("p", "", `Stored snapshot: ${localCount.toLocaleString()} (${delta >= 0 ? `+${delta}` : delta} delta)`),
-            createTextElement("p", "", "Supports tracking new retraction discoveries over time.")
-          );
-        } else if (typeof feed.totalKevCount === "number") {
-          const delta = feed.totalKevCount - 1850;
-          card.append(
-            createTextElement("div", "live-feed-val tabular-num", `${feed.totalKevCount.toLocaleString()} KEV entries`),
-            createTextElement("p", "", `Catalog version: ${feed.catalogVersion || "live"}`),
-            createTextElement("p", "", `Stored baseline: 1,850 (${delta >= 0 ? `+${delta}` : delta} since 2026.12.16)`)
+        if (feed.id === "arxiv") {
+          const mtdSign = rec.partialMonthMtdDelta >= 0 ? `+${rec.partialMonthMtdDelta}` : String(rec.partialMonthMtdDelta);
+          return buildFeedCard(
+            feed.label,
+            "verdict-confirmed",
+            `Live OK · ${feed.ms}ms`,
+            `${feed.totalMonths} months · 2026-11 Δ ${rec.completeMonthDelta === 0 ? "0 (Exact)" : rec.completeMonthDelta}`,
+            `Live: ${rec.liveLabel}`,
+            `Frozen Dec 17: ${rec.frozenLabel} (MTD Dec delta ${mtdSign})`
           );
         }
-        return card;
+        if (feed.id === "openalex") {
+          const dt = typeof rec.deltaTotal === "number" ? (rec.deltaTotal >= 0 ? `+${rec.deltaTotal}` : String(rec.deltaTotal)) : "0";
+          const d24 = typeof rec.delta2024 === "number" ? (rec.delta2024 >= 0 ? `+${rec.delta2024}` : String(rec.delta2024)) : "0";
+          const d25 = typeof rec.delta2025 === "number" ? (rec.delta2025 >= 0 ? `+${rec.delta2025}` : String(rec.delta2025)) : "0";
+          return buildFeedCard(
+            feed.label,
+            rec.deltaTotal > 0 ? "verdict-partial" : "verdict-confirmed",
+            `Live OK · ${feed.ms}ms (${dt} total)`,
+            `${feed.totalRetractedWorks.toLocaleString()} live retracted`,
+            `2024 cohort ${d24} · 2025 cohort ${d25} since Dec 17 freeze`,
+            `Frozen Dec 17: ${rec.frozenLabel}`
+          );
+        }
+        if (feed.id === "cisa_kev") {
+          const dk = typeof rec.deltaCount === "number" ? (rec.deltaCount >= 0 ? `+${rec.deltaCount}` : String(rec.deltaCount)) : "0";
+          return buildFeedCard(
+            feed.label,
+            rec.deltaCount > 0 ? "verdict-open" : "verdict-confirmed",
+            `Live OK · ${feed.ms}ms (${dk})`,
+            `v${feed.catalogVersion || "live"} · ${feed.totalKevCount.toLocaleString()} KEVs`,
+            `Live upstream: ${rec.liveLabel}`,
+            `Frozen baseline: ${rec.frozenLabel}`
+          );
+        }
+        return buildFeedCard(
+          feed.label || "NIST NVD 2.0 2026 Feed Meta",
+          rec.status === "UPSTREAM_FEED_NEWER" ? "verdict-partial" : "verdict-confirmed",
+          `Live OK · ${feed.ms}ms`,
+          `${rec.liveLabel || "Feed meta verified"}`,
+          `Status: ${String(rec.status || "").replace(/_/g, " ")}`,
+          `Frozen Dec 17 census: ${rec.frozenLabel || "2026-12-10 snapshot"}`
+        );
       });
 
       verifyLiveResultsEl.replaceChildren(...cards);
@@ -3500,12 +3577,102 @@ window.requestAnimationFrame(animateSpiral);
     });
   }
 
+  async function loadValidationSummary() {
+    const modelsBodyEl = document.querySelector("#val-models-body");
+    const stripEl = document.querySelector("#val-diagnostics-strip");
+    const killGridEl = document.querySelector("#val-kill-grid");
+    const evalueNoteEl = document.querySelector("#val-evalue-note");
+    if (!modelsBodyEl || !stripEl || !killGridEl) return;
+
+    try {
+      const resp = await fetch("/api/validation-summary");
+      const data = await resp.json();
+      const g = data && data.gate6_8_validation;
+      if (!g) {
+        if (evalueNoteEl) evalueNoteEl.textContent = "Gate 6–8 validation summary unavailable.";
+        return;
+      }
+
+      if (Array.isArray(g.modelComparisonNvd)) {
+        const rows = g.modelComparisonNvd.map((m) => {
+          const tr = document.createElement("tr");
+          const aiccTxt = m.aicc !== null && m.aicc !== undefined ? Number(m.aicc).toFixed(2) : "— (triage split)";
+          const errVal = Number(m.throughputError2026Pct || 0);
+          const errTxt = errVal === 0 ? "0.0%" : `${errVal > 0 ? "+" : ""}${errVal.toFixed(1)}%`;
+          tr.append(
+            createTextElement("td", "", m.model),
+            createTextElement("td", "tabular-num", String(m.k)),
+            createTextElement("td", "tabular-num", `${Number(m.rmsePctPts).toFixed(2)} pts`),
+            createTextElement("td", "tabular-num", aiccTxt),
+            createTextElement("td", "tabular-num", errTxt),
+            createTextElement("td", "", m.note)
+          );
+          return tr;
+        });
+        modelsBodyEl.replaceChildren(...rows);
+      }
+
+      const st = g.stationarityFirstDifferences || {};
+      const arx = g.arxivOosNullError || {};
+      const ev = g.observationalSensitivityEValues || {};
+      const stripSpecs = [
+        {
+          label: `NVD Independence & First-Diffs (N=${st.nvdMonthlyCount || 95} mo)`,
+          val: `Count r = ${st.nvdCountLevelCorrArrivalsVsUnanalyzed} · ΔCount r = ${st.nvdCountFirstDiffCorrArrivalsVsUnanalyzed} · Lag r = ${st.nvdLaggedArrivalsVsUnanalyzedCount}`
+        },
+        {
+          label: "arXiv M₀ OOS Error & Log-Diff Shift",
+          val: `MAE ${(arx.m0OosMae || 0).toLocaleString()}/mo (${arx.m0OosMapePct || 0}%) · +${st.arxivPreLlmMeanMonthlyLogGrowthPct}% -> +${st.arxivPostLlmMeanMonthlyLogGrowthPct}%/mo`
+        },
+        {
+          label: `KEV Triage E-Value (OR=${ev.pointOR || 46}×, CI_low=${ev.ci95Low || 26.3}×)`,
+          val: ev.pointEValue
+            ? `Common E ≥ ${ev.pointEValue.conservativeCommonOutcomeE}× (CI_low ${ev.ciLowEValue.conservativeCommonOutcomeE}×) · Rare ${ev.pointEValue.rareOutcomeE}×`
+            : "Pending"
+        }
+      ];
+      stripEl.replaceChildren(
+        ...stripSpecs.map((sp) => {
+          const cell = document.createElement("div");
+          cell.className = "val-strip-cell";
+          cell.append(
+            createTextElement("span", "", sp.label),
+            createTextElement("strong", "tabular-num", sp.val)
+          );
+          return cell;
+        })
+      );
+
+      if (Array.isArray(g.killConditionsF1toF7)) {
+        killGridEl.replaceChildren(
+          ...g.killConditionsF1toF7.map((kc) => {
+            const card = document.createElement("div");
+            card.className = "val-kill-card";
+            card.append(
+              createTextElement("span", "val-kill-status", `${kc.id} · ${String(kc.status || "").replace(/_/g, " ")}`),
+              createTextElement("strong", "", kc.label),
+              createTextElement("span", "", kc.finding)
+            );
+            return card;
+          })
+        );
+      }
+
+      if (evalueNoteEl) {
+        evalueNoteEl.textContent = `${ev.interpretation || ""} ${g.loeoNote || ""}`.trim();
+      }
+    } catch (err) {
+      if (evalueNoteEl) evalueNoteEl.textContent = `Could not load Gate 6–8 summary: ${err.message}`;
+    }
+  }
+
   renderSubstrateBars();
   populateJuxtaposeSelectors();
   renderJuxtaposition();
   updateConservationSandbox();
   renderInitialLiveFeedCards();
   loadLedger();
+  loadValidationSummary();
 })();
 
 /* ==========================================================================
@@ -3542,6 +3709,13 @@ window.requestAnimationFrame(animateSpiral);
   const kpiCascadeEl = document.querySelector("#eng-kpi-cascade");
   const interventionNoteEl = document.querySelector("#engine-intervention-note");
 
+  const vecRTimeEl = document.querySelector("#eng-vec-rtime");
+  const vecRhoVEl = document.querySelector("#eng-vec-rhov");
+  const vecPhiEEl = document.querySelector("#eng-vec-phie");
+  const vecLegacyFEl = document.querySelector("#eng-vec-legacyf");
+  const scenarioBarEl = document.querySelector("#engine-scenario-bar");
+  const morrisNoteEl = document.querySelector("#engine-morris-note");
+
   const rolloutCanvas = document.querySelector("#engine-rollout-canvas");
   const phaseCanvas = document.querySelector("#engine-phase-canvas");
   const phaseHoverEl = document.querySelector("#engine-phase-hover");
@@ -3553,10 +3727,14 @@ window.requestAnimationFrame(animateSpiral);
 
   const engineState = {
     profiles: [],
+    scenarios: [],
     selectedProfileId: "nvd_cyber",
+    selectedScenarioId: null,
+    baseParams: null,
     currentParams: null,
     lastSim: null,
     lastSweep: null,
+    lastVectorEval: null,
     debounceTimer: null,
     hoveredCell: null
   };
@@ -3584,7 +3762,7 @@ window.requestAnimationFrame(animateSpiral);
 
   function readParamsFromUI() {
     const prof = engineState.profiles.find((pr) => pr.id === engineState.selectedProfileId);
-    const base = prof ? { ...prof.params } : {};
+    const base = engineState.baseParams ? { ...engineState.baseParams } : (prof ? { ...prof.params } : {});
     return {
       ...base,
       arrivalGrowthPct: Number.parseFloat(arrivalInput.value),
@@ -3601,9 +3779,9 @@ window.requestAnimationFrame(animateSpiral);
     const sim = engineState.lastSim;
     if (!sim || !Array.isArray(sim.timeline)) return;
     const rows = sim.timeline;
-    const ctx = rolloutCanvas.getContext("2d");
-    const w = rolloutCanvas.width;
-    const h = rolloutCanvas.height;
+    const w = 540;
+    const h = 260;
+    const ctx = syncCanvasResolution(rolloutCanvas, w, h);
     ctx.clearRect(0, 0, w, h);
 
     const padL = 48;
@@ -3730,9 +3908,9 @@ window.requestAnimationFrame(animateSpiral);
   function drawPhaseHeatmap() {
     const sweep = engineState.lastSweep;
     if (!sweep || !Array.isArray(sweep.cells)) return;
-    const ctx = phaseCanvas.getContext("2d");
-    const w = phaseCanvas.width;
-    const h = phaseCanvas.height;
+    const w = 380;
+    const h = 260;
+    const ctx = syncCanvasResolution(phaseCanvas, w, h);
     ctx.clearRect(0, 0, w, h);
 
     const padL = 44;
@@ -3792,7 +3970,7 @@ window.requestAnimationFrame(animateSpiral);
     ctx.fillText("Arrival CAGR ->", padL + 52, h - 2);
   }
 
-  function renderSimulationReadout(sim) {
+  function renderSimulationReadout(sim, vecEval) {
     if (!sim || !sim.summary) return;
     const end = sim.summary.endState;
     const glyph = end.statusTone === "nominal" ? "●" : end.statusTone === "warning" ? "▲" : "✖";
@@ -3806,6 +3984,49 @@ window.requestAnimationFrame(animateSpiral);
     kpiBlindspotEl.textContent = `${end.blindspotRatio.toFixed(2)}×`;
     kpiCascadeEl.textContent = end.cascadeRisk.toFixed(2);
     interventionNoteEl.textContent = sim.intervention ? sim.intervention.note : "";
+
+    const inst = vecEval && vecEval.instantaneous ? vecEval.instantaneous : null;
+    const rTimeVal = inst ? inst.candidateA_rTime : end.rTime;
+    const rhoVVal = inst ? inst.candidateB_rhoV : end.rhoV;
+    const phiEVal = inst ? inst.candidateC_phiE : end.phiE;
+    const axesCount = inst && inst.candidateC_vector ? inst.candidateC_vector.axisCountExceeded : null;
+
+    if (vecRTimeEl && Number.isFinite(rTimeVal)) {
+      vecRTimeEl.textContent = `${rTimeVal.toFixed(2)} (${rTimeVal > 1 ? "Lag > Prop" : "Bounded"})`;
+    }
+    if (vecRhoVEl && Number.isFinite(rhoVVal)) {
+      vecRhoVEl.textContent = `${rhoVVal.toFixed(3)} (${rhoVVal > 1.02 ? "Overload" : "Clear"})`;
+    }
+    if (vecPhiEEl && Number.isFinite(phiEVal)) {
+      const axesLabel = axesCount !== null ? ` · ${axesCount} axes` : "";
+      vecPhiEEl.textContent = `${(phiEVal * 100).toFixed(1)}%${axesLabel}`;
+    }
+    if (vecLegacyFEl) {
+      if (inst && inst.legacyFDisproof) {
+        const lf = inst.legacyFDisproof;
+        const flag = lf.signInvertedByLag
+          ? "Lag-Inverted Mask"
+          : lf.energyMaskingTrap
+            ? "Buffer-Masked"
+            : lf.legacyAppearsSafe && lf.actualStateFailing
+              ? "False Safe"
+              : lf.legacyAppearsSafe
+                ? "Nominal"
+                : "Flagged";
+        vecLegacyFEl.textContent = `F=${lf.legacyFValue.toFixed(2)} (${flag})`;
+      } else if (Number.isFinite(end.legacyFValue)) {
+        vecLegacyFEl.textContent = `F=${end.legacyFValue.toFixed(2)}`;
+      }
+    }
+    if (morrisNoteEl && vecEval && vecEval.sensitivity && Array.isArray(vecEval.sensitivity.rankings)) {
+      const sens = vecEval.sensitivity;
+      const topDrivers = sens.rankings
+        .slice(0, 3)
+        .map((r) => `${r.label.split(" (")[0]} (±${r.backlogSwingPctPts} pts)`)
+        .join(" · ");
+      const proofNote = vecEval.ft01_proof ? ` ${vecEval.ft01_proof.note}` : "";
+      morrisNoteEl.textContent = `Morris OAT sensitivity (${sens.horizonYears}y): ${topDrivers}.${proofNote}`;
+    }
 
     drawRolloutChart();
   }
@@ -3821,6 +4042,12 @@ window.requestAnimationFrame(animateSpiral);
         body: JSON.stringify(p)
       }).then((r) => r.json());
 
+      const vecProm = fetch("/api/engine/evaluate-vector", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(p)
+      }).then((r) => r.json());
+
       const sweepProm = includeSweep
         ? fetch("/api/engine/sweep", {
             method: "POST",
@@ -3829,10 +4056,11 @@ window.requestAnimationFrame(animateSpiral);
           }).then((r) => r.json())
         : Promise.resolve(engineState.lastSweep);
 
-      const [sim, sweep] = await Promise.all([simProm, sweepProm]);
+      const [sim, vecEval, sweep] = await Promise.all([simProm, vecProm, sweepProm]);
       engineState.lastSim = sim;
+      engineState.lastVectorEval = vecEval;
       engineState.lastSweep = sweep;
-      renderSimulationReadout(sim);
+      renderSimulationReadout(sim, vecEval);
       drawPhaseHeatmap();
     } catch (err) {
       horizonSummaryEl.textContent = `Engine computation failed: ${err.message}`;
@@ -3865,13 +4093,52 @@ window.requestAnimationFrame(animateSpiral);
     capGridEl.replaceChildren(...cards);
   }
 
+  function syncScenarioButtonStates() {
+    if (!scenarioBarEl) return;
+    Array.from(scenarioBarEl.querySelectorAll("button[data-scenario-id]")).forEach((btn) => {
+      const active = btn.dataset.scenarioId === engineState.selectedScenarioId;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  async function selectScenario(sc) {
+    if (!sc || !sc.params) return;
+    engineState.selectedScenarioId = sc.id;
+    engineState.baseParams = { ...sc.params };
+    domainQuestionEl.textContent = `${sc.name} (${sc.horizon}): ${sc.triggerSummary}`;
+    syncSlidersFromParams(sc.params);
+    syncScenarioButtonStates();
+    await runEngineUpdate(true);
+  }
+
+  function renderScenarioButtons() {
+    if (!scenarioBarEl || !engineState.scenarios.length) return;
+    const labelEl = scenarioBarEl.querySelector(".scenario-bar-label") ||
+      createTextElement("span", "scenario-bar-label", "2026–2031 Scenarios (Frozen Dec 17 Baseline):");
+    const btns = engineState.scenarios.map((sc) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sim-btn";
+      btn.dataset.scenarioId = sc.id;
+      btn.setAttribute("aria-pressed", "false");
+      btn.textContent = sc.name;
+      btn.addEventListener("click", () => selectScenario(sc));
+      return btn;
+    });
+    scenarioBarEl.replaceChildren(labelEl, ...btns);
+  }
+
   async function selectProfile(profileId) {
     const prof = engineState.profiles.find((p) => p.id === profileId) || engineState.profiles[0];
     if (!prof) return;
     engineState.selectedProfileId = prof.id;
+    engineState.selectedScenarioId = null;
+    engineState.baseParams = { ...prof.params };
     profileSelect.value = prof.id;
     domainQuestionEl.textContent = prof.question;
     syncSlidersFromParams(prof.params);
+    syncScenarioButtonStates();
 
     Array.from(capGridEl.children).forEach((el, idx) => {
       const item = engineState.profiles[idx];
@@ -3886,6 +4153,7 @@ window.requestAnimationFrame(animateSpiral);
       const resp = await fetch("/api/engine/profiles");
       const data = await resp.json();
       engineState.profiles = Array.isArray(data.profiles) ? data.profiles : [];
+      engineState.scenarios = Array.isArray(data.scenarios) ? data.scenarios : [];
       if (!engineState.profiles.length) return;
 
       engineState.profiles.forEach((prof) => {
@@ -3894,6 +4162,7 @@ window.requestAnimationFrame(animateSpiral);
         opt.textContent = prof.name;
         profileSelect.append(opt);
       });
+      renderScenarioButtons();
 
       // Run batch baseline simulations across all 6 profiles concurrently to populate sector matrix
       const batch = await Promise.all(
@@ -4005,8 +4274,10 @@ window.requestAnimationFrame(animateSpiral);
     const sweep = engineState.lastSweep;
     if (!sweep || !Array.isArray(sweep.cells)) return;
     const rect = phaseCanvas.getBoundingClientRect();
-    const scaleX = phaseCanvas.width / rect.width;
-    const scaleY = phaseCanvas.height / rect.height;
+    const logicalW = 380;
+    const logicalH = 260;
+    const scaleX = logicalW / rect.width;
+    const scaleY = logicalH / rect.height;
     const px = (e.clientX - rect.left) * scaleX;
     const py = (e.clientY - rect.top) * scaleY;
 
@@ -4016,8 +4287,8 @@ window.requestAnimationFrame(animateSpiral);
     const padB = 34;
     const cols = sweep.growthSteps.length;
     const rows = sweep.preverifySteps.length;
-    const cellW = (phaseCanvas.width - padL - padR) / cols;
-    const cellH = (phaseCanvas.height - padT - padB) / rows;
+    const cellW = (logicalW - padL - padR) / cols;
+    const cellH = (logicalH - padT - padB) / rows;
     const ci = Math.floor((px - padL) / cellW);
     const ri = Math.floor((py - padT) / cellH);
 

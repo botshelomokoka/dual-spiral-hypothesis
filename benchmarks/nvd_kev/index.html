@@ -8,20 +8,22 @@
       name="description"
       content="Standalone CISA and FIRST practitioner benchmark measuring NIST NVD 2.0 backlog saturation and CISA KEV dual-track triage odds ratios (2019–2026)."
     >
+    <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/visualization/styles.css">
     <script src="./benchmark.js" defer></script>
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="/">
-        <span><strong>Dual-Spiral</strong></span>
+        <strong>Dual-Spiral</strong>
       </a>
       <nav class="site-nav" aria-label="Benchmark navigation">
-        <a href="/">Atlas home</a>
         <a href="/#engine">Engine</a>
-        <a href="/#arena">Challenge ledger</a>
-        <a href="/benchmarks/nvd_kev/README.md">Benchmark README</a>
+        <a href="/#arena">Validation &amp; ledger</a>
+        <a href="/benchmarks/nvd_kev/README.md">Benchmark docs</a>
+        <a href="/api/benchmarks/nvd-kev">JSON API</a>
       </nav>
+      <a class="button button-primary nav-cta" href="/">Back to Atlas</a>
     </header>
 
     <main>
@@ -80,10 +82,10 @@
           <div class="arena-panel-head">
             <div>
               <p class="eyebrow">Priority Express-Lane Gaps</p>
-              <h3>All 12 unanalyzed CISA KEV CVEs flagged in the Dec 2026 census</h3>
+              <h3>All 12 unanalyzed CISA KEV CVEs flagged in the frozen Dec 17 baseline (NVD feed ts Dec 10)</h3>
             </div>
             <p class="arena-panel-note">
-              Immediate practitioner audit targets for CISA, NIST, and CNA enrichment pipelines.
+              Immediate practitioner audit targets from the immutable pre-registration baseline (live Dec 19 reconciliation is shown in the header note above).
             </p>
           </div>
           <div class="diagram-scroll">

@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "baseline_freeze_utc": "2026-12-17T00:00:00Z",
+  "reconciliation_timestamp_utc": "2026-12-20T04:30:47Z",
+  "research_independence_policy": {
+    "frozen_baseline_mutated": false,
+    "purpose": "Quarantined prospective monitoring delta log. Compares post-freeze live upstream feeds against the immutable Dec 17, 2026 pre-registration baseline without contaminating training windows or model thresholds.",
+    "authoritative_calibration_files": [
+      "data/nvd_backlog_timeseries.json",
+      "data/raw_cisa_kev_catalog.json",
+      "data/arxiv_monthly_submissions.json",
+      "data/openalex_retractions_timeseries.json"
+    ]
+  },
+  "feeds": {
+    "nist_nvd_2026": {
+      "frozen": {
+        "retrieved_utc": "2026-12-17T09:06:33.776Z",
+        "feed_timestamp": "2026-12-10T03:01:10.2895329",
+        "total_published": 109457,
+        "non_rejected": 108094,
+        "analyzed_or_modified": 42553,
+        "unanalyzed_or_deferred": 65541,
+        "backlog_share_pct": 60.63,
+        "kev_2026_matched": 257,
+        "kev_2026_unanalyzed": 11,
+        "kev_2026_unanalyzed_pct": 4.28
+      },
+      "live": {
+        "checked_utc": "2026-12-20T04:30:47Z",
+        "feed_timestamp": "2026-12-19T03:00:07.4712445",
+        "meta_last_modified": "2026-12-19T03:00:51-05:00",
+        "total_published": 115435,
+        "non_rejected": 113864,
+        "analyzed_or_modified": 44011,
+        "unanalyzed_or_deferred": 69853,
+        "backlog_share_pct": 61.35,
+        "kev_2026_matched": 272,
+        "kev_2026_unanalyzed": 10,
+        "kev_2026_unanalyzed_pct": 3.68
+      },
+      "delta": {
+        "non_rejected": 5770,
+        "analyzed_or_modified": 1458,
+        "unanalyzed_or_deferred": 4312,
+        "backlog_share_pct_pts": 0.72,
+        "kev_2026_matched": 15,
+        "kev_2026_unanalyzed": -1
+      },
+      "reconciliation_verdict": "PROSPECTIVE_BACKLOG_WIDENED_KEV_HELD"
+    },
+    "cisa_kev": {
+      "frozen": {
+        "catalog_version": "2026.12.16",
+        "catalog_count": 1850
+      },
+      "live": {
+        "checked_utc": "2026-12-20T04:29:49Z",
+        "catalog_version": "2026.12.18",
+        "catalog_count": 1861
+      },
+      "delta": {
+        "catalog_count": 11
+      },
+      "reconciliation_verdict": "PROSPECTIVE_CATALOG_ADVANCE"
+    },
+    "arxiv_submissions": {
+      "frozen": {
+        "total_months": 426,
+        "last_complete_month": "2026-11",
+        "last_complete_submissions": 41912,
+        "partial_month": "2026-12",
+        "partial_submissions": 25150
+      },
+      "live": {
+        "checked_utc": "2026-12-20T04:29:49Z",
+        "total_months": 426,
+        "last_complete_month": "2026-11",
+        "last_complete_submissions": 41912,
+        "partial_month": "2026-12",
+        "partial_submissions": 29450
+      },
+      "delta": {
+        "last_complete_submissions": 0,
+        "partial_2026_12_mtd": 4300
+      },
+      "reconciliation_verdict": "COMPLETE_MONTH_EXACT_MATCH_MTD_ADVANCED"
+    },
+    "openalex_retractions": {
+      "frozen": {
+        "total_retracted_all_years": 91939,
+        "cohort_2024_retracted": 7235,
+        "cohort_2024_per_10k": 6.588,
+        "cohort_2025_retracted": 3741,
+        "cohort_2025_per_10k": 2.558,
+        "cohort_2026_retracted": 1237,
+        "cohort_2026_per_10k": 0.591
+      },
+      "live": {
+        "checked_utc": "2026-12-20T04:30:40Z",
+        "total_retracted_all_years": 92910,
+        "cohort_2024_retracted": 7756,
+        "cohort_2024_per_10k": 7.058,
+        "cohort_2025_retracted": 3958,
+        "cohort_2025_per_10k": 2.705,
+        "cohort_2026_retracted": 1256,
+        "cohort_2026_per_10k": 0.594
+      },
+      "delta": {
+        "total_retracted_all_years": 971,
+        "cohort_2024_retracted": 521,
+        "cohort_2025_retracted": 217,
+        "cohort_2026_retracted": 19
+      },
+      "reconciliation_verdict": "PROSPECTIVE_RETROACTIVE_DETECTION_CATCHUP"
+    }
+  }
+}

@@ -1,7 +1,10 @@
 {
   "benchmarkId": "dual-spiral-cisa-first-nvd-kev-v1",
-  "generatedUtc": "2026-12-17T09:25:25.857Z",
+  "generatedUtc": "2026-12-20T04:31:55.824Z",
+  "baselineFreezeUtc": "2026-12-17T00:00:00Z",
   "sourceCensusTimestamp": "2026-12-17T09:06:33.776Z",
+  "nvd2026FeedTimestamp": "2026-12-10T03:01:10.2895329",
+  "frozenBaselinePreserved": true,
   "kevCatalogVersion": "2026.12.16",
   "kevCatalogCount": 1850,
   "window2024_2026": {

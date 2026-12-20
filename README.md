@@ -54,28 +54,27 @@ This draft expression has been **formally audited and retired (`models/FAILED_TE
 
 - `research/CHARTER.md`: scope, proposition and research questions.
 - `research/PROGRAM_SPEC.md`: research-program requirements, evidence states and acceptance gates.
-- `research/METHODOLOGY.md`: staged research and analysis workflow.
-- `research/FALSIFIABILITY.md`: tests, competing explanations and disconfirmation criteria.
-- `research/LITERATURE_REVIEW_PROTOCOL.md`: reproducible protocol for a future literature review.
+- `research/METHODOLOGY.md`: staged workflow, Gate 5 comparative counter-case matrix, and Gates 7–8 3-rung modeling ladder & validation suite.
+- `research/FALSIFIABILITY.md`: tests, Gate 6 benchmark suite ($M_0$–$M_5$ vs. $M_{DS}$), and pre-registered F1–F7 kill conditions.
+- `research/LITERATURE_REVIEW.md` & `research/LITERATURE_REVIEW_PROTOCOL.md`: Gate 2 six-tradition synthesis, overlap/redundancy matrix, and two-part novelty criterion.
 - `research/RESEARCH_EXPANSION.md`: exploratory synthesis, mechanism map and critical questions.
 - `research/PROPOSAL_AUDIT.md`: source and methods audit of the new research suggestions.
 - `research/CRITICAL_CHALLENGES_AND_EXPANSION.md`: mathematical/historical disproofs, prior-art novelty audit, counter-cases, and bounded empirical pilot feasibility.
 - `research/CROSS_DOMAIN_FRONTIERS.md`: thermodynamic kinetic-proofreading proof, immunology, AI model collapse, arXiv/OpenAlex, NVD/KEV, and LEO orbital synthesis.
-- `research/TESTING_ROADMAP.md`: staged plan for selecting and testing an empirical pilot.
-- `research/TASKS.md`: verification backlog derived from research suggestions and empirical audits.
+- `research/UNIFIED_THEORY_SYNTHESIS.md` & `research/ENGINE_CAPABILITIES.md`: Laws 1–5, 6-framework juxtaposition, and API/CLI verification engine spec.
+- `research/TESTING_ROADMAP.md` & `research/TASKS.md`: staged plan for selecting and testing empirical pilots and remaining verification backlog.
 - `research/DATA_SOURCE_AUDIT.md`: source-level checks for candidate historical and conflict datasets.
-- `research/MEASUREMENT_REGISTER.csv`: candidate constructs, indicators and operationalization status.
-- `data/fetch_empirical_pilots.mjs` & `data/README.md`: reproducible public-domain data ingestion and provenance log (NIST NVD, CISA KEV, arXiv, OpenAlex).
-- `models/stage3_pilot_spec.md`, `models/run_empirical_tests.mjs`, `models/EMPIRICAL_PILOT_RESULTS.md` & `models/FAILED_TESTS_LEDGER.md`: Stage 3 quantitative tests, null-model comparisons, and disconfirmations.
-- `visualization/README.md`: software choice, scope and maintenance rules for the visual research atlas.
-- `visualization/index.html`: interactive, dependency-free research atlas for candidate windows, live 3D dual-spiral explorer, evidence checks and measures.
-- `visualization/PRD.md`: users, product scope, functional requirements and acceptance criteria.
-- `visualization/DESIGN_SPEC.md`: information architecture, visual language, interaction and accessibility.
-- `visualization/TECHNICAL_SPEC.md`: implementation architecture, content model, safety and validation.
-- `references/README.md`: source-register and citation requirements.
-- `references/SCOPING_BIBLIOGRAPHY.md`: initial source leads and verification status across historical, network, thermodynamic, biological, and AI literature.
-- `data/README.md`: data provenance, rights and handling policy.
-- `models/README.md`: model-development and validation gate.
+- `research/MEASUREMENT_REGISTER.md`, `research/MEASUREMENT_REGISTER.csv` & `data/register_schema.csv`: Gate 3–4 reformulated Candidates A/B/C stress vector, T1–T5 tiers, hygiene rules, and 14-column machine-readable variable register.
+- `research/PRE_REGISTRATION.md` & `research/CODEBOOK_RUBRIC.md`: Gate 9 frozen Dec 17 2026 baseline, 2026–2031 S1–S4 scenarios, end-2029 disconfirmation triggers, and `[T5-INT]` dual-coding protocol.
+- `research/FAILED_TESTS.md` & `models/FAILED_TESTS_LEDGER.md`: permanent archive of failed, null, and disconfirming tests (`FT-01`–`FT-07`).
+- `CHALLENGE.md` & `benchmarks/nvd_kev/`: Track 2 open falsification challenge and standalone CISA/FIRST NVD+KEV mini-benchmark.
+- `submissions/`: Draft outreach briefs (`SFI_TRACK1_BRIEF.md`, `COS_OSF_PREREGISTRATION_2026_2035.md`).
+- `data/fetch_empirical_pilots.mjs` & `data/README.md`: reproducible public-domain data ingestion and provenance log (NIST NVD, CISA KEV, arXiv, OpenAlex, Earth continuum).
+- `models/stage3_pilot_spec.md`, `models/run_empirical_tests.mjs`, `models/EMPIRICAL_PILOT_RESULTS.md`: Stage 3 quantitative tests, $M_0$–$M_5$ benchmarks, first-difference checks, and disconfirmations.
+- `engine/dual_spiral_engine.mjs`: programmable simulation, Candidate C stress vector, 64-cell bifurcation sweep, and Pareto solver.
+- `visualization/README.md`, `visualization/index.html`, `visualization/PRD.md`, `visualization/DESIGN_SPEC.md`, `visualization/TECHNICAL_SPEC.md`: interactive, dependency-free research atlas for candidate windows, live 3D dual-spiral explorer, benchmark diagnostics, and community ledger.
+- `references/README.md` & `references/SCOPING_BIBLIOGRAPHY.md`: citation standards and source leads verification register.
+- `data/README.md` & `models/README.md`: data provenance, rights, handling policy, and model validation gate.
 
 ## Licensing
 
